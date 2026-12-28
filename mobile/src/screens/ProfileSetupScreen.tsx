@@ -349,6 +349,7 @@ export function ProfileSetupScreen({ navigation, route }: Props) {
             workoutLevel,
             equipment,
             availableDays: days,
+            dietaryPrefs: {workout_minutes: minutes},
             restrictions: exclusions,
             aiConsent: consent,
             safetyFlags,

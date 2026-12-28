@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, Linking, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { CompositeNavigationProp, useNavigation } from '@react-navigation/native';
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -11,7 +11,8 @@ import { ScreenContainer } from '../components/ScreenContainer';
 import { RingProgress } from '../components/RingProgress';
 import { useAppContext } from '../context/AppContext';
 import { RecipeDetails } from '../components/RecipeDetails';
-import { previewWeek } from '../services/recipeWeek';
+import { SegmentedControl } from '../components/SegmentedControl';
+import { previewWeek, localNames } from '../services/recipeWeek';
 import { apiSearchFoods } from '../services/backendApi';
 
 type DietNavProp = CompositeNavigationProp<
@@ -76,9 +77,11 @@ export function DietPlanScreen() {
     };
   }, [meals]);
 
-  const preview = isDemoSession || (!!activePlan && !activePlan.plan_json.engine);
-  const planDays = useMemo(() => preview ? previewWeek(profile) : activePlan?.plan_json.days ?? [],
-    [preview, profile, activePlan]);
+  const [menu,setMenu] = useState<'Kerala'|'My plan'>('Kerala');
+  const regional = menu === 'Kerala';
+  const preview = regional || isDemoSession || (!!activePlan && !activePlan.plan_json.engine);
+  const planDays = useMemo(() => preview ? previewWeek(profile, regional) : activePlan?.plan_json.days ?? [],
+    [preview, profile, activePlan, regional]);
   const selected = planDays.find(d=>d.day_index===day);
   const plannedTodayMeals = (['breakfast', 'lunch', 'snack', 'dinner'] as const)
     .flatMap(key => selected?.meals[key] ? [{
@@ -147,7 +150,7 @@ export function DietPlanScreen() {
     setLoggingId(pm.key);
     try {
       await addCustomMeal({
-        foodId: preview ? null : pm.food_id,
+        foodId: preview && !regional ? null : pm.food_id,
         name: pm.name,
         category: pm.category,
         amountG: pm.amount_g,
@@ -155,7 +158,7 @@ export function DietPlanScreen() {
         proteinG: Math.round(pm.protein_g),
         carbsG: Math.round(pm.carbs_g),
         fatG: Math.round(pm.fats_g),
-        source: preview ? 'user-provided' : 'curated',
+        source: preview && !regional ? 'user-provided' : 'curated',
       });
     } catch {
       Alert.alert('Meal Log Failed', 'Could not log planned meal.');
@@ -227,8 +230,14 @@ export function DietPlanScreen() {
         </View>
       </View>
 
+      <View style={{gap:10,marginBottom:18}}>
+        <SegmentedControl options={['Kerala','My plan'] as const} value={menu} onChange={setMenu}/>
+        {regional && <Text style={{color:theme.textSecondary,lineHeight:19}}>
+          {isDemoSession ? 'Sample Kerala week.' : 'Kerala suggestions use your calorie goal. Logging saves a meal for today without replacing your saved plan.'}
+        </Text>}
+      </View>
       {preview && !plannedTodayMeals.length && <Text style={{color:theme.textSecondary,marginBottom:18}}>
-        No compatible preview for these settings. Use manual tracking and keep your exclusions.
+        No matching week for these settings. Check your profile or use manual tracking. Keep your food exclusions.
       </Text>}
       {plannedTodayMeals.length > 0 ? (
         <View style={styles.planSection}>
@@ -260,7 +269,7 @@ export function DietPlanScreen() {
               </TouchableOpacity>
             ))}
           </View>
-          {preview && <Text style={{color:theme.textSecondary,lineHeight:19}}>
+          {preview && !regional && <Text style={{color:theme.textSecondary,lineHeight:19}}>
             {isDemoSession ? 'Sample menu using the demo calorie goal.' : 'Local meal preview. Your saved plan uses the earlier catalogue.'}
           </Text>}
           {selected && selected.daily_protein != null && (
@@ -274,6 +283,9 @@ export function DietPlanScreen() {
               <Text style={{color:theme.textSecondary,fontSize:12}}>Recipe estimates from IFCT 2017 and USDA</Text>
             </View>
           )}
+          {regional && <Text style={{color:theme.textSecondary,fontSize:12,lineHeight:18}}>
+            Adapted from <Text accessibilityRole="link" style={{textDecorationLine:'underline'}} onPress={()=>Linking.openURL('https://huggingface.co/datasets/Fathi7ma/kerala-recipes')}>Fathi7ma / Kerala Recipes</Text> (<Text accessibilityRole="link" style={{textDecorationLine:'underline'}} onPress={()=>Linking.openURL('https://creativecommons.org/licenses/by/4.0/')}>CC BY 4.0</Text>). Portions and ingredients vary. Check all ingredients, oils and seasonings for allergies.
+          </Text>}
           {day !== today && (
             <Text style={{ color: theme.textSecondary }}>
               Logging a meal adds it to today’s intake.
@@ -298,6 +310,7 @@ export function DietPlanScreen() {
                   <Text style={[styles.mealName, { color: theme.textPrimary }]}>
                     {pm.name}
                   </Text>
+                  {localNames.has(pm.food_id) && <Text style={{color:theme.textSecondary,fontSize:13,lineHeight:21}}>{localNames.get(pm.food_id)}</Text>}
                   <Text style={[styles.mealMacros, { color: theme.textSecondary }]}>
                     {Math.round(pm.calories)} kcal • P {Math.round(pm.protein_g)}g • C{' '}
                     {Math.round(pm.carbs_g)}g • F {Math.round(pm.fats_g)}g

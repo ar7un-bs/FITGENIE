@@ -1,10 +1,18 @@
 # FitGenie recipe catalogue
 
-The planner uses 35 original recipes built from 58 ingredient records. They include 10 breakfasts, 16 main dishes and 9 snacks. Every recipe combines ingredients from both sources. These dishes are FitGenie estimates, not dishes officially analysed or endorsed by USDA or ICMR–NIN.
+The planner uses 60 recipes built from 61 ingredient records. They include 18 breakfasts, 27 main dishes and 15 snacks. Every recipe combines ingredients from both sources. These dishes are FitGenie estimates, not dishes officially analysed or endorsed by USDA or ICMR–NIN.
+
+## Kerala menu
+
+The 25 added combinations are adaptations of [Fathi7ma, Kerala Recipes & Meal Pairings](https://huggingface.co/datasets/Fathi7ma/kerala-recipes/tree/5c698bbed0552f3826ef14226b490f78da336509), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We used the 89-dish table for Malayalam labels and dish ideas and checked combinations against the pairing graph. Of 25 adaptations, 22 contain at least one documented pairing. The rest are FitGenie variations. The menu also includes six previously available regional options.
+
+To regenerate the metadata, download kerala_dishes.csv and meal_pairs.json from that revision. From the project root run `python nutrition/import_kerala.py ../kerala_dishes.csv ../meal_pairs.json` before the nutrient build below. The curated serving sizes and ingredient substitutions are in kerala.csv. Examples include tilapia for local fish, parboiled rice for matta, coconut kernel to approximate the coconut used in gravies, and brown sugar for jaggery. These changes make the recipes estimates. The dataset is not the source of the calorie counts.
+
+A local weekly selection ranks compatible regional recipes using variety, documented pairings and profile preferences. A muscle-building goal gives protein density extra weight. My plan remains available separately. Serving weights include water, while nutrition uses the listed edible ingredient weights. Recipes are suggestions, not complete cooking instructions.
 
 ## Data and attribution
 
-- U.S. Department of Agriculture, Agricultural Research Service. [FoodData Central](https://fdc.nal.usda.gov/download-datasets/), SR Legacy, April 2018. We used 23 food records from the [USDA CSV archive](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip). Numeric identifiers are FDC IDs.
+- U.S. Department of Agriculture, Agricultural Research Service. [FoodData Central](https://fdc.nal.usda.gov/download-datasets/), SR Legacy, April 2018. We used 26 food records from the [USDA CSV archive](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip). Numeric identifiers are FDC IDs.
 - Longvah T, Ananthan R, Bhaskarachary K, Venkaiah K. [Indian Food Composition Tables 2017](https://nin.res.in/ebooks/IFCT2017_16122024.pdf). National Institute of Nutrition, Indian Council of Medical Research, Hyderabad, Telangana, India. We used 35 ingredient codes from the third-party [@ifct2017/compositions 2.0.9 transcription](https://www.npmjs.com/package/@ifct2017/compositions/v/2.0.9). The adapter licence is included. See the original book for usage terms. NIN requires prior written permission for electronic storage or reproduction of its publication to create a product. Confirm the required rights before distributing a product. Neither raw archive is included.
 
 ## How to read the numbers

@@ -40,6 +40,9 @@ GROUPS = {
     "banana bananas": "E010 E012",
     "onion onions": "G017",
     "tomato tomatoes": "D076",
+    "cabbage": "169975", "lemon citrus": "167747", "sugar": "168833",
+    "payar cherupayar": "B011 B010", "payar vanpayar cowpea": "B005",
+    "mutta": "173424", "meen": "175177", "thenga": "H007 171412",
 }
 
 

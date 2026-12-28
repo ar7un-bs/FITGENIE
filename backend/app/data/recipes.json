@@ -38,6 +38,7 @@
       "pulses",
       "rice",
       "rice, raw, milled",
+      "thenga",
       "tomato",
       "tomato, ripe, local",
       "tomatoes",
@@ -179,6 +180,7 @@
       "vegan"
     ],
     "allergen_tags": [
+      "cherupayar",
       "dal",
       "green gram",
       "green gram, whole",
@@ -194,6 +196,7 @@
       "onion",
       "onion, big",
       "onions",
+      "payar",
       "pulses",
       "rice",
       "rice, raw, milled",
@@ -531,6 +534,7 @@
       "egg, whole, cooked, hard-boiled",
       "eggs",
       "gluten",
+      "mutta",
       "oil",
       "oil, olive, salad or cooking",
       "oils",
@@ -646,6 +650,7 @@
       "vegetarian"
     ],
     "allergen_tags": [
+      "cherupayar",
       "curd",
       "dairy",
       "dal",
@@ -666,6 +671,7 @@
       "onion, big",
       "onions",
       "paneer",
+      "payar",
       "pulses",
       "spinach",
       "yoghurt",
@@ -868,6 +874,7 @@
     "allergen_tags": [
       "carrot, orange",
       "cauliflower",
+      "cherupayar",
       "dal",
       "green gram",
       "green gram, dal",
@@ -882,6 +889,7 @@
       "oil",
       "oil, sunflower, linoleic, (approx. 65%)",
       "oils",
+      "payar",
       "pea",
       "peas",
       "peas, fresh",
@@ -1090,6 +1098,7 @@
       "coconut",
       "coconut oil",
       "coconut, kernel, fresh",
+      "cowpea",
       "cowpea, brown",
       "legume",
       "legumes",
@@ -1101,13 +1110,16 @@
       "onion",
       "onion, big",
       "onions",
+      "payar",
       "pea",
       "peas",
       "peas, fresh",
       "pulses",
       "rice",
       "rice, parboiled, milled",
-      "tree nuts"
+      "thenga",
+      "tree nuts",
+      "vanpayar"
     ],
     "meal_types": [
       "lunch",
@@ -1190,6 +1202,7 @@
       "red gram, dal",
       "rice",
       "rice, raw, milled",
+      "thenga",
       "tomato",
       "tomato, ripe, local",
       "tomatoes",
@@ -1255,6 +1268,7 @@
       "vegan"
     ],
     "allergen_tags": [
+      "cherupayar",
       "dal",
       "green gram",
       "green gram, whole",
@@ -1273,6 +1287,7 @@
       "onion",
       "onion, big",
       "onions",
+      "payar",
       "pulses",
       "spinach",
       "tomato",
@@ -1628,6 +1643,7 @@
       "eggs",
       "legume",
       "legumes",
+      "mutta",
       "nut",
       "nuts",
       "oil",
@@ -1642,6 +1658,7 @@
       "pulses",
       "rice",
       "rice, parboiled, milled",
+      "thenga",
       "tomato",
       "tomato, ripe, local",
       "tomatoes",
@@ -1777,6 +1794,7 @@
       "coconut, kernel, fresh",
       "fish",
       "fish, tilapia, cooked, dry heat",
+      "meen",
       "nut",
       "nuts",
       "oil",
@@ -1786,6 +1804,7 @@
       "rice, brown, long-grain, cooked (includes foods for usda's food distribution program)",
       "seafood",
       "spinach",
+      "thenga",
       "tilapia",
       "tree nuts"
     ],
@@ -1928,6 +1947,7 @@
       "nut",
       "nuts",
       "pulses",
+      "thenga",
       "tree nuts"
     ],
     "meal_types": [
@@ -2259,7 +2279,8 @@
       "cucumber, green, elongate",
       "egg",
       "egg, whole, cooked, hard-boiled",
-      "eggs"
+      "eggs",
+      "mutta"
     ],
     "meal_types": [
       "snack"
@@ -2323,6 +2344,1882 @@
         "name": "Seeds, chia seeds, dried",
         "grams": 20,
         "ref": "USDA 170554"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klappam",
+    "name": "Appam with kadala curry",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 365,
+    "calories_per_ref": 507.49,
+    "protein_g": 15.17,
+    "carbs_g": 79.23,
+    "fats_g": 14.42,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "bengal gram",
+      "chana",
+      "chickpea",
+      "chickpeas",
+      "chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "kadala",
+      "legume",
+      "legumes",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pulses",
+      "rice",
+      "rice, raw, milled",
+      "thenga",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, raw, milled",
+        "grams": 60,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 20,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+        "grams": 100,
+        "ref": "USDA 173757"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 25,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 45,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 3,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klstring",
+    "name": "Idiyappam with mutta masala",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 360,
+    "calories_per_ref": 478.87,
+    "protein_g": 19.25,
+    "carbs_g": 61.0,
+    "fats_g": 16.32,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian"
+    ],
+    "allergen_tags": [
+      "coconut",
+      "coconut oil",
+      "egg",
+      "egg, whole, cooked, hard-boiled",
+      "eggs",
+      "mutta",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "rice",
+      "rice, raw, milled",
+      "thenga",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, raw, milled",
+        "grams": 70,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Egg, whole, cooked, hard-boiled",
+        "grams": 100,
+        "ref": "USDA 173424"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 35,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 65,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 5,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klkadala",
+    "name": "Idiyappam with black chickpea curry",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 375,
+    "calories_per_ref": 516.92,
+    "protein_g": 16.1,
+    "carbs_g": 85.25,
+    "fats_g": 12.36,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "bengal gram",
+      "chana",
+      "chickpea",
+      "chickpeas",
+      "chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "kadala",
+      "legume",
+      "legumes",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pulses",
+      "rice",
+      "rice, raw, milled",
+      "thenga",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, raw, milled",
+        "grams": 65,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+        "grams": 110,
+        "ref": "USDA 173757"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 25,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 40,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 12,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 4,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klupma",
+    "name": "Rava upma with coconut chutney",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 300,
+    "calories_per_ref": 394.94,
+    "protein_g": 11.49,
+    "carbs_g": 54.36,
+    "fats_g": 13.82,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "atta",
+      "carrot, orange",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "gluten",
+      "legume",
+      "legumes",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pea",
+      "peas",
+      "peas, fresh",
+      "pulses",
+      "thenga",
+      "tree nuts",
+      "wheat",
+      "wheat, semolina"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "name": "Wheat, semolina",
+        "grams": 65,
+        "ref": "IFCT A022"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 22,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Carrot, orange",
+        "grams": 35,
+        "ref": "IFCT F002"
+      },
+      {
+        "name": "Peas, fresh",
+        "grams": 35,
+        "ref": "IFCT D061"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 25,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 4,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-kldosa",
+    "name": "Dosa with sambar",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 380,
+    "calories_per_ref": 438.84,
+    "protein_g": 16.64,
+    "carbs_g": 75.51,
+    "fats_g": 6.54,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "black gram",
+      "black gram, dal",
+      "carrot, orange",
+      "coconut",
+      "coconut oil",
+      "dal",
+      "legume",
+      "legumes",
+      "lentil",
+      "lentils",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pulses",
+      "red gram",
+      "red gram, dal",
+      "rice",
+      "rice, raw, milled",
+      "thenga",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "toor",
+      "tree nuts",
+      "urad"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, raw, milled",
+        "grams": 55,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Black gram, dal",
+        "grams": 18,
+        "ref": "IFCT B003"
+      },
+      {
+        "name": "Red gram, dal",
+        "grams": 32,
+        "ref": "IFCT B021"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 55,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 20,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Carrot, orange",
+        "grams": 40,
+        "ref": "IFCT F002"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 5,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klputtu",
+    "name": "Puttu with steamed banana",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 295,
+    "calories_per_ref": 417.32,
+    "protein_g": 7.02,
+    "carbs_g": 72.66,
+    "fats_g": 10.11,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "banana",
+      "banana, ripe, poovam",
+      "bananas",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "rice",
+      "rice, raw, milled",
+      "thenga",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, raw, milled",
+        "grams": 60,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 18,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Banana, ripe, poovam",
+        "grams": 105,
+        "ref": "IFCT E010"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 2,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klidli",
+    "name": "Idli with tomato chutney",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 295,
+    "calories_per_ref": 398.93,
+    "protein_g": 12.89,
+    "carbs_g": 70.24,
+    "fats_g": 6.29,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "black gram",
+      "black gram, dal",
+      "coconut",
+      "coconut oil",
+      "dal",
+      "legume",
+      "legumes",
+      "lentil",
+      "lentils",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pulses",
+      "rice",
+      "rice, raw, milled",
+      "thenga",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "tree nuts",
+      "urad"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, raw, milled",
+        "grams": 65,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Black gram, dal",
+        "grams": 28,
+        "ref": "IFCT B003"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 100,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 25,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 5,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klstew",
+    "name": "Appam with Kerala chicken stew",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 400,
+    "calories_per_ref": 565.88,
+    "protein_g": 36.51,
+    "carbs_g": 57.51,
+    "fats_g": 19.55,
+    "diet_tags": [
+      "any",
+      "non_vegetarian"
+    ],
+    "allergen_tags": [
+      "carrot, orange",
+      "chicken",
+      "chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "meat",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "poultry",
+      "rice",
+      "rice, raw, milled",
+      "thenga",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, raw, milled",
+        "grams": 65,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 28,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+        "grams": 95,
+        "ref": "USDA 171477"
+      },
+      {
+        "name": "Carrot, orange",
+        "grams": 45,
+        "ref": "IFCT F002"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 25,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 4,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klpathiri",
+    "name": "Malabar pathiri with chicken curry",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 410,
+    "calories_per_ref": 642.79,
+    "protein_g": 45.57,
+    "carbs_g": 69.57,
+    "fats_g": 18.35,
+    "diet_tags": [
+      "any",
+      "non_vegetarian"
+    ],
+    "allergen_tags": [
+      "chicken",
+      "chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "meat",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "poultry",
+      "rice",
+      "rice, raw, milled",
+      "thenga",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, raw, milled",
+        "grams": 80,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+        "grams": 120,
+        "ref": "USDA 171477"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 20,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 40,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 70,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 5,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klfish",
+    "name": "Nadan meen curry with matta-style rice and cabbage thoran",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 485,
+    "calories_per_ref": 623.85,
+    "protein_g": 43.08,
+    "carbs_g": 73.0,
+    "fats_g": 17.51,
+    "diet_tags": [
+      "any",
+      "non_vegetarian"
+    ],
+    "allergen_tags": [
+      "cabbage",
+      "cabbage, raw",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "fish",
+      "fish, tilapia, cooked, dry heat",
+      "meen",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "rice",
+      "rice, parboiled, milled",
+      "seafood",
+      "thenga",
+      "tilapia",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, parboiled, milled",
+        "grams": 80,
+        "ref": "IFCT A014"
+      },
+      {
+        "name": "Fish, tilapia, cooked, dry heat",
+        "grams": 130,
+        "ref": "USDA 175177"
+      },
+      {
+        "name": "Cabbage, raw",
+        "grams": 90,
+        "ref": "USDA 169975"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 15,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 35,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 65,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 7,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klmolee",
+    "name": "Appam with meen molee",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 440,
+    "calories_per_ref": 690.5,
+    "protein_g": 44.37,
+    "carbs_g": 73.41,
+    "fats_g": 23.77,
+    "diet_tags": [
+      "any",
+      "non_vegetarian"
+    ],
+    "allergen_tags": [
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "fish",
+      "fish, tilapia, cooked, dry heat",
+      "meen",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "rice",
+      "rice, raw, milled",
+      "seafood",
+      "thenga",
+      "tilapia",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, raw, milled",
+        "grams": 85,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 35,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Fish, tilapia, cooked, dry heat",
+        "grams": 135,
+        "ref": "USDA 175177"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 35,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 50,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 5,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klkanji",
+    "name": "Matta-style kanji with payar and cabbage thoran",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 575,
+    "calories_per_ref": 516.74,
+    "protein_g": 18.17,
+    "carbs_g": 77.75,
+    "fats_g": 14.27,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "cabbage",
+      "cabbage, raw",
+      "cherupayar",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "dal",
+      "green gram",
+      "green gram, whole",
+      "legume",
+      "legumes",
+      "lentil",
+      "lentils",
+      "moong",
+      "mung",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "payar",
+      "pulses",
+      "rice",
+      "rice, parboiled, milled",
+      "thenga",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, parboiled, milled",
+        "grams": 60,
+        "ref": "IFCT A014"
+      },
+      {
+        "name": "Green gram, whole",
+        "grams": 50,
+        "ref": "IFCT B011"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 20,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Cabbage, raw",
+        "grams": 90,
+        "ref": "USDA 169975"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 20,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 5,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klavial",
+    "name": "Rice with avial and parippu curry",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 525,
+    "calories_per_ref": 598.07,
+    "protein_g": 20.04,
+    "carbs_g": 87.28,
+    "fats_g": 17.64,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian"
+    ],
+    "allergen_tags": [
+      "carrot, orange",
+      "cherupayar",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "cucumber, green, elongate",
+      "curd",
+      "dairy",
+      "dal",
+      "green gram",
+      "green gram, dal",
+      "lactose",
+      "legume",
+      "legumes",
+      "lentil",
+      "lentils",
+      "milk",
+      "moong",
+      "mung",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "paneer",
+      "payar",
+      "pulses",
+      "rice",
+      "rice, parboiled, milled",
+      "thenga",
+      "tree nuts",
+      "yoghurt",
+      "yogurt",
+      "yogurt, plain, whole milk"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, parboiled, milled",
+        "grams": 70,
+        "ref": "IFCT A014"
+      },
+      {
+        "name": "Carrot, orange",
+        "grams": 60,
+        "ref": "IFCT F002"
+      },
+      {
+        "name": "Cucumber, green, elongate",
+        "grams": 65,
+        "ref": "IFCT D043"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 23,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Green gram, dal",
+        "grams": 45,
+        "ref": "IFCT B010"
+      },
+      {
+        "name": "Yogurt, plain, whole milk",
+        "grams": 55,
+        "ref": "USDA 171284"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 5,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klparippu",
+    "name": "Choru with parippu and cheera thoran",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 460,
+    "calories_per_ref": 606.9,
+    "protein_g": 22.2,
+    "carbs_g": 92.37,
+    "fats_g": 15.25,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "cherupayar",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "dal",
+      "green gram",
+      "green gram, dal",
+      "legume",
+      "legumes",
+      "lentil",
+      "lentils",
+      "moong",
+      "mung",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "payar",
+      "pulses",
+      "rice",
+      "rice, parboiled, milled",
+      "spinach",
+      "thenga",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, parboiled, milled",
+        "grams": 75,
+        "ref": "IFCT A014"
+      },
+      {
+        "name": "Green gram, dal",
+        "grams": 55,
+        "ref": "IFCT B010"
+      },
+      {
+        "name": "Spinach",
+        "grams": 100,
+        "ref": "IFCT C033"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 25,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 18,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 6,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klrasam",
+    "name": "Matta-style rice with tomato rasam and kadala curry",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 530,
+    "calories_per_ref": 634.58,
+    "protein_g": 19.8,
+    "carbs_g": 98.89,
+    "fats_g": 17.76,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "bengal gram",
+      "chana",
+      "chickpea",
+      "chickpeas",
+      "chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "kadala",
+      "legume",
+      "legumes",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pulses",
+      "rice",
+      "rice, parboiled, milled",
+      "thenga",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, parboiled, milled",
+        "grams": 70,
+        "ref": "IFCT A014"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 120,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+        "grams": 135,
+        "ref": "USDA 173757"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 35,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 20,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 5,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-kllemon",
+    "name": "Naranga choru with mutta masala",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 405,
+    "calories_per_ref": 611.36,
+    "protein_g": 24.27,
+    "carbs_g": 72.83,
+    "fats_g": 24.36,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian"
+    ],
+    "allergen_tags": [
+      "citrus",
+      "coconut",
+      "coconut oil",
+      "egg",
+      "egg, whole, cooked, hard-boiled",
+      "eggs",
+      "groundnut",
+      "groundnuts",
+      "legume",
+      "legumes",
+      "lemon",
+      "lemon juice, raw",
+      "mutta",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "peanut",
+      "peanuts",
+      "peanuts, all types, dry-roasted, without salt",
+      "pulses",
+      "rice",
+      "rice, raw, milled",
+      "thenga",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, raw, milled",
+        "grams": 80,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Lemon juice, raw",
+        "grams": 20,
+        "ref": "USDA 167747"
+      },
+      {
+        "name": "Egg, whole, cooked, hard-boiled",
+        "grams": 105,
+        "ref": "USDA 173424"
+      },
+      {
+        "name": "Peanuts, all types, dry-roasted, without salt",
+        "grams": 15,
+        "ref": "USDA 173806"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 60,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 30,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 5,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klmoru",
+    "name": "Choru with moru curry and carrot thoran",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 485,
+    "calories_per_ref": 637.01,
+    "protein_g": 19.53,
+    "carbs_g": 90.13,
+    "fats_g": 20.95,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian"
+    ],
+    "allergen_tags": [
+      "carrot, orange",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "cowpea",
+      "cowpea, brown",
+      "curd",
+      "dairy",
+      "lactose",
+      "legume",
+      "legumes",
+      "milk",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "paneer",
+      "payar",
+      "pulses",
+      "rice",
+      "rice, parboiled, milled",
+      "thenga",
+      "tree nuts",
+      "vanpayar",
+      "yoghurt",
+      "yogurt",
+      "yogurt, plain, whole milk"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, parboiled, milled",
+        "grams": 75,
+        "ref": "IFCT A014"
+      },
+      {
+        "name": "Yogurt, plain, whole milk",
+        "grams": 135,
+        "ref": "USDA 171284"
+      },
+      {
+        "name": "Carrot, orange",
+        "grams": 95,
+        "ref": "IFCT F002"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 25,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Cowpea, brown",
+        "grams": 35,
+        "ref": "IFCT B005"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 5,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klbeet",
+    "name": "Choru with beetroot thoran and vanpayar",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 485,
+    "calories_per_ref": 613.76,
+    "protein_g": 20.17,
+    "carbs_g": 97.57,
+    "fats_g": 14.47,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "beet root",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "cowpea",
+      "cowpea, brown",
+      "legume",
+      "legumes",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "payar",
+      "pulses",
+      "rice",
+      "rice, parboiled, milled",
+      "thenga",
+      "tree nuts",
+      "vanpayar"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, parboiled, milled",
+        "grams": 75,
+        "ref": "IFCT A014"
+      },
+      {
+        "name": "Cowpea, brown",
+        "grams": 55,
+        "ref": "IFCT B005"
+      },
+      {
+        "name": "Beet root",
+        "grams": 105,
+        "ref": "IFCT F001"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 20,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 20,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 5,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klchana",
+    "name": "Chappathi with kadala curry",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 390,
+    "calories_per_ref": 617.16,
+    "protein_g": 22.51,
+    "carbs_g": 97.0,
+    "fats_g": 15.32,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "atta",
+      "bengal gram",
+      "chana",
+      "chickpea",
+      "chickpeas",
+      "chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "gluten",
+      "kadala",
+      "legume",
+      "legumes",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pulses",
+      "thenga",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "tree nuts",
+      "wheat",
+      "wheat flour, atta"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Wheat flour, atta",
+        "grams": 85,
+        "ref": "IFCT A019"
+      },
+      {
+        "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+        "grams": 135,
+        "ref": "USDA 173757"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 60,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 30,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 15,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 4,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klkozh",
+    "name": "Kozhukatta with coconut and brown sugar",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 100,
+    "calories_per_ref": 217.05,
+    "protein_g": 3.09,
+    "carbs_g": 37.69,
+    "fats_g": 5.96,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "nut",
+      "nuts",
+      "rice",
+      "rice, raw, milled",
+      "sugar",
+      "sugars, brown",
+      "thenga",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, raw, milled",
+        "grams": 32,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 14,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Sugars, brown",
+        "grams": 12,
+        "ref": "USDA 168833"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klsamb",
+    "name": "Sambharam with steamed banana",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 320,
+    "calories_per_ref": 193.36,
+    "protein_g": 5.98,
+    "carbs_g": 31.58,
+    "fats_g": 4.45,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian"
+    ],
+    "allergen_tags": [
+      "banana",
+      "banana, ripe, poovam",
+      "bananas",
+      "curd",
+      "dairy",
+      "lactose",
+      "milk",
+      "paneer",
+      "yoghurt",
+      "yogurt",
+      "yogurt, plain, whole milk"
+    ],
+    "meal_types": [
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "name": "Yogurt, plain, whole milk",
+        "grams": 125,
+        "ref": "USDA 171284"
+      },
+      {
+        "name": "Banana, ripe, poovam",
+        "grams": 110,
+        "ref": "IFCT E010"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klvada",
+    "name": "Parippu vada with tomato chutney",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 125,
+    "calories_per_ref": 192.14,
+    "protein_g": 8.56,
+    "carbs_g": 23.15,
+    "fats_g": 6.79,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "coconut",
+      "coconut oil",
+      "dal",
+      "legume",
+      "legumes",
+      "lentil",
+      "lentils",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pulses",
+      "red gram",
+      "red gram, dal",
+      "thenga",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "toor",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "name": "Red gram, dal",
+        "grams": 36,
+        "ref": "IFCT B021"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 20,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 50,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 6,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klunni",
+    "name": "Banana unniyappam with coconut",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 100,
+    "calories_per_ref": 232.11,
+    "protein_g": 2.97,
+    "carbs_g": 37.46,
+    "fats_g": 7.56,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "banana",
+      "banana, ripe, poovam",
+      "bananas",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "rice",
+      "rice, raw, milled",
+      "sugar",
+      "sugars, brown",
+      "thenga",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, raw, milled",
+        "grams": 25,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Banana, ripe, poovam",
+        "grams": 45,
+        "ref": "IFCT E010"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 8,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Sugars, brown",
+        "grams": 7,
+        "ref": "USDA 168833"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 4,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-klpani",
+    "name": "Kuzhi paniyaram with coconut chutney",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 125,
+    "calories_per_ref": 195.08,
+    "protein_g": 4.86,
+    "carbs_g": 26.44,
+    "fats_g": 7.44,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "black gram",
+      "black gram, dal",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "dal",
+      "legume",
+      "legumes",
+      "lentil",
+      "lentils",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pulses",
+      "rice",
+      "rice, raw, milled",
+      "thenga",
+      "tree nuts",
+      "urad"
+    ],
+    "meal_types": [
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, raw, milled",
+        "grams": 25,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Black gram, dal",
+        "grams": 10,
+        "ref": "IFCT B003"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 12,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 10,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 3,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-kluzh",
+    "name": "Uzhunnu vada with chutney",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 100,
+    "calories_per_ref": 213.76,
+    "protein_g": 8.63,
+    "carbs_g": 19.63,
+    "fats_g": 10.7,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "black gram",
+      "black gram, dal",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "dal",
+      "legume",
+      "legumes",
+      "lentil",
+      "lentils",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pulses",
+      "thenga",
+      "tree nuts",
+      "urad"
+    ],
+    "meal_types": [
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "name": "Black gram, dal",
+        "grams": 35,
+        "ref": "IFCT B003"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 12,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 10,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 6,
+        "ref": "USDA 171412"
       }
     ]
   }

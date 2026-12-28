@@ -1,0 +1,205 @@
+{
+  "recipe-v1-klappam": {
+    "malayalam": "അപ്പം · കടല കറി",
+    "dishes": [
+      "appam",
+      "kadala_curry"
+    ],
+    "paired": true
+  },
+  "recipe-v1-klstring": {
+    "malayalam": "ഇഡ്യാപ്പം · മുട്ട മസാല",
+    "dishes": [
+      "idiyappam",
+      "egg_masala"
+    ],
+    "paired": true
+  },
+  "recipe-v1-klkadala": {
+    "malayalam": "ഇഡ്യാപ്പം · കടല കറി",
+    "dishes": [
+      "idiyappam",
+      "kadala_curry"
+    ],
+    "paired": true
+  },
+  "recipe-v1-klupma": {
+    "malayalam": "ഉപ്പുമാവ് · തേങ്ങ ചമ്മന്തി",
+    "dishes": [
+      "upma",
+      "coconut_chutney"
+    ],
+    "paired": true
+  },
+  "recipe-v1-kldosa": {
+    "malayalam": "ദോശ · സാമ്പാർ",
+    "dishes": [
+      "dosa",
+      "sambar"
+    ],
+    "paired": true
+  },
+  "recipe-v1-klputtu": {
+    "malayalam": "പുട്ട് · ആവിയിൽ വേവിച്ച പഴം",
+    "dishes": [
+      "puttu",
+      "steamed_banana"
+    ],
+    "paired": true
+  },
+  "recipe-v1-klidli": {
+    "malayalam": "ഇഡ്ഡലി · തക്കാളി ചട്നി",
+    "dishes": [
+      "idli",
+      "tomato_chutney"
+    ],
+    "paired": true
+  },
+  "recipe-v1-klstew": {
+    "malayalam": "അപ്പം · ചിക്കൻ സ്റ്റ്യൂ",
+    "dishes": [
+      "appam",
+      "chicken_stew"
+    ],
+    "paired": true
+  },
+  "recipe-v1-klpathiri": {
+    "malayalam": "അരി പത്തിരി · നാടൻ ചിക്കൻ കറി",
+    "dishes": [
+      "pathiri",
+      "chicken_curry"
+    ],
+    "paired": true
+  },
+  "recipe-v1-klfish": {
+    "malayalam": "നാടൻ മീൻ കറി · ചോറ് · തോരൻ",
+    "dishes": [
+      "meen_curry",
+      "steamed_rice",
+      "thoran"
+    ],
+    "paired": true
+  },
+  "recipe-v1-klmolee": {
+    "malayalam": "അപ്പം · മീൻ മൊളി",
+    "dishes": [
+      "appam",
+      "meen_molee"
+    ],
+    "paired": true
+  },
+  "recipe-v1-klkanji": {
+    "malayalam": "കഞ്ഞി · തോരൻ",
+    "dishes": [
+      "kerala_kanji",
+      "thoran"
+    ],
+    "paired": true
+  },
+  "recipe-v1-klavial": {
+    "malayalam": "അവിയൽ · ചോറ് · പരിപ്പ് കറി",
+    "dishes": [
+      "avial",
+      "steamed_rice",
+      "parippu_curry"
+    ],
+    "paired": true
+  },
+  "recipe-v1-klparippu": {
+    "malayalam": "പരിപ്പ് കറി · ചോറ് · തോരൻ",
+    "dishes": [
+      "parippu_curry",
+      "steamed_rice",
+      "thoran"
+    ],
+    "paired": true
+  },
+  "recipe-v1-klrasam": {
+    "malayalam": "കേരള രസം · ചോറ് · കടല കറി",
+    "dishes": [
+      "kerala_rasam",
+      "steamed_rice",
+      "kadala_curry"
+    ],
+    "paired": true
+  },
+  "recipe-v1-kllemon": {
+    "malayalam": "നാരങ്ങാ ചോറ് · മുട്ട മസാല",
+    "dishes": [
+      "naranga_choru",
+      "egg_masala"
+    ],
+    "paired": true
+  },
+  "recipe-v1-klmoru": {
+    "malayalam": "മോരു കറി · ചോറ് · തോരൻ",
+    "dishes": [
+      "moru_curry",
+      "steamed_rice",
+      "thoran"
+    ],
+    "paired": true
+  },
+  "recipe-v1-klbeet": {
+    "malayalam": "തോരൻ · ചോറ്",
+    "dishes": [
+      "thoran",
+      "steamed_rice"
+    ],
+    "paired": true
+  },
+  "recipe-v1-klchana": {
+    "malayalam": "ചപ്പാത്തി · കടല കറി",
+    "dishes": [
+      "chappathi",
+      "kadala_curry"
+    ],
+    "paired": true
+  },
+  "recipe-v1-klkozh": {
+    "malayalam": "കൊഴുക്കട്ട",
+    "dishes": [
+      "kozhukatta"
+    ],
+    "paired": false
+  },
+  "recipe-v1-klsamb": {
+    "malayalam": "സംഭാരം · ആവിയിൽ വേവിച്ച പഴം",
+    "dishes": [
+      "sambharam",
+      "steamed_banana"
+    ],
+    "paired": false
+  },
+  "recipe-v1-klvada": {
+    "malayalam": "പരിപ്പ് വട · തക്കാളി ചട്നി",
+    "dishes": [
+      "parippu_vada",
+      "tomato_chutney"
+    ],
+    "paired": true
+  },
+  "recipe-v1-klunni": {
+    "malayalam": "ഉന്നിയപ്പം",
+    "dishes": [
+      "unniyappam"
+    ],
+    "paired": false
+  },
+  "recipe-v1-klpani": {
+    "malayalam": "കുഴി പനിയാരം · തേങ്ങ ചമ്മന്തി",
+    "dishes": [
+      "kuzhi_paniyaram",
+      "coconut_chutney"
+    ],
+    "paired": true
+  },
+  "recipe-v1-kluzh": {
+    "malayalam": "ഉഴുന്ന് വട · തേങ്ങ ചമ്മന്തി",
+    "dishes": [
+      "uzhunnu_vada",
+      "coconut_chutney"
+    ],
+    "paired": true
+  }
+}

@@ -1,0 +1,26 @@
+key,meal,name,estimated_serving_g,ingredients,dishes
+klappam,B,Appam with kadala curry,365,A015:60 H007:20 173757:100 G017:25 D076:45 171412:3,appam kadala_curry
+klstring,B,Idiyappam with mutta masala,360,A015:70 173424:100 G017:35 D076:65 171412:5,idiyappam egg_masala
+klkadala,B,Idiyappam with black chickpea curry,375,A015:65 173757:110 G017:25 D076:40 H007:12 171412:4,idiyappam kadala_curry
+klupma,B,Rava upma with coconut chutney,300,A022:65 H007:22 F002:35 D061:35 G017:25 171412:4,upma coconut_chutney
+kldosa,B,Dosa with sambar,380,A015:55 B003:18 B021:32 D076:55 G017:20 F002:40 171412:5,dosa sambar
+klputtu,B,Puttu with steamed banana,295,A015:60 H007:18 E010:105 171412:2,puttu steamed_banana
+klidli,B,Idli with tomato chutney,295,A015:65 B003:28 D076:100 G017:25 171412:5,idli tomato_chutney
+klstew,B,Appam with Kerala chicken stew,400,A015:65 H007:28 171477:95 F002:45 G017:25 171412:4,appam chicken_stew
+klpathiri,M,Malabar pathiri with chicken curry,410,A015:80 171477:120 H007:20 G017:40 D076:70 171412:5,pathiri chicken_curry
+klfish,M,Nadan meen curry with matta-style rice and cabbage thoran,485,A014:80 175177:130 169975:90 H007:15 G017:35 D076:65 171412:7,meen_curry steamed_rice thoran
+klmolee,M,Appam with meen molee,440,A015:85 H007:35 175177:135 G017:35 D076:50 171412:5,appam meen_molee
+klkanji,M,Matta-style kanji with payar and cabbage thoran,575,A014:60 B011:50 H007:20 169975:90 G017:20 171412:5,kerala_kanji thoran
+klavial,M,Rice with avial and parippu curry,525,A014:70 F002:60 D043:65 H007:23 B010:45 171284:55 171412:5,avial steamed_rice parippu_curry
+klparippu,M,Choru with parippu and cheera thoran,460,A014:75 B010:55 C033:100 G017:25 H007:18 171412:6,parippu_curry steamed_rice thoran
+klrasam,M,Matta-style rice with tomato rasam and kadala curry,530,A014:70 D076:120 173757:135 G017:35 H007:20 171412:5,kerala_rasam steamed_rice kadala_curry
+kllemon,M,Naranga choru with mutta masala,405,A015:80 167747:20 173424:105 173806:15 D076:60 G017:30 171412:5,naranga_choru egg_masala
+klmoru,M,Choru with moru curry and carrot thoran,485,A014:75 171284:135 F002:95 H007:25 B005:35 171412:5,moru_curry steamed_rice thoran
+klbeet,M,Choru with beetroot thoran and vanpayar,485,A014:75 B005:55 F001:105 H007:20 G017:20 171412:5,thoran steamed_rice
+klchana,M,Chappathi with kadala curry,390,A019:85 173757:135 D076:60 G017:30 H007:15 171412:4,chappathi kadala_curry
+klkozh,S,Kozhukatta with coconut and brown sugar,100,A015:32 H007:14 168833:12,kozhukatta
+klsamb,S,Sambharam with steamed banana,320,171284:125 E010:110,sambharam steamed_banana
+klvada,S,Parippu vada with tomato chutney,125,B021:36 G017:20 D076:50 171412:6,parippu_vada tomato_chutney
+klunni,S,Banana unniyappam with coconut,100,A015:25 E010:45 H007:8 168833:7 171412:4,unniyappam
+klpani,S,Kuzhi paniyaram with coconut chutney,125,A015:25 B003:10 G017:12 H007:10 171412:3,kuzhi_paniyaram coconut_chutney
+kluzh,S,Uzhunnu vada with chutney,100,B003:35 G017:12 H007:10 171412:6,uzhunnu_vada coconut_chutney

@@ -33,6 +33,7 @@ for (const purpose of ["signup", "recovery"]) {
 }
 
 const {
+  deliveryAddress,
   validEmail,
   checkPassword,
   sendCode,
@@ -81,6 +82,7 @@ test("New passwords must match and have eight characters", () => {
 });
 
 test("Login sends codes for existing accounts only and resend uses the correct API for each purpose", async () => {
+  const address = "mock@fitgenie.in";
   const calls = [];
   const record = (method) => async (arg) => {
     calls.push([method, arg]);
@@ -103,7 +105,7 @@ test("Login sends codes for existing accounts only and resend uses the correct A
 test("A failed send propagates the provider error and gives actionable feedback", async () => {
   const error = { status: 429, code: "over_email_send_rate_limit" };
   await assert.rejects(
-    sendCode({ signInWithOtp: async () => ({ error }) }, address, "login"),
+    sendCode({ signInWithOtp: async () => ({ error }) }, "mock@fitgenie.in", "login"),
     (e) => e === error,
   );
   assert.match(authMessage(error), /limit/);
@@ -116,4 +118,18 @@ test("A failed send propagates the provider error and gives actionable feedback"
     authMessage(new Error("Failed to fetch")),
     /connection|internet/i,
   );
+});
+
+test("Bad addresses never reach a provider",async()=>{
+ let calls=0;
+ const client={resend:async()=>{calls++;return {error:null}}};
+ for(const email of ["a..b@gmail.com","a@foo..com","a@-host.com","a@gmial.com","name@example.org","a@host.test","x@foo.c","a@b.com@"]){
+  await assert.rejects(sendCode(client,email,"signup"));
+ }
+ assert.equal(calls,0);
+});
+test("Development blocks real delivery by default",()=>{
+ global.__DEV__=true;
+ try{assert.throws(()=>deliveryAddress("mock@fitgenie.in"), /Development/);}
+ finally{delete global.__DEV__;}
 });

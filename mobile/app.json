@@ -2,7 +2,7 @@
   "expo": {
     "name": "FitGenie",
     "slug": "fitness-nutrition-ai",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -24,7 +24,8 @@
       "permissions": [
         "CAMERA"
       ],
-      "package": "com.gecidukki.fitnessai"
+      "package": "com.gecidukki.fitnessai",
+      "versionCode": 2
     },
     "web": {
       "favicon": "./assets/favicon.png"

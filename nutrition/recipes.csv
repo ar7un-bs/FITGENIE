@@ -34,3 +34,28 @@ yogurt,S,Papaya with Greek yoghurt and chia,270,E049:110 170903:145 170554:12
 smoothie,S,Banana and peanut butter soy smoothie,275,E012:100 172470:15 172446:160
 egg,S,Boiled egg with cucumber and avocado,175,173424:65 D043:55 171705:55
 berry,S,Pineapple and berry chia cup,250,E053:110 171711:75 170554:20
+klappam,B,Appam with kadala curry,365,A015:60 H007:20 173757:100 G017:25 D076:45 171412:3
+klstring,B,Idiyappam with mutta masala,360,A015:70 173424:100 G017:35 D076:65 171412:5
+klkadala,B,Idiyappam with black chickpea curry,375,A015:65 173757:110 G017:25 D076:40 H007:12 171412:4
+klupma,B,Rava upma with coconut chutney,300,A022:65 H007:22 F002:35 D061:35 G017:25 171412:4
+kldosa,B,Dosa with sambar,380,A015:55 B003:18 B021:32 D076:55 G017:20 F002:40 171412:5
+klputtu,B,Puttu with steamed banana,295,A015:60 H007:18 E010:105 171412:2
+klidli,B,Idli with tomato chutney,295,A015:65 B003:28 D076:100 G017:25 171412:5
+klstew,B,Appam with Kerala chicken stew,400,A015:65 H007:28 171477:95 F002:45 G017:25 171412:4
+klpathiri,M,Malabar pathiri with chicken curry,410,A015:80 171477:120 H007:20 G017:40 D076:70 171412:5
+klfish,M,Nadan meen curry with matta-style rice and cabbage thoran,485,A014:80 175177:130 169975:90 H007:15 G017:35 D076:65 171412:7
+klmolee,M,Appam with meen molee,440,A015:85 H007:35 175177:135 G017:35 D076:50 171412:5
+klkanji,M,Matta-style kanji with payar and cabbage thoran,575,A014:60 B011:50 H007:20 169975:90 G017:20 171412:5
+klavial,M,Rice with avial and parippu curry,525,A014:70 F002:60 D043:65 H007:23 B010:45 171284:55 171412:5
+klparippu,M,Choru with parippu and cheera thoran,460,A014:75 B010:55 C033:100 G017:25 H007:18 171412:6
+klrasam,M,Matta-style rice with tomato rasam and kadala curry,530,A014:70 D076:120 173757:135 G017:35 H007:20 171412:5
+kllemon,M,Naranga choru with mutta masala,405,A015:80 167747:20 173424:105 173806:15 D076:60 G017:30 171412:5
+klmoru,M,Choru with moru curry and carrot thoran,485,A014:75 171284:135 F002:95 H007:25 B005:35 171412:5
+klbeet,M,Choru with beetroot thoran and vanpayar,485,A014:75 B005:55 F001:105 H007:20 G017:20 171412:5
+klchana,M,Chappathi with kadala curry,390,A019:85 173757:135 D076:60 G017:30 H007:15 171412:4
+klkozh,S,Kozhukatta with coconut and brown sugar,100,A015:32 H007:14 168833:12
+klsamb,S,Sambharam with steamed banana,320,171284:125 E010:110
+klvada,S,Parippu vada with tomato chutney,125,B021:36 G017:20 D076:50 171412:6
+klunni,S,Banana unniyappam with coconut,100,A015:25 E010:45 H007:8 168833:7 171412:4
+klpani,S,Kuzhi paniyaram with coconut chutney,125,A015:25 B003:10 G017:12 H007:10 171412:3
+kluzh,S,Uzhunnu vada with chutney,100,B003:35 G017:12 H007:10 171412:6

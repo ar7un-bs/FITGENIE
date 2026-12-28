@@ -4,7 +4,7 @@ import {
   View,
   TextInput,
   TouchableOpacity,
-  Switch,
+
   KeyboardAvoidingView,
   Platform,
   Keyboard,
@@ -13,23 +13,23 @@ import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../types/navigation";
 import { ScreenContainer } from "../components/ScreenContainer";
 import { PasswordField } from "../components/PasswordField";
-import { SegmentedControl } from "../components/SegmentedControl";
+
 import { useAppContext } from "../context/AppContext";
 import { auth, beginSession, clearStoredToken } from "../services/session";
 import { emailProof, type EmailPurpose } from "../services/emailProof";
 import {
   authMessage,
   validEmail,
+  deliveryAddress,
   checkPassword,
   sendCode,
 } from "../services/authFlow";
 
+const deadlines = new Map<string, number>();
 const screens = {
   login: ["Welcome back", "Sign in"],
-  otp: ["Welcome back", "Send sign-in code"],
   register: ["Create account", "Create account"],
   verify: ["Verify your email", "Verify and continue"],
-  verifyLogin: ["Check your email", "Verify and sign in"],
   forgot: ["Forgot password?", "Send reset code"],
   reset: ["Check your email", "Verify reset code"],
   newPassword: ["Reset password", "Save new password"],
@@ -38,22 +38,19 @@ const screens = {
 type Mode = keyof typeof screens;
 const verificationScreen = {
   signup: "verify",
-  login: "verifyLogin",
   recovery: "reset",
 } as const;
-const purposes: Partial<Record<Mode, EmailPurpose>> = {
+const purposes: Partial<Record<Mode, Exclude<EmailPurpose, "login">>> = {
   verify: "signup",
-  verifyLogin: "login",
   reset: "recovery",
 };
 const projectUrl = process.env.EXPO_PUBLIC_SUPABASE_URL ?? "";
-const loginMethods = ["Password", "Email OTP"] as const;
 
 export function AuthScreen({
   navigation,
   route,
 }: NativeStackScreenProps<RootStackParamList, "Auth">) {
-  const { theme: t, authenticate, startDemo } = useAppContext();
+  const { theme: t, authenticate } = useAppContext();
   const [mode, setMode] = useState<Mode>(route.params?.initialMode ?? "login");
   const [name, setName] = useState("");
   const [address, setAddress] = useState("");
@@ -61,23 +58,23 @@ export function AuthScreen({
   const [confirm, setConfirm] = useState("");
   const [code, setCode] = useState("");
   const [pasteLink, setPasteLink] = useState(false);
-  const [remember, setRemember] = useState(true);
+  const [review, setReview] = useState(false);
   const [busy, setBusy] = useState(false);
   const pending = useRef(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const purpose = purposes[mode];
-  const isLogin = mode === "login" || mode === "otp";
+  const isLogin = mode === "login";
   const creatingPassword = mode === "register" || mode === "newPassword";
   const [title, action] = screens[mode];
   const email = address.trim().toLowerCase();
   const requestPurpose =
     purpose ??
-    (mode === "otp" ? "login" : mode === "forgot" ? "recovery" : "signup");
+    (mode === "forgot" ? "recovery" : "signup");
   const requestKey = requestPurpose + ":" + email;
-  const deadlines = useRef(new Map<string, number>());
+
   const [now, setNow] = useState(Date.now);
-  const deadline = deadlines.current.get(requestKey) ?? 0;
+  const deadline = deadlines.get(requestKey) ?? 0;
   const remaining = Math.max(0, Math.ceil((deadline - now) / 1000));
   useEffect(() => {
     if (!deadline || deadline <= Date.now()) {
@@ -93,11 +90,13 @@ export function AuthScreen({
 
   function startCooldown() {
     const start = Date.now();
-    deadlines.current.set(requestKey, start + 60000);
+    for (const [k,v] of deadlines) if(v <= start) deadlines.delete(k);
+    deadlines.set(requestKey, start + 60000);
     setNow(start);
   }
   function go(next: Mode, msg = "") {
     Keyboard.dismiss();
+    setReview(false);
     setMode(next);
     setMessage(msg);
     setError("");
@@ -116,19 +115,26 @@ export function AuthScreen({
     try {
       await fn();
     } catch (e) {
+      if ((mode === "forgot" || mode === "register") && deadlines.has(requestKey)) {
+        // A failed request must never imply that a usable code was sent.
+        deadlines.delete(requestKey);
+        setReview(false);
+        setNow(Date.now());
+      }
       setError(authMessage(e));
     } finally {
       pending.current = false;
       setBusy(false);
     }
   }
-  async function requestCode(kind: EmailPurpose) {
+  async function requestCode(kind: Exclude<EmailPurpose, "login">) {
     validEmail(email);
     const next = verificationScreen[kind];
     if (remaining > 0)
       return go(next, "Use the latest email or wait to resend.");
-    await sendCode(auth(), email, kind);
+    deliveryAddress(email);
     startCooldown();
+    await sendCode(auth(), email, kind);
     go(next, "Can’t find the email? Check your spam folder.");
   }
   async function loadProfile() {
@@ -154,7 +160,10 @@ export function AuthScreen({
     if (creatingPassword) checkPassword(password, confirm);
     if (mode === "register") {
       if (name.trim().length < 2) throw Error("Enter your full name.");
+      deliveryAddress(email);
+      if (!review) return setReview(true);
       const client = await beginSession(true);
+      startCooldown();
       const result = await client.signUp({
         email,
         password,
@@ -167,15 +176,16 @@ export function AuthScreen({
           "Email confirmation is disabled. Enable Confirm email in Supabase before registration.",
         );
       }
-      startCooldown();
-      setRemember(true);
       return go(
         "verify",
         "Check your inbox and spam folder. Already registered? Sign in instead.",
       );
     }
-    if (mode === "otp") return requestCode("login");
-    if (mode === "forgot") return requestCode("recovery");
+    if (mode === "forgot") {
+      deliveryAddress(email);
+      if (!review && !remaining) return setReview(true);
+      return requestCode("recovery");
+    }
     if (mode === "newPassword") {
       const { error } = await auth().updateUser({ password });
       if (error) throw error;
@@ -185,7 +195,7 @@ export function AuthScreen({
     if (purpose) {
       const proof = emailProof(code, email, purpose, projectUrl);
       const client = await beginSession(
-        purpose === "recovery" ? false : remember,
+        purpose !== "recovery",
       );
       const { data, error } = await client.verifyOtp(proof);
       if (error) throw error;
@@ -197,8 +207,8 @@ export function AuthScreen({
       }
       if (purpose === "recovery") return go("newPassword");
     } else if (mode === "login") {
-      if (!password) throw Error("Enter your password or choose Email OTP.");
-      const client = await beginSession(remember);
+      if (!password) throw Error("Enter your password.");
+      const client = await beginSession(true);
       const result = await client.signInWithPassword({ email, password });
       if (result.error?.code === "email_not_confirmed")
         return go(
@@ -256,7 +266,7 @@ export function AuthScreen({
               setCode(text);
               if (/^https:\/\//i.test(text.trim())) setPasteLink(true);
             } else if (kind === "name") setName(text);
-            else setAddress(text);
+            else { setReview(false); setAddress(text); }
           }}
           editable={!busy}
           secureTextEntry={isCode && !numeric}
@@ -310,27 +320,11 @@ export function AuthScreen({
             gap: 16,
           }}
         >
-          {isLogin && (
-            <SegmentedControl
-              options={loginMethods}
-              disabled={busy}
-              value={mode === "login" ? "Password" : "Email OTP"}
-              onChange={(choice) => {
-                const next = choice === "Password" ? "login" : "otp";
-                if (mode !== next) go(next);
-              }}
-            />
-          )}
           {mode === "register" && field("name")}
           {!purpose &&
             mode !== "newPassword" &&
             mode !== "profile" &&
             field("email")}
-          {mode === "otp" && (
-            <Text style={hint}>
-              Use the email address on your existing account.
-            </Text>
-          )}
           {purpose && (
             <>
               <Text style={hint}>
@@ -372,23 +366,10 @@ export function AuthScreen({
               />
             </>
           )}
-          {isLogin && (
-            <View
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
-            >
-              <Text style={hint}>Remember me</Text>
-              <Switch
-                accessibilityLabel="Remember me"
-                value={remember}
-                onValueChange={setRemember}
-                disabled={busy}
-              />
-            </View>
-          )}
+          {review && <View style={{padding:12,borderRadius:12,backgroundColor:t.surfaceAlt,gap:4}}>
+            <Text style={{color:t.textPrimary,fontWeight:"700"}}>Send a code to {email}?</Text>
+            <Text style={hint}>Check the spelling and make sure you can open this inbox. Edit the address above to correct it.</Text>
+          </View>}
           {!!message && (
             <Text accessibilityLiveRegion="polite" style={hint}>
               {message}
@@ -419,12 +400,12 @@ export function AuthScreen({
             >
               {busy
                 ? "Please wait…"
-                : (mode === "otp" ||
+                : (
                       mode === "forgot" ||
                       mode === "register") &&
                     remaining
                   ? "Enter existing code"
-                  : action}
+                  : review ? "Send verification code" : mode === "register" || mode === "forgot" ? "Check email address" : action}
             </Text>
           </TouchableOpacity>
           {purpose && (
@@ -452,14 +433,7 @@ export function AuthScreen({
           )}
         </View>
         {mode === "login" && link("Forgot password?", () => go("forgot"))}
-        {mode === "login" &&
-          link("Confirm my email", () =>
-            run(async () => {
-              validEmail(email);
-              go("verify", "Enter your signup code or request a new one.");
-            }),
-          )}
-        {(mode === "otp" || mode === "forgot") &&
+        {mode === "forgot" &&
           !remaining &&
           link("I already have a code", () =>
             run(async () => {
@@ -468,7 +442,6 @@ export function AuthScreen({
             }),
           )}
         {mode === "verify" && link("Change email", () => go("register"))}
-        {mode === "verifyLogin" && link("Change email", () => go("otp"))}
         {mode === "reset" && link("Change email", () => go("forgot"))}
         {isLogin
           ? link("Create account", () => go("register"))
@@ -479,13 +452,6 @@ export function AuthScreen({
                 go("login");
               }),
             )}
-        {(isLogin || mode === "register") &&
-          link("Quick Demo", () =>
-            run(async () => {
-              await startDemo();
-              navigation.replace("ProfileSetup", { isEditing: false });
-            }),
-          )}
       </KeyboardAvoidingView>
     </ScreenContainer>
   );

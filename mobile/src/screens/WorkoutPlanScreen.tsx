@@ -1,3 +1,4 @@
+import { workoutGuide } from '../services/workoutGuide';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Alert, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { CompositeNavigationProp, useNavigation } from '@react-navigation/native';
@@ -28,7 +29,7 @@ const CATEGORIES: ('All' | WorkoutCategory)[] = [
 export function WorkoutPlanScreen() {
   const navigation = useNavigation<WorkoutNavProp>();
   const {
-    theme,
+    theme, profile,
     isDemoSession,
     activePlan,
     exercises,
@@ -74,7 +75,10 @@ export function WorkoutPlanScreen() {
     return activePlan.plan_json.days.find((d) => d.day_index === selectedDayIdx) || null;
   }, [activePlan, selectedDayIdx]);
 
+  const demoTraining = Array.from({length:profile.availableDays},(_,i)=>Math.floor(7*i/profile.availableDays)).includes(selectedDayIdx);
+  const recovery = selectedPlanDay?.is_rest_day ?? (isDemoSession && !demoTraining);
   const dayExercises: ExerciseItem[] = useMemo(() => {
+    if (recovery) return [];
     if (selectedDayIdx === todayIndex || !selectedPlanDay) {
       return exercises;
     }
@@ -94,7 +98,7 @@ export function WorkoutPlanScreen() {
       calories: 65,
       completed: false,
     }));
-  }, [exercises, selectedDayIdx, selectedPlanDay, todayIndex]);
+  }, [exercises, selectedDayIdx, selectedPlanDay, todayIndex, recovery]);
 
   const filtered = useMemo(
     () =>
@@ -102,6 +106,7 @@ export function WorkoutPlanScreen() {
     [category, dayExercises]
   );
 
+  const guide = workoutGuide(profile, selectedDayIdx, recovery, dayExercises.map(e=>e.name));
   const completedCount = dayExercises.filter((e) => e.completed).length;
   const pct =
     dayExercises.length === 0 ? 0 : Math.round((completedCount / dayExercises.length) * 100);
@@ -190,6 +195,10 @@ export function WorkoutPlanScreen() {
         })}
       </View>
 
+      {guide && <View style={{padding:16,borderRadius:18,backgroundColor:theme.surfaceAlt,marginBottom:14,gap:6}}>
+        <Text style={{fontWeight:'800',color:theme.textPrimary}}>{guide.title}</Text>
+        <Text style={{lineHeight:21,color:theme.textSecondary}}>{guide.body}</Text>
+      </View>}
       <View
         style={[
           styles.sessionBanner,
@@ -200,10 +209,10 @@ export function WorkoutPlanScreen() {
           <View style={{ flex: 1 }}>
             <Text style={[styles.sessionEyebrow, { color: theme.textSecondary }]}>
               {DAYS[selectedDayIdx].toUpperCase()} •{' '}
-              {selectedPlanDay?.is_rest_day ? 'RECOVERY DAY' : 'TRAINING SESSION'}
+              {recovery ? 'RECOVERY DAY' : 'TRAINING SESSION'}
             </Text>
             <Text style={[styles.sessionTitle, { color: theme.textPrimary }]}>
-              {selectedPlanDay?.is_rest_day
+              {recovery
                 ? 'Active Recovery & Mobility'
                 : activePlan
                   ? 'Personalized Daily Split'
@@ -291,7 +300,7 @@ export function WorkoutPlanScreen() {
       ) : null}
 
       <View style={styles.list}>
-        {selectedPlanDay?.is_rest_day && filtered.length === 0 ? (
+        {recovery && filtered.length === 0 ? (
           <View
             style={[
               styles.restCard,

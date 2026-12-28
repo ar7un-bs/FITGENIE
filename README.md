@@ -1,5 +1,11 @@
 # FitGenie for Android and VS Code
 
+## Version 1.1
+
+Open FitGenie.code-workspace for development. The separately distributed Android package targets ARM64 phones. Start with [email setup](EMAIL-SETUP.md) before sending to users outside the project team. Use Quick Demo from the welcome screen to test without sending email.
+
+Diet opens the Kerala week. Use My plan to see the server plan or the original demo selection. Kerala meals use the profile calorie goal and supported exclusions. Logging a Kerala portion uses the catalogue record in project A. The Kerala view does not overwrite saved plans. The Train tab adds a warm-up, session time and cool-down to the selected day. See [catalogue sources and limits](nutrition/README.md).
+
 ## Start with the hosted backend
 
 Open `FitGenie.code-workspace` in VS Code. On Windows, run `START.cmd` from the extracted folder. You can also open a terminal in `mobile`, run `npm ci`, then `npx expo start --clear`. Use a compatible Expo Go client or press W to preview the web version.
@@ -17,15 +23,15 @@ The sections below describe the alternative direct Supabase setup and local deve
 
 1. Extract this archive in a fresh directory. Stop the older Expo terminal with Ctrl+C. Use Node 24.3 or newer in the 24.x series.
 2. On Windows double-click START.cmd. Keep your phone and laptop on the same Wi-Fi. Scan the terminal QR with the compatible Expo Go app, or press W for web. If port 3000 is busy, stop the old instance before starting. For a native development build use npm.cmd run android from mobile with Android Studio installed.
-3. Select **Log in** and choose **Password** or **Email OTP**. Use **Create Account** for a new email. If the account has no fitness profile, complete onboarding and activate a plan.
+3. Select **Log in** and enter your email and password. Use **Create Account** for a new email. If the account has no fitness profile, complete onboarding and activate a plan.
 
 ## Try the new meal planner
 
-**Quick Demo** works without a database update. Choose Log in → Quick Demo, complete the profile, then open Diet. Choose a weekday and tap Ingredients for the quantities and source IDs. Demo uses a sample calorie goal. Real accounts use calculated profile targets.
+**Quick Demo** works without a database update. Choose Quick Demo on the welcome screen, complete the profile, then open Diet. Choose a weekday and tap Ingredients for the quantities and source IDs. Demo uses a sample calorie goal. Real accounts use calculated profile targets.
 
 ### Enable saved plans on your existing Supabase project
 
-1. In Supabase SQL Editor, run only [cloud/meal_upgrade.sql](cloud/meal_upgrade.sql) once on your existing FitGenie project. It inserts 35 versioned recipes and replaces the private planning function in one transaction. It keeps the existing tables, users, logs, access policies and saved plans. Do not rerun supabase.sql or cloud/mobile.sql on that project.
+1. In Supabase SQL Editor, run only [cloud/meal_upgrade.sql](cloud/meal_upgrade.sql) once on your existing FitGenie project. It inserts 60 versioned recipes and replaces the private planning function in one transaction. It keeps the existing tables, users, logs, access policies and saved plans. Do not rerun supabase.sql or cloud/mobile.sql on that project.
 2. Start the updated app with START.cmd. Sign in, open **Menu → Goals & Biometrics** and check the profile. Enter individual ingredients separated by commas. Choose workout time and wake-up time. Saving a profile archives the previous plan. Choose **Save & Preview Plan** and **Activate Plan** to start the new week.
 3. Check **Diet** for the daily estimates, ingredients and Log buttons. **Train** shows workouts and **Water & Sleep** shows the calculated schedule. With an older saved plan, the Diet tab labels the new menu as a local preview. Logged preview portions are saved as custom meals. After activation, the database uses recipe IDs to calculate the logged amounts.
 
@@ -52,23 +58,21 @@ See [data sources, limitations and rebuild instructions](nutrition/README.md) an
 The mobile app uses Supabase email authentication. The ZIP does not change your hosted settings. For numeric codes, open your project in the [Supabase dashboard](https://supabase.com/dashboard) and check these settings before testing.
 
 1. In **Authentication → Sign In / Providers**, enable Email, allow new signups and enable **Confirm email**. FitGenie expects verification before onboarding.
-2. In **Authentication → Email → Templates**, open the three templates below. Open each bundled HTML file in a text editor, copy the complete HTML into the corresponding template body, and save. Keep the literal `{{ .Token }}` in each body. These templates send a number instead of a clickable link. They affect every app that uses the same Supabase project.
+2. In **Authentication → Email → Templates**, open the two templates below. Open each bundled HTML file in a text editor, copy the complete HTML into the corresponding template body, and save. Keep the literal `{{ .Token }}` in each body. These templates send a number instead of a clickable link. They affect every app that uses the same Supabase project.
 3. For addresses outside the project team, configure **custom SMTP** in Supabase or use a configured Send Email hook. Supabase’s default sender is restricted to team email addresses and has a low hourly quota. Keep provider credentials in Supabase. No SMTP password or service key belongs in the mobile app.
 4. Test with a mailbox you control. Use the most recent email, including any leading zeros. Check spam and Supabase Auth logs if delivery fails. The app waits 60 seconds before resending. Project rate limits or a mail provider can require a longer wait.
 
 | Supabase template | File | Suggested subject |
 | --- | --- | --- |
 | Confirm sign up | [confirm-signup.html](cloud/email-templates/confirm-signup.html) | Confirm your FitGenie account |
-| Magic link or OTP | [magic-link.html](cloud/email-templates/magic-link.html) | Your FitGenie sign-in code |
 | Reset password | [reset-password.html](cloud/email-templates/reset-password.html) | Reset your FitGenie password |
 
 Existing public Expo settings are in `mobile/.env.local`. The cloud database already contains the schema and function. The email setup needs no SQL changes. Saved recipe plans require the upgrade above.
 
 ## Check the account flows
 
-- **Registration** — Enter a name, email and matching passwords of at least eight characters. Verify the emailed code. To resume later, enter your email on the password sign-in screen and tap **Confirm my email**. A registered user can sign in instead.
+- **Registration** — Enter a name, email and matching passwords of at least eight characters. Verify the emailed code. To resume verification, sign in using your password. Unconfirmed accounts are directed to verification. A registered user can sign in instead.
 - **Password login** — Use **Show** and **Hide** to check the password. If confirmation is still pending, enter the original code or select **Resend code**.
-- **Email OTP login** — Enter an existing account email and tap **Send sign-in code**. Enter the code and select **Verify and sign in**. This option does not register a new account. To resume after closing the app, enter the same email and choose **I already have a code**.
 - **Forgot password** — Request a reset code, verify it, then enter and confirm the new password. Sign in again. The recovery session is temporary.
 - **Link emails** — If the project still sends links, select **Got a link instead?** and paste the original Supabase link without opening it. If you already opened a signup link, try password login. For an already opened recovery or sign-in link request a fresh email.
 - **Profile retry** — If the profile fails to load after verification, use **Retry loading profile**. You don’t need to enter the same code twice.

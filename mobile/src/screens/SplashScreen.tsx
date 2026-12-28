@@ -11,7 +11,7 @@ import { useAppContext } from '../context/AppContext';
 type Props = NativeStackScreenProps<RootStackParamList, 'Splash'>;
 
 export function SplashScreen({ navigation }: Props) {
-  const { theme } = useAppContext();
+  const { theme, startDemo } = useAppContext();
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(20)).current;
 
@@ -103,9 +103,12 @@ export function SplashScreen({ navigation }: Props) {
           </TouchableOpacity>
 
           {/* Terms and Privacy policy */}
-          <Text style={[styles.legalText, { color: theme.textMuted }]}>
-            Try Quick Demo on the next screen to explore without an account.
-          </Text>
+          <TouchableOpacity accessibilityRole="button" onPress={async () => {
+            await startDemo();
+            navigation.replace("ProfileSetup", { isEditing: false });
+          }}>
+            <Text style={[styles.legalText, { color: theme.textSecondary }]}>Quick Demo · No email needed</Text>
+          </TouchableOpacity>
         </Animated.View>
       </SafeAreaView>
     </View>
