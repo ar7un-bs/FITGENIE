@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "FitGenie",
+    "slug": "fitness-nutrition-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#121510",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "FitGenie uses the camera for Food Scanning and Posture Checking."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#121510",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "CAMERA"
+      ],
+      "package": "com.gecidukki.fitnessai"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow FitGenie to access your camera for Food Scanning and Posture Checking.",
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose a profile photo, meal photo or workout video for FitGenie.",
+          "microphonePermission": false
+        }
+      ]
+    ]
+  }
+}

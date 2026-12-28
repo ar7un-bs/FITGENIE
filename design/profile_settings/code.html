@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kora — Profile &amp; Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FCB339',
+        'success': '#1B6E42',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4DF',
+        'on-success-container': '#0B4627',
+        'warning': '#945200',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8CC',
+        'on-warning-container': '#5C3200',
+        'light-primary': '#003EA5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2356C7',
+        'light-on-primary-container': '#CCD7FF',
+        'light-secondary': '#815600',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCB339',
+        'light-on-secondary-container': '#6C4700',
+        'light-tertiary': '#7B2E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A13F00',
+        'light-on-tertiary-container': '#FFCDB8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B22',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E3',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FD',
+        'light-surface-container': '#EDEDF7',
+        'light-surface-container-high': '#E8E7F1',
+        'light-surface-container-highest': '#E2E2EC',
+        'light-on-surface': '#191B22',
+        'light-surface-variant': '#E0E2F2',
+        'light-on-surface-variant': '#434653',
+        'light-outline': '#737685',
+        'light-outline-variant': '#C3C6D6',
+        'light-inverse-surface': '#2E3038',
+        'light-inverse-on-surface': '#F0F0FA',
+        'light-inverse-primary': '#B3C5FF',
+        'dark-primary': '#B3C5FF',
+        'dark-on-primary': '#002A77',
+        'dark-primary-container': '#2356C7',
+        'dark-on-primary-container': '#CCD7FF',
+        'dark-secondary': '#FFBA4B',
+        'dark-on-secondary': '#442B00',
+        'dark-secondary-container': '#CB8901',
+        'dark-on-secondary-container': '#422A00',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#A13F00',
+        'dark-on-tertiary-container': '#FFCDB8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131A',
+        'dark-on-background': '#E2E2EC',
+        'dark-surface': '#11131A',
+        'dark-surface-dim': '#11131A',
+        'dark-surface-bright': '#373941',
+        'dark-surface-container-lowest': '#0C0E15',
+        'dark-surface-container-low': '#191B22',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A31',
+        'dark-surface-container-highest': '#33343C',
+        'dark-on-surface': '#E2E2EC',
+        'dark-surface-variant': '#434653',
+        'dark-on-surface-variant': '#C3C6D6',
+        'dark-outline': '#8D909F',
+        'dark-outline-variant': '#434653',
+        'dark-inverse-surface': '#E2E2EC',
+        'dark-inverse-on-surface': '#2E3038',
+        'dark-inverse-primary': '#2456C7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Profile &amp; settings</h1>
+    </header>
+
+    <main class="flex-1 px-page-margin pb-28 flex flex-col gap-gutter-lg">
+
+      <!-- Identity Block -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="images/image_1.png" alt="Maya Nair" class="w-14 h-14 rounded-full object-cover border border-light-outline-variant">
+          <div>
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Maya Nair</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">maya.nair@example.org</p>
+          </div>
+        </div>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-primary font-body text-label-md">Edit</button>
+      </article>
+
+      <!-- Preferences & Units (UC-12) -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant">
+        <div class="p-gutter-lg flex items-center justify-between gap-gutter-sm">
+          <div>
+            <p class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Units</p>
+            <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Metric (cm, kg, ml, kcal)</p>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </div>
+
+        <div class="p-gutter-lg flex items-center justify-between gap-gutter-sm">
+          <div>
+            <p class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Diet &amp; exclusions</p>
+            <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Vegetarian · Exclude peanuts</p>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </div>
+
+        <div class="p-gutter-lg flex items-center justify-between gap-gutter-sm">
+          <div>
+            <p class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Workout equipment</p>
+            <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">No equipment (Home)</p>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </div>
+      </article>
+
+      <!-- AI & Media Permissions -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <header>
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">AI &amp; media privacy</h2>
+          <p class="font-body text-label-sm text-light-on-surface-variant text-pretty" data-design-text-token="label-sm">
+            Withdrawing AI consent disables photo &amp; video analysis while keeping manual tracking active.
+          </p>
+        </header>
+
+        <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Allow meal photo estimation</span>
+          <input type="checkbox" checked class="w-5 h-5 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+        </label>
+
+        <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Allow 30s workout form analysis</span>
+          <input type="checkbox" checked class="w-5 h-5 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+        </label>
+
+        <button type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low text-light-on-surface border border-light-outline-variant">
+          <span class="font-body text-label-md" data-design-text-token="label-md">Delete stored media &amp; reports</span>
+        </button>
+      </article>
+
+      <!-- Account Actions (Isolated at Bottom) -->
+      <section class="flex flex-col gap-gutter-sm pt-gutter-sm">
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant">
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Sign out</span>
+        </button>
+
+        <!-- COMPONENT: button-destructive -->
+        <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-md bg-light-error text-light-on-error">
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Delete account &amp; all data</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Sticky 5-Tab Mobile Navigation Shell -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 left-0 right-0 z-20 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <!-- COMPONENT: tabs-with-icon -->
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+        <div role="tablist" aria-label="App sections" class="grid grid-cols-5 items-center py-gutter-sm px-gutter-xs">
+          <button role="tab" id="nav-today" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">today</span>
+            <span class="font-body text-label-md" data-design-text-token="label-md">Today</span>
+          </button>
+          <button role="tab" id="nav-nutrition" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">restaurant</span>
+            <span class="font-body text-label-md" data-design-text-token="label-md">Nutrition</span>
+          </button>
+          <button role="tab" id="nav-workout" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">fitness_center</span>
+            <span class="font-body text-label-md" data-design-text-token="label-md">Workout</span>
+          </button>
+          <button role="tab" id="nav-progress" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">monitoring</span>
+            <span class="font-body text-label-md" data-design-text-token="label-md">Progress</span>
+          </button>
+          <button role="tab" id="nav-profile" aria-selected="true" tabindex="0" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-primary">
+            <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+            <span class="font-body text-label-md" data-design-text-token="label-md">Profile</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>
