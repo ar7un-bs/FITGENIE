@@ -1,0 +1,512 @@
+{
+  "days": [
+    {
+      "day_index": 0,
+      "day_name": "Monday",
+      "meals": {
+        "breakfast": {
+          "food_id": "recipe-v1-chilla",
+          "name": "Moong chilla with paneer and spinach",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 290,
+          "calories": 434.1,
+          "protein_g": 28.3,
+          "carbs_g": 44.7,
+          "fats_g": 15.2
+        },
+        "lunch": {
+          "food_id": "recipe-v1-chana",
+          "name": "Chana masala with brown rice",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 464,
+          "calories": 607.8,
+          "protein_g": 21.0,
+          "carbs_g": 99.6,
+          "fats_g": 14.5
+        },
+        "snack": {
+          "food_id": "recipe-v1-apple",
+          "name": "Apple with walnuts",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 125,
+          "calories": 173.5,
+          "protein_g": 2.8,
+          "carbs_g": 16.5,
+          "fats_g": 11.2
+        },
+        "dinner": {
+          "food_id": "recipe-v1-curd",
+          "name": "Curd rice with chickpea and cucumber salad",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 447,
+          "calories": 521.3,
+          "protein_g": 19.0,
+          "carbs_g": 83.4,
+          "fats_g": 12.4
+        }
+      },
+      "estimated_calories": 1736.7,
+      "daily_protein": 71.1,
+      "daily_carbs": 244.2,
+      "daily_fats": 53.3,
+      "workout": [
+        {
+          "exercise_id": "example-0",
+          "name": "Bodyweight Squat",
+          "sets": 3,
+          "reps": 10,
+          "rest_sec": 60,
+          "instructions": "Stand with feet shoulder-width apart, brace core, lower hips back and down until thighs are near parallel, then drive through heels to stand.",
+          "pose_rule_id": "squat"
+        },
+        {
+          "exercise_id": "example-1",
+          "name": "Push-Up",
+          "sets": 3,
+          "reps": 10,
+          "rest_sec": 60,
+          "instructions": "Place hands slightly wider than shoulders, keep body in a straight line from head to heels, lower chest toward floor with elbows at ~45 deg, and press back up.",
+          "pose_rule_id": "pushup"
+        },
+        {
+          "exercise_id": "example-2",
+          "name": "Glute Bridge",
+          "sets": 3,
+          "reps": 10,
+          "rest_sec": 60,
+          "instructions": "Lie on your back with knees bent and feet flat. Drive through heels to lift hips until shoulders, hips, and knees align; pause and lower slowly.",
+          "pose_rule_id": null
+        },
+        {
+          "exercise_id": "example-3",
+          "name": "Forearm Plank",
+          "sets": 3,
+          "reps": 10,
+          "rest_sec": 60,
+          "instructions": "Rest on forearms with elbows under shoulders, brace core and glutes, and hold a neutral spine without sagging hips.",
+          "pose_rule_id": null
+        }
+      ],
+      "is_rest_day": false,
+      "water_target_ml": 2100,
+      "sleep_target_hours": 7.5
+    },
+    {
+      "day_index": 1,
+      "day_name": "Tuesday",
+      "meals": {
+        "breakfast": {
+          "food_id": "recipe-v1-idli",
+          "name": "Idli with vegetable sambar",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 404,
+          "calories": 434.5,
+          "protein_g": 16.5,
+          "carbs_g": 74.7,
+          "fats_g": 6.5
+        },
+        "lunch": {
+          "food_id": "recipe-v1-dal",
+          "name": "Spinach dal with chapati and carrots",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 440,
+          "calories": 608.5,
+          "protein_g": 27.7,
+          "carbs_g": 93.8,
+          "fats_g": 12.0
+        },
+        "snack": {
+          "food_id": "recipe-v1-chaat",
+          "name": "Chickpea chaat with tomato and cucumber",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 182,
+          "calories": 173.8,
+          "protein_g": 9.0,
+          "carbs_g": 29.1,
+          "fats_g": 2.7
+        },
+        "dinner": {
+          "food_id": "recipe-v1-kerala",
+          "name": "Matta-style parboiled rice with cowpea and coconut thoran",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 396,
+          "calories": 521.1,
+          "protein_g": 18.3,
+          "carbs_g": 82.4,
+          "fats_g": 11.9
+        }
+      },
+      "estimated_calories": 1737.9,
+      "daily_protein": 71.5,
+      "daily_carbs": 280.0,
+      "daily_fats": 33.1,
+      "workout": [],
+      "is_rest_day": true,
+      "water_target_ml": 2100,
+      "sleep_target_hours": 7.5
+    },
+    {
+      "day_index": 2,
+      "day_name": "Wednesday",
+      "meals": {
+        "breakfast": {
+          "food_id": "recipe-v1-oats",
+          "name": "Banana chia oats with soy milk",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 342,
+          "calories": 435.0,
+          "protein_g": 15.7,
+          "carbs_g": 70.7,
+          "fats_g": 10.1
+        },
+        "lunch": {
+          "food_id": "recipe-v1-khichdi",
+          "name": "Millet and moong vegetable khichdi",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 504,
+          "calories": 607.9,
+          "protein_g": 29.3,
+          "carbs_g": 91.3,
+          "fats_g": 12.3
+        },
+        "snack": {
+          "food_id": "recipe-v1-smoothie",
+          "name": "Banana and peanut butter soy smoothie",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 170,
+          "calories": 173.9,
+          "protein_g": 6.1,
+          "carbs_g": 22.9,
+          "fats_g": 6.7
+        },
+        "dinner": {
+          "food_id": "recipe-v1-lentil",
+          "name": "Lentil and sweet potato bowl with avocado",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 418,
+          "calories": 521.2,
+          "protein_g": 19.6,
+          "carbs_g": 78.0,
+          "fats_g": 15.6
+        }
+      },
+      "estimated_calories": 1738.0,
+      "daily_protein": 70.7,
+      "daily_carbs": 262.9,
+      "daily_fats": 44.7,
+      "workout": [
+        {
+          "exercise_id": "example-2",
+          "name": "Glute Bridge",
+          "sets": 3,
+          "reps": 10,
+          "rest_sec": 60,
+          "instructions": "Lie on your back with knees bent and feet flat. Drive through heels to lift hips until shoulders, hips, and knees align; pause and lower slowly.",
+          "pose_rule_id": null
+        },
+        {
+          "exercise_id": "example-3",
+          "name": "Forearm Plank",
+          "sets": 3,
+          "reps": 10,
+          "rest_sec": 60,
+          "instructions": "Rest on forearms with elbows under shoulders, brace core and glutes, and hold a neutral spine without sagging hips.",
+          "pose_rule_id": null
+        },
+        {
+          "exercise_id": "example-0",
+          "name": "Bodyweight Squat",
+          "sets": 3,
+          "reps": 10,
+          "rest_sec": 60,
+          "instructions": "Stand with feet shoulder-width apart, brace core, lower hips back and down until thighs are near parallel, then drive through heels to stand.",
+          "pose_rule_id": "squat"
+        },
+        {
+          "exercise_id": "example-1",
+          "name": "Push-Up",
+          "sets": 3,
+          "reps": 10,
+          "rest_sec": 60,
+          "instructions": "Place hands slightly wider than shoulders, keep body in a straight line from head to heels, lower chest toward floor with elbows at ~45 deg, and press back up.",
+          "pose_rule_id": "pushup"
+        }
+      ],
+      "is_rest_day": false,
+      "water_target_ml": 2100,
+      "sleep_target_hours": 7.5
+    },
+    {
+      "day_index": 3,
+      "day_name": "Thursday",
+      "meals": {
+        "breakfast": {
+          "food_id": "recipe-v1-puttu",
+          "name": "Rice puttu with kadala curry",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 288,
+          "calories": 434.1,
+          "protein_g": 13.8,
+          "carbs_g": 70.1,
+          "fats_g": 11.0
+        },
+        "lunch": {
+          "food_id": "recipe-v1-paneer",
+          "name": "Paneer bhurji with chapati",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 382,
+          "calories": 607.9,
+          "protein_g": 29.5,
+          "carbs_g": 69.1,
+          "fats_g": 22.9
+        },
+        "snack": {
+          "food_id": "recipe-v1-sweet",
+          "name": "Roasted sweet potato with avocado",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 128,
+          "calories": 173.2,
+          "protein_g": 2.1,
+          "carbs_g": 28.5,
+          "fats_g": 5.7
+        },
+        "dinner": {
+          "food_id": "recipe-v1-quinoa",
+          "name": "Quinoa with spiced tofu and peppers",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 441,
+          "calories": 521.4,
+          "protein_g": 33.6,
+          "carbs_g": 49.6,
+          "fats_g": 23.2
+        }
+      },
+      "estimated_calories": 1736.6,
+      "daily_protein": 79.0,
+      "daily_carbs": 217.3,
+      "daily_fats": 62.8,
+      "workout": [],
+      "is_rest_day": true,
+      "water_target_ml": 2100,
+      "sleep_target_hours": 7.5
+    },
+    {
+      "day_index": 4,
+      "day_name": "Friday",
+      "meals": {
+        "breakfast": {
+          "food_id": "recipe-v1-upma",
+          "name": "Semolina upma with chickpeas",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 348,
+          "calories": 434.3,
+          "protein_g": 18.0,
+          "carbs_g": 72.2,
+          "fats_g": 7.8
+        },
+        "lunch": {
+          "food_id": "recipe-v1-rajma",
+          "name": "Rajma masala with rice and cucumber",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 488,
+          "calories": 608.9,
+          "protein_g": 21.7,
+          "carbs_g": 103.3,
+          "fats_g": 10.6
+        },
+        "snack": {
+          "food_id": "recipe-v1-berry",
+          "name": "Pineapple and berry chia cup",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 232,
+          "calories": 173.8,
+          "protein_g": 4.1,
+          "carbs_g": 27.5,
+          "fats_g": 6.1
+        },
+        "dinner": {
+          "food_id": "recipe-v1-roti",
+          "name": "Jowar roti with green gram curry",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 378,
+          "calories": 520.9,
+          "protein_g": 23.1,
+          "carbs_g": 82.1,
+          "fats_g": 9.7
+        }
+      },
+      "estimated_calories": 1737.9,
+      "daily_protein": 66.9,
+      "daily_carbs": 285.1,
+      "daily_fats": 34.2,
+      "workout": [
+        {
+          "exercise_id": "example-0",
+          "name": "Bodyweight Squat",
+          "sets": 3,
+          "reps": 10,
+          "rest_sec": 60,
+          "instructions": "Stand with feet shoulder-width apart, brace core, lower hips back and down until thighs are near parallel, then drive through heels to stand.",
+          "pose_rule_id": "squat"
+        },
+        {
+          "exercise_id": "example-1",
+          "name": "Push-Up",
+          "sets": 3,
+          "reps": 10,
+          "rest_sec": 60,
+          "instructions": "Place hands slightly wider than shoulders, keep body in a straight line from head to heels, lower chest toward floor with elbows at ~45 deg, and press back up.",
+          "pose_rule_id": "pushup"
+        },
+        {
+          "exercise_id": "example-2",
+          "name": "Glute Bridge",
+          "sets": 3,
+          "reps": 10,
+          "rest_sec": 60,
+          "instructions": "Lie on your back with knees bent and feet flat. Drive through heels to lift hips until shoulders, hips, and knees align; pause and lower slowly.",
+          "pose_rule_id": null
+        },
+        {
+          "exercise_id": "example-3",
+          "name": "Forearm Plank",
+          "sets": 3,
+          "reps": 10,
+          "rest_sec": 60,
+          "instructions": "Rest on forearms with elbows under shoulders, brace core and glutes, and hold a neutral spine without sagging hips.",
+          "pose_rule_id": null
+        }
+      ],
+      "is_rest_day": false,
+      "water_target_ml": 2100,
+      "sleep_target_hours": 7.5
+    },
+    {
+      "day_index": 5,
+      "day_name": "Saturday",
+      "meals": {
+        "breakfast": {
+          "food_id": "recipe-v1-dosa",
+          "name": "Green gram dosa with tomato chutney",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 316,
+          "calories": 434.3,
+          "protein_g": 21.8,
+          "carbs_g": 62.3,
+          "fats_g": 9.8
+        },
+        "lunch": {
+          "food_id": "recipe-v1-sambar",
+          "name": "Rice with sambar and beetroot thoran",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 471,
+          "calories": 608.6,
+          "protein_g": 22.0,
+          "carbs_g": 99.3,
+          "fats_g": 12.3
+        },
+        "snack": {
+          "food_id": "recipe-v1-fruit",
+          "name": "Guava and roasted peanuts",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 159,
+          "calories": 173.8,
+          "protein_g": 7.3,
+          "carbs_g": 11.7,
+          "fats_g": 11.4
+        },
+        "dinner": {
+          "food_id": "recipe-v1-tofurice",
+          "name": "Tofu and vegetable fried rice",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 392,
+          "calories": 521.3,
+          "protein_g": 30.6,
+          "carbs_g": 60.0,
+          "fats_g": 19.2
+        }
+      },
+      "estimated_calories": 1738.0,
+      "daily_protein": 81.7,
+      "daily_carbs": 233.3,
+      "daily_fats": 52.7,
+      "workout": [],
+      "is_rest_day": true,
+      "water_target_ml": 2100,
+      "sleep_target_hours": 7.5
+    },
+    {
+      "day_index": 6,
+      "day_name": "Sunday",
+      "meals": {
+        "breakfast": {
+          "food_id": "recipe-v1-mangooats",
+          "name": "Mango and yoghurt overnight oats",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 339,
+          "calories": 434.8,
+          "protein_g": 26.1,
+          "carbs_g": 59.8,
+          "fats_g": 10.3
+        },
+        "lunch": {
+          "food_id": "recipe-v1-chana",
+          "name": "Chana masala with brown rice",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 464,
+          "calories": 607.8,
+          "protein_g": 21.0,
+          "carbs_g": 99.6,
+          "fats_g": 14.5
+        },
+        "snack": {
+          "food_id": "recipe-v1-sundal",
+          "name": "Kadala sundal with coconut",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 108,
+          "calories": 174.5,
+          "protein_g": 8.0,
+          "carbs_g": 24.4,
+          "fats_g": 5.4
+        },
+        "dinner": {
+          "food_id": "recipe-v1-curd",
+          "name": "Curd rice with chickpea and cucumber salad",
+          "source": "IFCT17+USDA-SR",
+          "amount_g": 447,
+          "calories": 521.3,
+          "protein_g": 19.0,
+          "carbs_g": 83.4,
+          "fats_g": 12.4
+        }
+      },
+      "estimated_calories": 1738.4,
+      "daily_protein": 74.1,
+      "daily_carbs": 267.2,
+      "daily_fats": 42.6,
+      "workout": [],
+      "is_rest_day": true,
+      "water_target_ml": 2100,
+      "sleep_target_hours": 7.5
+    }
+  ],
+  "daily_calories": 1738,
+  "daily_water_ml": 2100,
+  "sleep_duration": 7.5,
+  "sleep_schedule": {
+    "bed": "23:30",
+    "wake": "07:00"
+  },
+  "recommendations": [
+    "Keep your wake time consistent throughout the week.",
+    "Check portions and ingredient labels before logging."
+  ],
+  "engine": "catalogue",
+  "adaptation": [],
+  "constraints_applied": {
+    "diet_type": "vegetarian",
+    "equipment": [],
+    "exclusions": [],
+    "workout_minutes": 45
+  }
+}

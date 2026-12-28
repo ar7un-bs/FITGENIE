@@ -1,0 +1,36 @@
+key,meal,name,estimated_serving_g,ingredients
+puttu,B,Rice puttu with kadala curry,370,A015:65 H007:15 173757:125 D076:60 G017:25 171412:4
+idli,B,Idli with vegetable sambar,410,A015:55 B003:20 B021:30 D076:60 F002:45 G017:20 171025:5
+dosa,B,Green gram dosa with tomato chutney,270,B011:70 A015:20 G017:30 D076:90 171025:7
+poha,B,Peanut and pea poha,330,A011:65 D061:60 F002:35 G017:20 173806:20 171025:5
+upma,B,Semolina upma with chickpeas,360,A022:60 173757:90 D061:45 F002:40 G017:15 171025:5
+oats,B,Banana chia oats with soy milk,405,173904:60 E012:100 170554:12 172446:230
+ragi,B,Ragi porridge with banana and almonds,370,A010:60 E010:80 H001:18 172446:200
+eggtoast,B,Egg and spinach toast with tomato,300,173424:100 172688:90 C033:50 D076:80 171413:4
+mangooats,B,Mango and yoghurt overnight oats,365,E039:110 170903:180 173904:60 170554:10
+chilla,B,Moong chilla with paneer and spinach,290,B010:65 L003:60 C033:55 G017:20 171025:5
+rajma,M,Rajma masala with rice and cucumber,465,B020:65 A015:75 D043:75 D076:80 G017:35 171025:8
+dal,M,Spinach dal with chapati and carrots,430,A019:80 B013:65 C033:80 F002:50 D076:65 171025:9
+khichdi,M,Millet and moong vegetable khichdi,495,A016:65 B010:70 D061:50 F002:55 D036:60 171025:8
+quinoa,M,Quinoa with spiced tofu and peppers,500,168917:220 172475:155 D033:70 D076:50 G017:25 171413:8
+chana,M,Chana masala with brown rice,470,173757:165 169704:195 D076:90 G017:35 171025:8
+kerala,M,Matta-style parboiled rice with cowpea and coconut thoran,490,A014:75 B005:60 H007:20 F002:60 D061:40 G017:20 171412:5
+sambar,M,Rice with sambar and beetroot thoran,500,A015:75 B021:65 F001:90 H007:15 D076:55 G017:30 171412:5
+roti,M,Jowar roti with green gram curry,425,A005:80 B011:70 D076:70 G017:30 C033:55 171025:8
+lentil,M,Lentil and sweet potato bowl with avocado,490,172421:210 F013:170 171705:75 D043:45 171413:6
+tofurice,M,Tofu and vegetable fried rice,455,169704:220 172475:145 F002:50 D033:65 D061:45 172336:7
+curd,M,Curd rice with chickpea and cucumber salad,485,A015:65 171284:160 173757:105 D043:50 F002:30 171025:5
+paneer,M,Paneer bhurji with chapati,390,L003:105 A019:80 D076:85 D033:55 G017:30 171025:6
+eggcurry,M,Kerala egg curry with rice and peas,460,173424:110 A014:80 H007:20 D076:85 D061:60 G017:35 171412:5
+chicken,M,Roast chicken and vegetable rice bowl,445,171477:125 A015:80 D061:45 F002:55 D033:45 171413:8
+fish,M,Tilapia with brown rice and coconut spinach,450,175177:145 169704:215 C033:75 H007:18 171412:6
+wrap,M,Chicken chapati rolls with cucumber yoghurt,390,171477:110 A019:85 170903:65 D043:55 D076:55 171025:6
+sundal,S,Kadala sundal with coconut,140,173757:110 H007:10 D043:25
+fruit,S,Guava and roasted peanuts,180,E028:155 173806:25
+apple,S,Apple with walnuts,155,E001:135 170187:20
+chaat,S,Chickpea chaat with tomato and cucumber,215,173757:110 D043:50 D076:40 G017:15
+sweet,S,Roasted sweet potato with avocado,190,F013:155 171705:55
+yogurt,S,Papaya with Greek yoghurt and chia,270,E049:110 170903:145 170554:12
+smoothie,S,Banana and peanut butter soy smoothie,275,E012:100 172470:15 172446:160
+egg,S,Boiled egg with cucumber and avocado,175,173424:65 D043:55 171705:55
+berry,S,Pineapple and berry chia cup,250,E053:110 171711:75 170554:20

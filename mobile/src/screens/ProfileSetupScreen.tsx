@@ -1,0 +1,1329 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ScrollView,
+  Switch,
+  TextInput,
+  Animated,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { Ionicons } from '@expo/vector-icons';
+import { RootStackParamList } from '../types/navigation';
+import {
+  ActivityLevel,
+  BackendPlan,
+  DietPreference,
+  FitnessGoal,
+  WorkoutLevel,
+} from '../types/health';
+import { RADIUS, SPACING } from '../theme/colors';
+import { WHEEL_ITEM_HEIGHT, WheelOption, WheelPicker } from '../components/WheelPicker';
+import { AnimatedThemeBackground } from '../components/AnimatedThemeBackground';
+import { ThemeToggleButton } from '../components/ThemeToggleButton';
+import { useAppContext } from '../context/AppContext';
+import {
+  ApiError,
+  apiActivatePlan,
+  cloud,
+  apiGeneratePlan,
+  apiUpdateProfile,
+} from '../services/backendApi';
+
+type Props = NativeStackScreenProps<RootStackParamList, 'ProfileSetup'>;
+
+const TOTAL_STEPS = 7;
+
+const DIET_OPTIONS: { label: string; value: DietPreference }[] = [
+  { label: 'Balanced / Any', value: 'any' },
+  { label: 'Vegetarian', value: 'vegetarian' },
+  { label: 'Vegan', value: 'vegan' },
+  { label: 'Eggetarian', value: 'eggetarian' },
+  { label: 'Non-Veg', value: 'non_vegetarian' },
+];
+
+const WORKOUT_LEVELS: { label: string; value: WorkoutLevel }[] = [
+  { label: 'Beginner', value: 'beginner' },
+  { label: 'Intermediate', value: 'intermediate' },
+  { label: 'Advanced', value: 'advanced' },
+];
+
+const EQUIPMENT_OPTIONS: { label: string; value: string }[] = [
+  { label: 'Dumbbells', value: 'dumbbells' },
+  { label: 'Resistance Band', value: 'resistance_band' },
+];
+
+const SEX_OPTIONS: {
+  value: 'Male' | 'Female' | 'Other';
+  icon: keyof typeof Ionicons.glyphMap;
+}[] = [
+  { value: 'Male', icon: 'male-outline' },
+  { value: 'Female', icon: 'female-outline' },
+  { value: 'Other', icon: 'person-outline' },
+];
+
+const GOALS: {
+  label: FitnessGoal;
+  icon: keyof typeof Ionicons.glyphMap;
+}[] = [
+  { label: 'Lose Weight', icon: 'flame-outline' },
+  { label: 'Build Muscle', icon: 'barbell-outline' },
+  { label: 'General Fitness', icon: 'walk-outline' },
+  { label: 'Maintenance', icon: 'body-outline' },
+];
+
+const ACTIVITY_OPTIONS: {
+  value: ActivityLevel;
+  description: string;
+  icon: keyof typeof Ionicons.glyphMap;
+}[] = [
+  {
+    value: 'Sedentary',
+    description: 'Mostly sitting or desk work with minimal daily exercise.',
+    icon: 'laptop-outline',
+  },
+  {
+    value: 'Light',
+    description: 'Occasional exercise or light walks.',
+    icon: 'footsteps-outline',
+  },
+  {
+    value: 'Moderate',
+    description: 'Light daily walks or 2–3 workouts per week.',
+    icon: 'walk-outline',
+  },
+  {
+    value: 'Active',
+    description: 'Consistent daily movement and 4–5 workouts per week.',
+    icon: 'bicycle-outline',
+  },
+  {
+    value: 'Athlete',
+    description: 'High-volume training or sport sessions 6+ days a week.',
+    icon: 'flash-outline',
+  },
+];
+
+function makeRangeOptions(min: number, max: number): WheelOption<number>[] {
+  const list: WheelOption<number>[] = [];
+  for (let i = min; i <= max; i += 1) {
+    list.push({ label: `${i}`, value: i });
+  }
+  return list;
+}
+
+const AGE_OPTIONS = makeRangeOptions(13, 100);
+const CM_WHOLE_OPTIONS = makeRangeOptions(100, 250);
+const FT_WHOLE_OPTIONS = makeRangeOptions(3, 8);
+const DEC_0_9_OPTIONS = makeRangeOptions(0, 9);
+const INCH_0_11_OPTIONS = makeRangeOptions(0, 11);
+const KG_WHOLE_OPTIONS = makeRangeOptions(30, 300);
+const LBS_WHOLE_OPTIONS = makeRangeOptions(66, 661);
+
+const HEIGHT_UNITS: WheelOption<'cm' | 'ft/in'>[] = [
+  { label: 'cm', value: 'cm' },
+  { label: 'ft/in', value: 'ft/in' },
+];
+
+const WEIGHT_UNITS: WheelOption<'kg' | 'lbs'>[] = [
+  { label: 'kg', value: 'kg' },
+  { label: 'lbs', value: 'lbs' },
+];
+
+export function ProfileSetupScreen({ navigation, route }: Props) {
+  const { theme, profile, updateProfile, isDemoSession, syncAllFromBackend, signOut } = useAppContext();
+  const isEditing = route.params?.isEditing ?? false;
+
+  const [step, setStep] = useState(0);
+  const [restrictions, setRestrictions] = useState(profile.restrictions.join(', '));
+  const [days, setDays] = useState(profile.availableDays);
+  const [consent, setConsent] = useState(profile.aiConsent);
+  const [planAI, setPlanAI] = useState(profile.dietaryPrefs?.plan_ai === true);
+  const [wake, setWake] = useState(String(profile.dietaryPrefs?.wake_time ?? '07:00'));
+  const [minutes, setMinutes] = useState(Number(profile.dietaryPrefs?.workout_minutes ?? 30));
+  const [generalOnly, setGeneralOnly] = useState(profile.safetyFlags.length > 0);
+  const [error, setError] = useState('');
+  const [draft, setDraft] = useState<BackendPlan | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [gender, setGender] = useState<'Male' | 'Female' | 'Other'>(profile.gender);
+  const [age, setAge] = useState(profile.age);
+
+  const [heightUnit, setHeightUnit] = useState<'cm' | 'ft/in'>('cm');
+  const [heightWhole, setHeightWhole] = useState(Math.floor(profile.heightCm));
+  const [heightDec, setHeightDec] = useState(Math.round(profile.heightCm * 10) % 10);
+
+  const [weightUnit, setWeightUnit] = useState<'kg' | 'lbs'>('kg');
+  const [weightWhole, setWeightWhole] = useState(Math.floor(profile.weightKg));
+  const [weightDec, setWeightDec] = useState(Math.round(profile.weightKg * 10) % 10);
+
+  const [goal, setGoal] = useState<FitnessGoal>(profile.goal);
+  const [activityLevel, setActivityLevel] = useState<ActivityLevel>(profile.activityLevel);
+  const [dietPreference, setDietPreference] = useState<DietPreference>(
+    profile.dietPreference ?? 'any'
+  );
+  const [workoutLevel, setWorkoutLevel] = useState<WorkoutLevel>(
+    profile.workoutLevel ?? 'beginner'
+  );
+  const [equipment, setEquipment] = useState<string[]>(profile.equipment ?? []);
+
+  // Spring scale values for animated Goal & Activity cards
+  const goalScales = useRef<Record<FitnessGoal, Animated.Value>>({
+    'Lose Weight': new Animated.Value(1),
+    'Build Muscle': new Animated.Value(1),
+    'General Fitness': new Animated.Value(1),
+    Maintenance: new Animated.Value(1),
+  }).current;
+
+  const activityScales = useRef<Record<ActivityLevel, Animated.Value>>({
+    Sedentary: new Animated.Value(1),
+    Light: new Animated.Value(1),
+    Moderate: new Animated.Value(1),
+    Active: new Animated.Value(1),
+    Athlete: new Animated.Value(1),
+  }).current;
+
+  // Animated progress segments along the top line
+  const segmentAnims = useRef(
+    Array.from({ length: TOTAL_STEPS }, (_, idx) => new Animated.Value(idx === 0 ? 1 : 0))
+  ).current;
+
+  const stageFade = useRef(new Animated.Value(1)).current;
+
+  useEffect(() => {
+    Animated.parallel(
+      segmentAnims.map((anim, idx) =>
+        Animated.timing(anim, {
+          toValue: idx <= step ? 1 : 0,
+          duration: 260,
+          useNativeDriver: false,
+        })
+      )
+    ).start();
+
+    stageFade.setValue(0.6);
+    Animated.timing(stageFade, {
+      toValue: 1,
+      duration: 200,
+      useNativeDriver: true,
+    }).start();
+  }, [step, segmentAnims, stageFade]);
+
+  const handleSelectGoal = (nextGoal: FitnessGoal) => {
+    setGoal(nextGoal);
+    const anim = goalScales[nextGoal];
+    anim.setValue(0.93);
+    Animated.spring(anim, {
+      toValue: 1,
+      friction: 4,
+      tension: 140,
+      useNativeDriver: true,
+    }).start();
+  };
+
+  const handleSelectActivity = (nextActivity: ActivityLevel) => {
+    setActivityLevel(nextActivity);
+    const anim = activityScales[nextActivity];
+    anim.setValue(0.94);
+    Animated.spring(anim, {
+      toValue: 1,
+      friction: 4,
+      tension: 140,
+      useNativeDriver: true,
+    }).start();
+  };
+
+  const normalizedHeightCm = useMemo(() => {
+    if (heightUnit === 'cm') {
+      return Number((heightWhole + heightDec / 10).toFixed(1));
+    }
+    const totalInches = heightWhole * 12 + heightDec;
+    return Number((totalInches * 2.54).toFixed(1));
+  }, [heightDec, heightUnit, heightWhole]);
+
+  const normalizedWeightKg = useMemo(() => {
+    if (weightUnit === 'kg') {
+      return Number((weightWhole + weightDec / 10).toFixed(1));
+    }
+    const lbs = weightWhole + weightDec / 10;
+    return Number((lbs * 0.453592).toFixed(1));
+  }, [weightDec, weightUnit, weightWhole]);
+
+  const bmi = useMemo(() => {
+    const hM = normalizedHeightCm / 100;
+    return (normalizedWeightKg / Math.max(0.5, hM * hM)).toFixed(1);
+  }, [normalizedHeightCm, normalizedWeightKg]);
+
+  const handleHeightUnitChange = (nextUnit: 'cm' | 'ft/in') => {
+    if (nextUnit === heightUnit) return;
+    if (nextUnit === 'ft/in') {
+      const totalInches = Math.round(normalizedHeightCm / 2.54);
+      const ft = Math.max(3, Math.min(8, Math.floor(totalInches / 12)));
+      const inches = Math.max(0, Math.min(11, totalInches % 12));
+      setHeightUnit('ft/in');
+      setHeightWhole(ft);
+      setHeightDec(inches);
+    } else {
+      const cmRounded = Math.max(100, Math.min(250, Math.round(normalizedHeightCm)));
+      setHeightUnit('cm');
+      setHeightWhole(cmRounded);
+      setHeightDec(0);
+    }
+  };
+
+  const handleWeightUnitChange = (nextUnit: 'kg' | 'lbs') => {
+    if (nextUnit === weightUnit) return;
+    if (nextUnit === 'lbs') {
+      const lbs = Math.max(66, Math.min(661, Math.round(normalizedWeightKg / 0.453592)));
+      setWeightUnit('lbs');
+      setWeightWhole(lbs);
+      setWeightDec(0);
+    } else {
+      const kg = Math.max(30, Math.min(300, Math.round(normalizedWeightKg)));
+      setWeightUnit('kg');
+      setWeightWhole(kg);
+      setWeightDec(0);
+    }
+  };
+
+  const handleBack = async () => {
+    if (isSaving) return;
+    setError('');
+    if (draft) {
+      setDraft(null);
+      return;
+    }
+    if (step > 0) {
+      setStep((s) => s - 1);
+      return;
+    }
+    if (isEditing) {
+      navigation.goBack();
+    } else {
+      await signOut();
+      navigation.replace('Auth', { initialMode: 'login' });
+    }
+  };
+
+  const handleFinish = async () => {
+    setError('');
+    if (
+      normalizedHeightCm < 100 ||
+      normalizedHeightCm > 250 ||
+      normalizedWeightKg < 30 ||
+      normalizedWeightKg > 300
+    ) {
+      setError('Enter a height between 100 and 250 cm and a weight between 30 and 300 kg.');
+      return;
+    }
+    if (!isDemoSession && !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(wake)) {
+      setError('Use 24-hour time for wake-up, for example 06:30.');
+      return;
+    }
+    setIsSaving(true);
+    try {
+      if (draft) {
+        await apiActivatePlan(draft.id);
+        await syncAllFromBackend();
+      } else {
+        const exclusions = restrictions
+          .split(',')
+          .map((x) => x.trim())
+          .filter(Boolean);
+        const safetyFlags = generalOnly
+          ? profile.safetyFlags.length
+            ? profile.safetyFlags
+            : ['clinical_review_requested']
+          : [];
+        if (isDemoSession) {
+          updateProfile({
+            gender,
+            age,
+            heightCm: normalizedHeightCm,
+            weightKg: normalizedWeightKg,
+            goal,
+            activityLevel,
+            dietPreference,
+            workoutLevel,
+            equipment,
+            availableDays: days,
+            restrictions: exclusions,
+            aiConsent: consent,
+            safetyFlags,
+          });
+        } else {
+          const metrics = await apiUpdateProfile({
+            gender: gender === 'Other' ? 'opt_out' : gender.toLowerCase(),
+            age,
+            height_cm: normalizedHeightCm,
+            weight_kg: normalizedWeightKg,
+            goal_type: {
+              'Lose Weight': 'fat_loss',
+              'Build Muscle': 'muscle_gain',
+              'General Fitness': 'general_fitness',
+              Maintenance: 'maintenance',
+            }[goal],
+            activity_level:
+              activityLevel === 'Athlete' ? 'very_active' : activityLevel.toLowerCase(),
+            workout_level: workoutLevel,
+            dietary_prefs: { ...profile.dietaryPrefs, diet_type: dietPreference,
+              workout_minutes: minutes, wake_time: wake, plan_ai: !cloud && planAI },
+            restrictions: exclusions,
+            equipment,
+            available_days: days,
+            ai_consent: consent,
+            safety_flags: safetyFlags,
+            timezone: profile.timezone,
+            unit_preference: profile.unitPreference,
+          });
+          await syncAllFromBackend();
+          if (metrics.is_eligible && metrics.daily_calorie_target != null) {
+            setDraft(await apiGeneratePlan());
+            return;
+          }
+        }
+      }
+      if (isEditing) navigation.goBack();
+      else navigation.replace('MainTabs');
+    } catch (err) {
+      setError(
+        err instanceof ApiError
+          ? err.message
+          : 'Could not reach the server. Check your connection and try again.'
+      );
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const toggleEquipment = (item: string) => {
+    setEquipment((prev) =>
+      prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]
+    );
+  };
+
+  const handleNext = () => {
+    setError('');
+    if (step < TOTAL_STEPS - 1) {
+      setStep((s) => s + 1);
+    } else {
+      handleFinish();
+    }
+  };
+
+  const stepTitles = [
+    "What's your sex?",
+    'How old are you?',
+    "What's your height?",
+    "What's your weight?",
+    "What's your main goal?",
+    "What's your activity level?",
+    'Diet & workout setup',
+  ];
+
+  const stepBadges = [
+    'Let’s personalize',
+    'Nice start!',
+    'Great!',
+    'Almost there!',
+    'Your focus',
+    'Daily pace',
+    'Final step!',
+  ];
+
+  return (
+    <AnimatedThemeBackground>
+      <SafeAreaView style={styles.safeArea}>
+        {/* Top bar */}
+        <View style={styles.topBar}>
+          <TouchableOpacity
+            onPress={handleBack}
+            style={[
+              styles.iconCircle,
+              { backgroundColor: theme.surface, borderColor: theme.border },
+            ]}
+            accessibilityLabel="Back"
+          >
+            <Ionicons name="chevron-back" size={19} color={theme.textPrimary} />
+          </TouchableOpacity>
+
+          <View style={styles.progressTrackRow}>
+            {Array.from({ length: TOTAL_STEPS }).map((_, idx) => {
+              const fillWidth = segmentAnims[idx].interpolate({
+                inputRange: [0, 1],
+                outputRange: ['0%', '100%'],
+              });
+              return (
+                <View
+                  key={`step-${idx}`}
+                  style={[styles.progressSegmentTrack, { backgroundColor: theme.surfaceAlt }]}
+                >
+                  <Animated.View
+                    style={[
+                      styles.progressSegmentFill,
+                      {
+                        backgroundColor: theme.accent,
+                        width: fillWidth,
+                      },
+                    ]}
+                  />
+                </View>
+              );
+            })}
+          </View>
+
+          <ThemeToggleButton style={styles.iconCircle} />
+        </View>
+
+        {/* Step Headline */}
+        <View style={styles.questionHeader}>
+          <View style={styles.badgeRow}>
+            <View style={[styles.brandBadge, { backgroundColor: theme.accent }]}>
+              <Ionicons name="pulse" size={15} color={theme.onAccent} />
+            </View>
+            <Text style={[styles.badgeLabel, { color: theme.textSecondary }]}>
+              {stepBadges[step]}
+            </Text>
+          </View>
+          <Text style={[styles.questionTitle, { color: theme.textPrimary }]}>
+            {draft ? 'Your weekly plan' : stepTitles[step]}
+          </Text>
+        </View>
+
+        {/* Step Stage */}
+        <Animated.View style={[styles.stageCenter, { opacity: stageFade }]}>
+          {step === 0 ? (
+            <View style={styles.sexList}>
+              {SEX_OPTIONS.map((opt) => {
+                const active = gender === opt.value;
+                return (
+                  <TouchableOpacity
+                    key={opt.value}
+                    activeOpacity={0.84}
+                    onPress={() => setGender(opt.value)}
+                    style={[
+                      styles.sexCard,
+                      {
+                        backgroundColor: active ? theme.accent : theme.surface,
+                        borderColor: active ? theme.accent : theme.border,
+                      },
+                    ]}
+                  >
+                    <View
+                      style={[
+                        styles.sexIconCircle,
+                        {
+                          backgroundColor: active ? theme.onAccent : theme.surfaceAlt,
+                        },
+                      ]}
+                    >
+                      <Ionicons
+                        name={opt.icon}
+                        size={20}
+                        color={active ? theme.accent : theme.textPrimary}
+                      />
+                    </View>
+                    <Text
+                      style={[
+                        styles.sexTitle,
+                        {
+                          color: active ? theme.onAccent : theme.textPrimary,
+                        },
+                      ]}
+                    >
+                      {opt.value}
+                    </Text>
+                    <Ionicons
+                      name={active ? 'checkmark-circle' : 'ellipse-outline'}
+                      size={22}
+                      color={active ? theme.onAccent : theme.textMuted}
+                    />
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          ) : null}
+
+          {step === 1 ? (
+            <View style={styles.wheelStage}>
+              <View
+                pointerEvents="none"
+                style={[styles.centerPillBand, { backgroundColor: theme.accent }]}
+              />
+              <View style={styles.wheelColumns}>
+                <WheelPicker
+                  key="age-wheel"
+                  options={AGE_OPTIONS}
+                  value={age}
+                  onChange={setAge}
+                  width={104}
+                />
+                <View style={styles.inlineCenterBox}>
+                  <Text style={[styles.fixedUnit, { color: theme.onAccent }]}>years</Text>
+                </View>
+              </View>
+            </View>
+          ) : null}
+
+          {step === 2 ? (
+            <View style={styles.wheelStage}>
+              <View
+                pointerEvents="none"
+                style={[styles.centerPillBand, { backgroundColor: theme.accent }]}
+              />
+              <View style={styles.wheelColumns}>
+                <WheelPicker
+                  key={`height-whole-${heightUnit}`}
+                  options={heightUnit === 'cm' ? CM_WHOLE_OPTIONS : FT_WHOLE_OPTIONS}
+                  value={heightWhole}
+                  onChange={setHeightWhole}
+                  width={84}
+                />
+                <View style={styles.inlineCenterBox}>
+                  <Text style={[styles.separatorGlyph, { color: theme.onAccent }]}>
+                    {heightUnit === 'cm' ? '.' : "'"}
+                  </Text>
+                </View>
+                <WheelPicker
+                  key={`height-dec-${heightUnit}`}
+                  options={heightUnit === 'cm' ? DEC_0_9_OPTIONS : INCH_0_11_OPTIONS}
+                  value={heightDec}
+                  onChange={setHeightDec}
+                  width={64}
+                />
+                <WheelPicker
+                  key="height-unit"
+                  options={HEIGHT_UNITS}
+                  value={heightUnit}
+                  onChange={handleHeightUnitChange}
+                  width={86}
+                />
+              </View>
+            </View>
+          ) : null}
+
+          {step === 3 ? (
+            <View style={styles.weightStageWrap}>
+              <View style={styles.wheelStage}>
+                <View
+                  pointerEvents="none"
+                  style={[styles.centerPillBand, { backgroundColor: theme.accent }]}
+                />
+                <View style={styles.wheelColumns}>
+                  <WheelPicker
+                    key={`weight-whole-${weightUnit}`}
+                    options={weightUnit === 'kg' ? KG_WHOLE_OPTIONS : LBS_WHOLE_OPTIONS}
+                    value={weightWhole}
+                    onChange={setWeightWhole}
+                    width={84}
+                  />
+                  <View style={styles.inlineCenterBox}>
+                    <Text style={[styles.separatorGlyph, { color: theme.onAccent }]}>.</Text>
+                  </View>
+                  <WheelPicker
+                    key="weight-dec"
+                    options={DEC_0_9_OPTIONS}
+                    value={weightDec}
+                    onChange={setWeightDec}
+                    width={64}
+                  />
+                  <WheelPicker
+                    key="weight-unit"
+                    options={WEIGHT_UNITS}
+                    value={weightUnit}
+                    onChange={handleWeightUnitChange}
+                    width={82}
+                  />
+                </View>
+              </View>
+
+              <View
+                style={[
+                  styles.bmiChip,
+                  { backgroundColor: theme.surface, borderColor: theme.border },
+                ]}
+              >
+                <Text style={[styles.bmiChipText, { color: theme.textSecondary }]}>
+                  Calculated BMI:{' '}
+                  <Text style={{ color: theme.textPrimary, fontWeight: '800' }}>
+                    {age < 18 || generalOnly || gender === 'Other' ? '—' : bmi}
+                  </Text>
+                </Text>
+              </View>
+            </View>
+          ) : null}
+
+          {step === 4 ? (
+            <View style={styles.goalsGrid}>
+              {GOALS.map((g) => {
+                const active = goal === g.label;
+                return (
+                  <Animated.View
+                    key={g.label}
+                    style={[
+                      styles.goalAnimatedWrap,
+                      { transform: [{ scale: goalScales[g.label] }] },
+                    ]}
+                  >
+                    <TouchableOpacity
+                      activeOpacity={0.88}
+                      onPress={() => handleSelectGoal(g.label)}
+                      style={[
+                        styles.goalCard,
+                        {
+                          backgroundColor: active ? theme.accent : theme.surface,
+                          borderColor: active ? theme.accent : theme.border,
+                        },
+                      ]}
+                    >
+                      <View style={styles.goalTopRow}>
+                        <View
+                          style={[
+                            styles.goalIconWrap,
+                            {
+                              backgroundColor: active ? theme.onAccent : theme.surfaceAlt,
+                            },
+                          ]}
+                        >
+                          <Ionicons
+                            name={g.icon}
+                            size={20}
+                            color={active ? theme.accent : theme.textPrimary}
+                          />
+                        </View>
+                        {active ? (
+                          <Ionicons name="checkmark-circle" size={20} color={theme.onAccent} />
+                        ) : null}
+                      </View>
+                      <Text
+                        style={[
+                          styles.goalText,
+                          {
+                            color: active ? theme.onAccent : theme.textPrimary,
+                          },
+                        ]}
+                      >
+                        {g.label}
+                      </Text>
+                    </TouchableOpacity>
+                  </Animated.View>
+                );
+              })}
+            </View>
+          ) : null}
+
+          {step === 5 ? (
+            <ScrollView contentContainerStyle={styles.activityList}>
+              {ACTIVITY_OPTIONS.map((opt) => {
+                const active = activityLevel === opt.value;
+                return (
+                  <Animated.View
+                    key={opt.value}
+                    style={{
+                      transform: [{ scale: activityScales[opt.value] }],
+                    }}
+                  >
+                    <TouchableOpacity
+                      activeOpacity={0.85}
+                      onPress={() => handleSelectActivity(opt.value)}
+                      style={[
+                        styles.activityCard,
+                        {
+                          backgroundColor: active ? theme.accent : theme.surface,
+                          borderColor: active ? theme.accent : theme.border,
+                        },
+                      ]}
+                    >
+                      <View
+                        style={[
+                          styles.activityIconCircle,
+                          {
+                            backgroundColor: active ? theme.onAccent : theme.surfaceAlt,
+                          },
+                        ]}
+                      >
+                        <Ionicons
+                          name={opt.icon}
+                          size={19}
+                          color={active ? theme.accent : theme.textPrimary}
+                        />
+                      </View>
+                      <View style={styles.activityTextCol}>
+                        <Text
+                          style={[
+                            styles.activityTitle,
+                            {
+                              color: active ? theme.onAccent : theme.textPrimary,
+                            },
+                          ]}
+                        >
+                          {opt.value}
+                        </Text>
+                        <Text
+                          style={[
+                            styles.activityDesc,
+                            {
+                              color: active ? 'rgba(18, 21, 16, 0.76)' : theme.textSecondary,
+                            },
+                          ]}
+                        >
+                          {opt.description}
+                        </Text>
+                      </View>
+                      <Ionicons
+                        name={active ? 'checkmark-circle' : 'ellipse-outline'}
+                        size={21}
+                        color={active ? theme.onAccent : theme.textMuted}
+                      />
+                    </TouchableOpacity>
+                  </Animated.View>
+                );
+              })}
+            </ScrollView>
+          ) : null}
+
+          {step === 6 && draft ? (
+            <ScrollView key="preview" contentContainerStyle={styles.prefsStage}>
+              <Text style={{ color: theme.textSecondary }}>{draft.explanation}</Text>
+              {draft.plan_json.sleep_schedule && (
+                <Text style={{color:theme.textSecondary}}>
+                  Water {draft.plan_json.days[0]?.water_target_ml} ml · Sleep {draft.plan_json.sleep_schedule.bed} – {draft.plan_json.sleep_schedule.wake}
+                </Text>
+              )}
+              {draft.plan_json.engine && (
+                <Text style={{color:theme.textPrimary,fontWeight:'700'}}>
+                  IFCT + USDA · {draft.plan_json.engine === 'gemini' ? 'Gemini-assisted' : 'Catalogue plan'}
+                </Text>
+              )}
+              {draft.plan_json.days.map((day) => (
+                <View
+                  key={day.day_index}
+                  style={{
+                    backgroundColor: theme.surface,
+                    padding: 16,
+                    borderRadius: 18,
+                    gap: 6,
+                  }}
+                >
+                  <Text style={{ color: theme.textPrimary, fontWeight: '800' }}>
+                    {day.day_name} · {Math.round(day.estimated_calories)} kcal
+                  </Text>
+                  {Object.entries(day.meals).map(([type, meal]) => (
+                    <Text key={type} style={{ color: theme.textSecondary }}>
+                      {type} · {meal.name} ({meal.amount_g} g · {Math.round(meal.calories)} kcal)
+                    </Text>
+                  ))}
+                  <Text style={{ color: theme.textPrimary }}>
+                    {day.is_rest_day
+                      ? 'Rest day'
+                      : day.workout.map((ex) => ex.name).join(' · ')}
+                  </Text>
+                </View>
+              ))}
+            </ScrollView>
+          ) : step === 6 ? (
+            <ScrollView
+              key="prefs"
+              contentContainerStyle={styles.prefsStage}
+              keyboardShouldPersistTaps="handled"
+            >
+              <Text style={[styles.prefLabel, { color: theme.textSecondary }]}>
+                DIETARY PREFERENCE
+              </Text>
+              <View style={styles.prefGrid}>
+                {DIET_OPTIONS.map((opt) => {
+                  const active = dietPreference === opt.value;
+                  return (
+                    <TouchableOpacity
+                      key={opt.value}
+                      style={[
+                        styles.prefChip,
+                        {
+                          backgroundColor: active ? theme.accent : theme.surface,
+                          borderColor: active ? theme.accent : theme.border,
+                        },
+                      ]}
+                      onPress={() => setDietPreference(opt.value)}
+                    >
+                      <Text
+                        style={[
+                          styles.prefChipText,
+                          {
+                            color: active ? theme.onAccent : theme.textPrimary,
+                          },
+                        ]}
+                      >
+                        {opt.label}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+
+              <Text style={[styles.prefLabel, { color: theme.textSecondary }]}>
+                WORKOUT EXPERIENCE
+              </Text>
+              <View style={styles.prefRow}>
+                {WORKOUT_LEVELS.map((lvl) => {
+                  const active = workoutLevel === lvl.value;
+                  return (
+                    <TouchableOpacity
+                      key={lvl.value}
+                      style={[
+                        styles.prefChipRowItem,
+                        {
+                          backgroundColor: active ? theme.contrastBg : theme.surface,
+                          borderColor: active ? theme.contrastBg : theme.border,
+                        },
+                      ]}
+                      onPress={() => setWorkoutLevel(lvl.value)}
+                    >
+                      <Text
+                        style={[
+                          styles.prefChipText,
+                          {
+                            color: active ? theme.onContrast : theme.textPrimary,
+                          },
+                        ]}
+                      >
+                        {lvl.label}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+
+              <Text style={[styles.prefLabel, { color: theme.textSecondary }]}>
+                EQUIPMENT AVAILABLE (OPTIONAL)
+              </Text>
+              <View style={styles.prefRow}>
+                {EQUIPMENT_OPTIONS.map((eq) => {
+                  const active = equipment.includes(eq.value);
+                  return (
+                    <TouchableOpacity
+                      key={eq.value}
+                      style={[
+                        styles.prefChipRowItem,
+                        {
+                          backgroundColor: active ? theme.accent : theme.surface,
+                          borderColor: active ? theme.accent : theme.border,
+                        },
+                      ]}
+                      onPress={() => toggleEquipment(eq.value)}
+                    >
+                      <Text
+                        style={[
+                          styles.prefChipText,
+                          {
+                            color: active ? theme.onAccent : theme.textPrimary,
+                          },
+                        ]}
+                      >
+                        {eq.label}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+              <Text style={[styles.prefHint, { color: theme.textMuted }]}>
+                Leave equipment unselected for bodyweight-only plans.
+              </Text>
+              <Text style={[styles.prefLabel, { color: theme.textSecondary }]}>
+                TRAINING DAYS PER WEEK
+              </Text>
+              <View style={{ flexDirection: 'row', gap: 6 }}>
+                {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+                  <TouchableOpacity
+                    key={n}
+                    onPress={() => setDays(n)}
+                    style={{
+                      flex: 1,
+                      paddingVertical: 11,
+                      borderRadius: 16,
+                      backgroundColor: days === n ? theme.accent : theme.surface,
+                    }}
+                  >
+                    <Text
+                      style={{
+                        textAlign: 'center',
+                        color: days === n ? theme.onAccent : theme.textPrimary,
+                      }}
+                    >
+                      {n}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+              {!isDemoSession && <>
+              <Text style={[styles.prefLabel, { color: theme.textSecondary }]}>WORKOUT TIME</Text>
+              <View style={{flexDirection:'row',gap:6}}>
+                {[15,30,45,60].map(n=><TouchableOpacity accessibilityRole="button"
+                  accessibilityState={{selected:n===minutes}} key={n} onPress={()=>setMinutes(n)}
+                  style={{flex:1,backgroundColor:n===minutes?theme.accent:theme.surface,paddingVertical:13,borderRadius:12}}>
+                  <Text style={{color:n===minutes?theme.onAccent:theme.textPrimary,textAlign:'center',fontWeight:'700'}}>{n} min</Text>
+                </TouchableOpacity>)}
+              </View>
+              <Text style={[styles.prefLabel, { color: theme.textSecondary }]}>WAKE-UP TIME · 24 HOUR</Text>
+              <TextInput accessibilityLabel="Wake-up time" value={wake} onChangeText={setWake}
+                maxLength={5} placeholder="07:00" placeholderTextColor={theme.textMuted}
+                style={{backgroundColor:theme.surface,color:theme.textPrimary,padding:14,borderRadius:16}} />
+              </>}
+              <Text style={[styles.prefLabel, { color: theme.textSecondary }]}>
+                FOODS TO EXCLUDE
+              </Text>
+              <TextInput
+                placeholder="Peanuts, milk, …"
+                placeholderTextColor={theme.textMuted}
+                value={restrictions}
+                onChangeText={setRestrictions}
+                style={{
+                  color: theme.textPrimary,
+                  padding: 14,
+                  borderRadius: 16,
+                  backgroundColor: theme.surface,
+                }}
+              />
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                <Text style={{ flex: 1, color: theme.textPrimary }}>
+                  Use general tracking only if you have a medical condition, serious allergy, pregnancy or a restriction on food, fluids or exercise. Ask a qualified professional for a plan.
+                </Text>
+                <Switch value={generalOnly} onValueChange={setGeneralOnly} />
+              </View>
+              {!cloud && !isDemoSession && !generalOnly && age>=18 && gender!=='Other' && (
+                <View style={{ flexDirection:'row', alignItems:'center',gap:12 }}>
+                  <Text style={{flex:1,color:theme.textPrimary}}>
+                    Allow Gemini to help select meals and exercises using my goal, workout level, calculated targets, eligible options and preference scores.
+                  </Text>
+                  <Switch accessibilityLabel="Allow Gemini plan selection" value={planAI} onValueChange={setPlanAI} />
+                </View>
+              )}
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                <Text style={{ flex: 1, color: theme.textPrimary }}>
+                  Allow AI processing of meal photos and workout clips I choose to upload
+                </Text>
+                <Switch value={consent} onValueChange={setConsent} />
+              </View>
+            </ScrollView>
+          ) : null}
+        </Animated.View>
+
+        {/* Footer */}
+        <View style={styles.footer}>
+          <Text style={[styles.footerNote, { color: theme.textSecondary }]}>
+            {error ? (
+              <Text style={{ color: theme.danger }}>{error}</Text>
+            ) : draft ? (
+              'Your profile is saved. Activate this plan to use it for meals and workouts.'
+            ) : age < 18 || generalOnly || gender === 'Other' ? (
+              'General wellness tracking only.'
+            ) : (
+              'Your profile helps personalize your daily recommendations.'
+            )}
+          </Text>
+
+          <TouchableOpacity
+            style={[
+              styles.nextBtn,
+              { backgroundColor: theme.accent, opacity: isSaving ? 0.7 : 1 },
+            ]}
+            onPress={handleNext}
+            disabled={isSaving}
+            activeOpacity={0.86}
+          >
+            <Text style={[styles.nextBtnText, { color: theme.onAccent }]}>
+              {isSaving
+                ? 'SAVING PLAN...'
+                : draft
+                  ? 'ACTIVATE PLAN'
+                  : step !== TOTAL_STEPS - 1
+                    ? 'NEXT'
+                    : !isDemoSession && !generalOnly && age >= 18 && gender !== 'Other'
+                      ? 'SAVE & PREVIEW PLAN'
+                      : 'FINISH'}
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </SafeAreaView>
+    </AnimatedThemeBackground>
+  );
+}
+
+const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    paddingHorizontal: SPACING.xl,
+    paddingTop: SPACING.sm,
+    paddingBottom: SPACING.xl,
+    justifyContent: 'space-between',
+  },
+  topBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.md,
+  },
+  iconCircle: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  progressTrackRow: {
+    flex: 1,
+    flexDirection: 'row',
+    gap: 5,
+  },
+  progressSegmentTrack: {
+    flex: 1,
+    height: 4,
+    borderRadius: 2,
+    overflow: 'hidden',
+  },
+  progressSegmentFill: {
+    height: '100%',
+    borderRadius: 2,
+  },
+  questionHeader: {
+    alignItems: 'center',
+    marginTop: SPACING.lg,
+    gap: SPACING.md,
+  },
+  badgeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  brandBadge: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  badgeLabel: {
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  questionTitle: {
+    fontSize: 27,
+    fontWeight: '800',
+    letterSpacing: -0.6,
+    textAlign: 'center',
+  },
+  stageCenter: {
+    flex: 1,
+    justifyContent: 'center',
+  },
+  sexList: {
+    gap: SPACING.md,
+  },
+  sexCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: RADIUS.xl,
+    borderWidth: 1,
+    paddingVertical: SPACING.lg,
+    paddingHorizontal: SPACING.lg,
+    gap: SPACING.md,
+  },
+  sexIconCircle: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  sexTitle: {
+    flex: 1,
+    fontSize: 17,
+    fontWeight: '800',
+  },
+  wheelStage: {
+    width: '100%',
+    height: WHEEL_ITEM_HEIGHT * 5,
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'relative',
+  },
+  centerPillBand: {
+    position: 'absolute',
+    left: 8,
+    right: 8,
+    top: WHEEL_ITEM_HEIGHT * 2,
+    height: WHEEL_ITEM_HEIGHT,
+    borderRadius: RADIUS.pill,
+  },
+  wheelColumns: {
+    height: WHEEL_ITEM_HEIGHT * 5,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  inlineCenterBox: {
+    height: WHEEL_ITEM_HEIGHT,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  separatorGlyph: {
+    fontSize: 22,
+    lineHeight: 26,
+    fontWeight: '800',
+    marginHorizontal: 2,
+    includeFontPadding: false,
+    textAlignVertical: 'center',
+  },
+  fixedUnit: {
+    fontSize: 19,
+    lineHeight: 24,
+    fontWeight: '800',
+    marginLeft: 6,
+    includeFontPadding: false,
+    textAlignVertical: 'center',
+  },
+  weightStageWrap: {
+    alignItems: 'center',
+    gap: SPACING.lg,
+  },
+  bmiChip: {
+    borderWidth: 1,
+    borderRadius: RADIUS.pill,
+    paddingHorizontal: 14,
+    paddingVertical: 7,
+  },
+  bmiChipText: {
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  goalsGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: SPACING.md,
+  },
+  goalAnimatedWrap: {
+    width: '47.5%',
+  },
+  goalCard: {
+    borderRadius: RADIUS.xl,
+    borderWidth: 1,
+    padding: SPACING.lg,
+    minHeight: 132,
+    justifyContent: 'space-between',
+  },
+  goalTopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  goalIconWrap: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  goalText: {
+    fontSize: 15,
+    fontWeight: '800',
+    lineHeight: 20,
+  },
+  activityList: {
+    gap: SPACING.sm + 2,
+  },
+  activityCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: RADIUS.xl,
+    borderWidth: 1,
+    padding: SPACING.md + 2,
+    gap: SPACING.md,
+  },
+  activityIconCircle: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  activityTextCol: {
+    flex: 1,
+  },
+  activityTitle: {
+    fontSize: 15,
+    fontWeight: '800',
+  },
+  activityDesc: {
+    fontSize: 12,
+    lineHeight: 16,
+    marginTop: 2,
+  },
+  prefsStage: {
+    paddingVertical: 18,
+    gap: SPACING.md,
+  },
+  prefLabel: {
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 0.9,
+    marginTop: SPACING.xs,
+  },
+  prefGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: SPACING.sm,
+  },
+  prefChip: {
+    width: '48.5%',
+    paddingVertical: 13,
+    paddingHorizontal: SPACING.md,
+    borderRadius: RADIUS.lg,
+    borderWidth: 1,
+    alignItems: 'center',
+  },
+  prefRow: {
+    flexDirection: 'row',
+    gap: SPACING.sm,
+  },
+  prefChipRowItem: {
+    flex: 1,
+    paddingVertical: 12,
+    paddingHorizontal: SPACING.sm,
+    borderRadius: RADIUS.lg,
+    borderWidth: 1,
+    alignItems: 'center',
+  },
+  prefChipText: {
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  prefHint: {
+    fontSize: 11,
+    textAlign: 'center',
+    marginTop: 2,
+  },
+  footer: {
+    gap: SPACING.md,
+    paddingTop: 12,
+    alignItems: 'center',
+  },
+  footerNote: {
+    fontSize: 12,
+    lineHeight: 17,
+    textAlign: 'center',
+    maxWidth: 300,
+  },
+  nextBtn: {
+    width: '100%',
+    borderRadius: RADIUS.pill,
+    paddingVertical: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  nextBtnText: {
+    fontSize: 15,
+    fontWeight: '800',
+    letterSpacing: 0.7,
+  },
+});

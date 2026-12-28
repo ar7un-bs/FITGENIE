@@ -1,0 +1,2329 @@
+[
+  {
+    "id": "recipe-v1-puttu",
+    "name": "Rice puttu with kadala curry",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 370,
+    "calories_per_ref": 557.73,
+    "protein_g": 17.73,
+    "carbs_g": 90.09,
+    "fats_g": 14.09,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "bengal gram",
+      "chana",
+      "chickpea",
+      "chickpeas",
+      "chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "kadala",
+      "legume",
+      "legumes",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pulses",
+      "rice",
+      "rice, raw, milled",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, raw, milled",
+        "grams": 65,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 15,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+        "grams": 125,
+        "ref": "USDA 173757"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 60,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 25,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 4,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-idli",
+    "name": "Idli with vegetable sambar",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 410,
+    "calories_per_ref": 440.95,
+    "protein_g": 16.76,
+    "carbs_g": 75.84,
+    "fats_g": 6.63,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "black gram",
+      "black gram, dal",
+      "carrot, orange",
+      "dal",
+      "legume",
+      "legumes",
+      "lentil",
+      "lentils",
+      "oil",
+      "oil, sunflower, linoleic, (approx. 65%)",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pulses",
+      "red gram",
+      "red gram, dal",
+      "rice",
+      "rice, raw, milled",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "toor",
+      "urad"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, raw, milled",
+        "grams": 55,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Black gram, dal",
+        "grams": 20,
+        "ref": "IFCT B003"
+      },
+      {
+        "name": "Red gram, dal",
+        "grams": 30,
+        "ref": "IFCT B021"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 60,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Carrot, orange",
+        "grams": 45,
+        "ref": "IFCT F002"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 20,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Oil, sunflower, linoleic, (approx. 65%)",
+        "grams": 5,
+        "ref": "USDA 171025"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-dosa",
+    "name": "Green gram dosa with tomato chutney",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 270,
+    "calories_per_ref": 371.11,
+    "protein_g": 18.62,
+    "carbs_g": 53.25,
+    "fats_g": 8.4,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "dal",
+      "green gram",
+      "green gram, whole",
+      "legume",
+      "legumes",
+      "lentil",
+      "lentils",
+      "moong",
+      "mung",
+      "oil",
+      "oil, sunflower, linoleic, (approx. 65%)",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pulses",
+      "rice",
+      "rice, raw, milled",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "name": "Green gram, whole",
+        "grams": 70,
+        "ref": "IFCT B011"
+      },
+      {
+        "name": "Rice, raw, milled",
+        "grams": 20,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 30,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 90,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Oil, sunflower, linoleic, (approx. 65%)",
+        "grams": 7,
+        "ref": "USDA 171025"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-poha",
+    "name": "Peanut and pea poha",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 330,
+    "calories_per_ref": 461.8,
+    "protein_g": 14.69,
+    "carbs_g": 65.12,
+    "fats_g": 15.96,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "carrot, orange",
+      "groundnut",
+      "groundnuts",
+      "legume",
+      "legumes",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, sunflower, linoleic, (approx. 65%)",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pea",
+      "peanut",
+      "peanuts",
+      "peanuts, all types, dry-roasted, without salt",
+      "peas",
+      "peas, fresh",
+      "pulses",
+      "rice",
+      "rice flakes"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice flakes",
+        "grams": 65,
+        "ref": "IFCT A011"
+      },
+      {
+        "name": "Peas, fresh",
+        "grams": 60,
+        "ref": "IFCT D061"
+      },
+      {
+        "name": "Carrot, orange",
+        "grams": 35,
+        "ref": "IFCT F002"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 20,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Peanuts, all types, dry-roasted, without salt",
+        "grams": 20,
+        "ref": "USDA 173806"
+      },
+      {
+        "name": "Oil, sunflower, linoleic, (approx. 65%)",
+        "grams": 5,
+        "ref": "USDA 171025"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-upma",
+    "name": "Semolina upma with chickpeas",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 360,
+    "calories_per_ref": 449.3,
+    "protein_g": 18.67,
+    "carbs_g": 74.74,
+    "fats_g": 8.06,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "atta",
+      "bengal gram",
+      "carrot, orange",
+      "chana",
+      "chickpea",
+      "chickpeas",
+      "chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "gluten",
+      "kadala",
+      "legume",
+      "legumes",
+      "oil",
+      "oil, sunflower, linoleic, (approx. 65%)",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pea",
+      "peas",
+      "peas, fresh",
+      "pulses",
+      "wheat",
+      "wheat, semolina"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "name": "Wheat, semolina",
+        "grams": 60,
+        "ref": "IFCT A022"
+      },
+      {
+        "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+        "grams": 90,
+        "ref": "USDA 173757"
+      },
+      {
+        "name": "Peas, fresh",
+        "grams": 45,
+        "ref": "IFCT D061"
+      },
+      {
+        "name": "Carrot, orange",
+        "grams": 40,
+        "ref": "IFCT F002"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 15,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Oil, sunflower, linoleic, (approx. 65%)",
+        "grams": 5,
+        "ref": "USDA 171025"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-oats",
+    "name": "Banana chia oats with soy milk",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 405,
+    "calories_per_ref": 515.18,
+    "protein_g": 18.63,
+    "carbs_g": 83.75,
+    "fats_g": 11.96,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "banana",
+      "banana, ripe, robusta",
+      "bananas",
+      "cereals, oats, regular and quick, not fortified, dry",
+      "chia",
+      "gluten",
+      "legume",
+      "legumes",
+      "oat",
+      "oats",
+      "pulses",
+      "seeds",
+      "seeds, chia seeds, dried",
+      "soy",
+      "soya",
+      "soybean",
+      "soymilk, original and vanilla, unfortified",
+      "tofu"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "name": "Cereals, oats, regular and quick, not fortified, dry",
+        "grams": 60,
+        "ref": "USDA 173904"
+      },
+      {
+        "name": "Banana, ripe, robusta",
+        "grams": 100,
+        "ref": "IFCT E012"
+      },
+      {
+        "name": "Seeds, chia seeds, dried",
+        "grams": 12,
+        "ref": "USDA 170554"
+      },
+      {
+        "name": "Soymilk, original and vanilla, unfortified",
+        "grams": 230,
+        "ref": "USDA 172446"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-ragi",
+    "name": "Ragi porridge with banana and almonds",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 370,
+    "calories_per_ref": 495.56,
+    "protein_g": 15.34,
+    "carbs_g": 71.93,
+    "fats_g": 15.46,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "almond",
+      "almonds",
+      "banana",
+      "banana, ripe, poovam",
+      "bananas",
+      "legume",
+      "legumes",
+      "millet",
+      "millets",
+      "nut",
+      "nuts",
+      "pulses",
+      "ragi",
+      "soy",
+      "soya",
+      "soybean",
+      "soymilk, original and vanilla, unfortified",
+      "tofu",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "name": "Ragi",
+        "grams": 60,
+        "ref": "IFCT A010"
+      },
+      {
+        "name": "Banana, ripe, poovam",
+        "grams": 80,
+        "ref": "IFCT E010"
+      },
+      {
+        "name": "Almond",
+        "grams": 18,
+        "ref": "IFCT H001"
+      },
+      {
+        "name": "Soymilk, original and vanilla, unfortified",
+        "grams": 200,
+        "ref": "USDA 172446"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-eggtoast",
+    "name": "Egg and spinach toast with tomato",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 300,
+    "calories_per_ref": 445.05,
+    "protein_g": 25.57,
+    "carbs_g": 42.75,
+    "fats_g": 18.46,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian"
+    ],
+    "allergen_tags": [
+      "atta",
+      "bread, whole-wheat, commercially prepared",
+      "egg",
+      "egg, whole, cooked, hard-boiled",
+      "eggs",
+      "gluten",
+      "oil",
+      "oil, olive, salad or cooking",
+      "oils",
+      "spinach",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "wheat"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "name": "Egg, whole, cooked, hard-boiled",
+        "grams": 100,
+        "ref": "USDA 173424"
+      },
+      {
+        "name": "Bread, whole-wheat, commercially prepared",
+        "grams": 90,
+        "ref": "USDA 172688"
+      },
+      {
+        "name": "Spinach",
+        "grams": 50,
+        "ref": "IFCT C033"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 80,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Oil, olive, salad or cooking",
+        "grams": 4,
+        "ref": "USDA 171413"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-mangooats",
+    "name": "Mango and yoghurt overnight oats",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 365,
+    "calories_per_ref": 468.19,
+    "protein_g": 28.05,
+    "carbs_g": 64.42,
+    "fats_g": 11.07,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian"
+    ],
+    "allergen_tags": [
+      "cereals, oats, regular and quick, not fortified, dry",
+      "chia",
+      "curd",
+      "dairy",
+      "gluten",
+      "lactose",
+      "mango, ripe, kesar",
+      "milk",
+      "oat",
+      "oats",
+      "paneer",
+      "seeds",
+      "seeds, chia seeds, dried",
+      "yoghurt",
+      "yogurt",
+      "yogurt, greek, plain, lowfat"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "name": "Mango, ripe, kesar",
+        "grams": 110,
+        "ref": "IFCT E039"
+      },
+      {
+        "name": "Yogurt, Greek, plain, lowfat",
+        "grams": 180,
+        "ref": "USDA 170903"
+      },
+      {
+        "name": "Cereals, oats, regular and quick, not fortified, dry",
+        "grams": 60,
+        "ref": "USDA 173904"
+      },
+      {
+        "name": "Seeds, chia seeds, dried",
+        "grams": 10,
+        "ref": "USDA 170554"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-chilla",
+    "name": "Moong chilla with paneer and spinach",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 290,
+    "calories_per_ref": 434.07,
+    "protein_g": 28.32,
+    "carbs_g": 44.67,
+    "fats_g": 15.15,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian"
+    ],
+    "allergen_tags": [
+      "curd",
+      "dairy",
+      "dal",
+      "green gram",
+      "green gram, dal",
+      "lactose",
+      "legume",
+      "legumes",
+      "lentil",
+      "lentils",
+      "milk",
+      "moong",
+      "mung",
+      "oil",
+      "oil, sunflower, linoleic, (approx. 65%)",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "paneer",
+      "pulses",
+      "spinach",
+      "yoghurt",
+      "yogurt"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "name": "Green gram, dal",
+        "grams": 65,
+        "ref": "IFCT B010"
+      },
+      {
+        "name": "Paneer",
+        "grams": 60,
+        "ref": "IFCT L003"
+      },
+      {
+        "name": "Spinach",
+        "grams": 55,
+        "ref": "IFCT C033"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 20,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Oil, sunflower, linoleic, (approx. 65%)",
+        "grams": 5,
+        "ref": "USDA 171025"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-rajma",
+    "name": "Rajma masala with rice and cucumber",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 465,
+    "calories_per_ref": 580.17,
+    "protein_g": 20.67,
+    "carbs_g": 98.4,
+    "fats_g": 10.12,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "cucumber, green, elongate",
+      "kidney beans",
+      "legume",
+      "legumes",
+      "oil",
+      "oil, sunflower, linoleic, (approx. 65%)",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pulses",
+      "rajma",
+      "rajmah, red",
+      "rice",
+      "rice, raw, milled",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Rajmah, red",
+        "grams": 65,
+        "ref": "IFCT B020"
+      },
+      {
+        "name": "Rice, raw, milled",
+        "grams": 75,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Cucumber, green, elongate",
+        "grams": 75,
+        "ref": "IFCT D043"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 80,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 35,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Oil, sunflower, linoleic, (approx. 65%)",
+        "grams": 8,
+        "ref": "USDA 171025"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-dal",
+    "name": "Spinach dal with chapati and carrots",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 430,
+    "calories_per_ref": 594.69,
+    "protein_g": 27.06,
+    "carbs_g": 91.66,
+    "fats_g": 11.76,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "atta",
+      "carrot, orange",
+      "dal",
+      "gluten",
+      "legume",
+      "legumes",
+      "lentil",
+      "lentil dal",
+      "lentils",
+      "oil",
+      "oil, sunflower, linoleic, (approx. 65%)",
+      "oils",
+      "pulses",
+      "spinach",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "wheat",
+      "wheat flour, atta"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Wheat flour, atta",
+        "grams": 80,
+        "ref": "IFCT A019"
+      },
+      {
+        "name": "Lentil dal",
+        "grams": 65,
+        "ref": "IFCT B013"
+      },
+      {
+        "name": "Spinach",
+        "grams": 80,
+        "ref": "IFCT C033"
+      },
+      {
+        "name": "Carrot, orange",
+        "grams": 50,
+        "ref": "IFCT F002"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 65,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Oil, sunflower, linoleic, (approx. 65%)",
+        "grams": 9,
+        "ref": "USDA 171025"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-khichdi",
+    "name": "Millet and moong vegetable khichdi",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 495,
+    "calories_per_ref": 597.04,
+    "protein_g": 28.74,
+    "carbs_g": 89.63,
+    "fats_g": 12.06,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "carrot, orange",
+      "cauliflower",
+      "dal",
+      "green gram",
+      "green gram, dal",
+      "legume",
+      "legumes",
+      "lentil",
+      "lentils",
+      "millet",
+      "millets",
+      "moong",
+      "mung",
+      "oil",
+      "oil, sunflower, linoleic, (approx. 65%)",
+      "oils",
+      "pea",
+      "peas",
+      "peas, fresh",
+      "pulses",
+      "samai"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Samai",
+        "grams": 65,
+        "ref": "IFCT A016"
+      },
+      {
+        "name": "Green gram, dal",
+        "grams": 70,
+        "ref": "IFCT B010"
+      },
+      {
+        "name": "Peas, fresh",
+        "grams": 50,
+        "ref": "IFCT D061"
+      },
+      {
+        "name": "Carrot, orange",
+        "grams": 55,
+        "ref": "IFCT F002"
+      },
+      {
+        "name": "Cauliflower",
+        "grams": 60,
+        "ref": "IFCT D036"
+      },
+      {
+        "name": "Oil, sunflower, linoleic, (approx. 65%)",
+        "grams": 8,
+        "ref": "USDA 171025"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-quinoa",
+    "name": "Quinoa with spiced tofu and peppers",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 500,
+    "calories_per_ref": 591.14,
+    "protein_g": 38.05,
+    "carbs_g": 56.2,
+    "fats_g": 26.27,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "capsicum, green",
+      "legume",
+      "legumes",
+      "oil",
+      "oil, olive, salad or cooking",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pulses",
+      "quinoa, cooked",
+      "soy",
+      "soya",
+      "soybean",
+      "tofu",
+      "tofu, raw, firm, prepared with calcium sulfate",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Quinoa, cooked",
+        "grams": 220,
+        "ref": "USDA 168917"
+      },
+      {
+        "name": "Tofu, raw, firm, prepared with calcium sulfate",
+        "grams": 155,
+        "ref": "USDA 172475"
+      },
+      {
+        "name": "Capsicum, green",
+        "grams": 70,
+        "ref": "IFCT D033"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 50,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 25,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Oil, olive, salad or cooking",
+        "grams": 8,
+        "ref": "USDA 171413"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-chana",
+    "name": "Chana masala with brown rice",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 470,
+    "calories_per_ref": 615.66,
+    "protein_g": 21.3,
+    "carbs_g": 100.91,
+    "fats_g": 14.67,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "bengal gram",
+      "chana",
+      "chickpea",
+      "chickpeas",
+      "chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "kadala",
+      "legume",
+      "legumes",
+      "oil",
+      "oil, sunflower, linoleic, (approx. 65%)",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pulses",
+      "rice",
+      "rice, brown, long-grain, cooked (includes foods for usda's food distribution program)",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+        "grams": 165,
+        "ref": "USDA 173757"
+      },
+      {
+        "name": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+        "grams": 195,
+        "ref": "USDA 169704"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 90,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 35,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Oil, sunflower, linoleic, (approx. 65%)",
+        "grams": 8,
+        "ref": "USDA 171025"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-kerala",
+    "name": "Matta-style parboiled rice with cowpea and coconut thoran",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 490,
+    "calories_per_ref": 644.85,
+    "protein_g": 22.61,
+    "carbs_g": 101.9,
+    "fats_g": 14.71,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "carrot, orange",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "cowpea, brown",
+      "legume",
+      "legumes",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pea",
+      "peas",
+      "peas, fresh",
+      "pulses",
+      "rice",
+      "rice, parboiled, milled",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, parboiled, milled",
+        "grams": 75,
+        "ref": "IFCT A014"
+      },
+      {
+        "name": "Cowpea, brown",
+        "grams": 60,
+        "ref": "IFCT B005"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 20,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Carrot, orange",
+        "grams": 60,
+        "ref": "IFCT F002"
+      },
+      {
+        "name": "Peas, fresh",
+        "grams": 40,
+        "ref": "IFCT D061"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 20,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 5,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-sambar",
+    "name": "Rice with sambar and beetroot thoran",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 500,
+    "calories_per_ref": 646.04,
+    "protein_g": 23.34,
+    "carbs_g": 105.44,
+    "fats_g": 13.02,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "beet root",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "dal",
+      "legume",
+      "legumes",
+      "lentil",
+      "lentils",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pulses",
+      "red gram",
+      "red gram, dal",
+      "rice",
+      "rice, raw, milled",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "toor",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, raw, milled",
+        "grams": 75,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Red gram, dal",
+        "grams": 65,
+        "ref": "IFCT B021"
+      },
+      {
+        "name": "Beet root",
+        "grams": 90,
+        "ref": "IFCT F001"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 15,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 55,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 30,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 5,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-roti",
+    "name": "Jowar roti with green gram curry",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 425,
+    "calories_per_ref": 585.67,
+    "protein_g": 26.0,
+    "carbs_g": 92.33,
+    "fats_g": 10.94,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "dal",
+      "green gram",
+      "green gram, whole",
+      "jowar",
+      "legume",
+      "legumes",
+      "lentil",
+      "lentils",
+      "millet",
+      "millets",
+      "moong",
+      "mung",
+      "oil",
+      "oil, sunflower, linoleic, (approx. 65%)",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pulses",
+      "spinach",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Jowar",
+        "grams": 80,
+        "ref": "IFCT A005"
+      },
+      {
+        "name": "Green gram, whole",
+        "grams": 70,
+        "ref": "IFCT B011"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 70,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 30,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Spinach",
+        "grams": 55,
+        "ref": "IFCT C033"
+      },
+      {
+        "name": "Oil, sunflower, linoleic, (approx. 65%)",
+        "grams": 8,
+        "ref": "USDA 171025"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-lentil",
+    "name": "Lentil and sweet potato bowl with avocado",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 490,
+    "calories_per_ref": 610.92,
+    "protein_g": 23.02,
+    "carbs_g": 91.46,
+    "fats_g": 18.31,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "avocados, raw, all commercial varieties",
+      "cucumber, green, elongate",
+      "dal",
+      "legume",
+      "legumes",
+      "lentil",
+      "lentils",
+      "lentils, mature seeds, cooked, boiled, without salt",
+      "oil",
+      "oil, olive, salad or cooking",
+      "oils",
+      "pulses",
+      "sweet potato, brown skin"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Lentils, mature seeds, cooked, boiled, without salt",
+        "grams": 210,
+        "ref": "USDA 172421"
+      },
+      {
+        "name": "Sweet potato, brown skin",
+        "grams": 170,
+        "ref": "IFCT F013"
+      },
+      {
+        "name": "Avocados, raw, all commercial varieties",
+        "grams": 75,
+        "ref": "USDA 171705"
+      },
+      {
+        "name": "Cucumber, green, elongate",
+        "grams": 45,
+        "ref": "IFCT D043"
+      },
+      {
+        "name": "Oil, olive, salad or cooking",
+        "grams": 6,
+        "ref": "USDA 171413"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-tofurice",
+    "name": "Tofu and vegetable fried rice",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 455,
+    "calories_per_ref": 605.08,
+    "protein_g": 35.53,
+    "carbs_g": 69.62,
+    "fats_g": 22.29,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "capsicum, green",
+      "carrot, orange",
+      "legume",
+      "legumes",
+      "oil",
+      "oil, canola",
+      "oils",
+      "pea",
+      "peas",
+      "peas, fresh",
+      "pulses",
+      "rice",
+      "rice, brown, long-grain, cooked (includes foods for usda's food distribution program)",
+      "soy",
+      "soya",
+      "soybean",
+      "tofu",
+      "tofu, raw, firm, prepared with calcium sulfate"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+        "grams": 220,
+        "ref": "USDA 169704"
+      },
+      {
+        "name": "Tofu, raw, firm, prepared with calcium sulfate",
+        "grams": 145,
+        "ref": "USDA 172475"
+      },
+      {
+        "name": "Carrot, orange",
+        "grams": 50,
+        "ref": "IFCT F002"
+      },
+      {
+        "name": "Capsicum, green",
+        "grams": 65,
+        "ref": "IFCT D033"
+      },
+      {
+        "name": "Peas, fresh",
+        "grams": 45,
+        "ref": "IFCT D061"
+      },
+      {
+        "name": "Oil, canola",
+        "grams": 7,
+        "ref": "USDA 172336"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-curd",
+    "name": "Curd rice with chickpea and cucumber salad",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 485,
+    "calories_per_ref": 565.64,
+    "protein_g": 20.66,
+    "carbs_g": 90.51,
+    "fats_g": 13.48,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian"
+    ],
+    "allergen_tags": [
+      "bengal gram",
+      "carrot, orange",
+      "chana",
+      "chickpea",
+      "chickpeas",
+      "chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "cucumber, green, elongate",
+      "curd",
+      "dairy",
+      "kadala",
+      "lactose",
+      "legume",
+      "legumes",
+      "milk",
+      "oil",
+      "oil, sunflower, linoleic, (approx. 65%)",
+      "oils",
+      "paneer",
+      "pulses",
+      "rice",
+      "rice, raw, milled",
+      "yoghurt",
+      "yogurt",
+      "yogurt, plain, whole milk"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Rice, raw, milled",
+        "grams": 65,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Yogurt, plain, whole milk",
+        "grams": 160,
+        "ref": "USDA 171284"
+      },
+      {
+        "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+        "grams": 105,
+        "ref": "USDA 173757"
+      },
+      {
+        "name": "Cucumber, green, elongate",
+        "grams": 50,
+        "ref": "IFCT D043"
+      },
+      {
+        "name": "Carrot, orange",
+        "grams": 30,
+        "ref": "IFCT F002"
+      },
+      {
+        "name": "Oil, sunflower, linoleic, (approx. 65%)",
+        "grams": 5,
+        "ref": "USDA 171025"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-paneer",
+    "name": "Paneer bhurji with chapati",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 390,
+    "calories_per_ref": 620.59,
+    "protein_g": 30.08,
+    "carbs_g": 70.55,
+    "fats_g": 23.4,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian"
+    ],
+    "allergen_tags": [
+      "atta",
+      "capsicum, green",
+      "curd",
+      "dairy",
+      "gluten",
+      "lactose",
+      "milk",
+      "oil",
+      "oil, sunflower, linoleic, (approx. 65%)",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "paneer",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "wheat",
+      "wheat flour, atta",
+      "yoghurt",
+      "yogurt"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Paneer",
+        "grams": 105,
+        "ref": "IFCT L003"
+      },
+      {
+        "name": "Wheat flour, atta",
+        "grams": 80,
+        "ref": "IFCT A019"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 85,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Capsicum, green",
+        "grams": 55,
+        "ref": "IFCT D033"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 30,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Oil, sunflower, linoleic, (approx. 65%)",
+        "grams": 6,
+        "ref": "USDA 171025"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-eggcurry",
+    "name": "Kerala egg curry with rice and peas",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 460,
+    "calories_per_ref": 660.81,
+    "protein_g": 26.49,
+    "carbs_g": 77.0,
+    "fats_g": 25.9,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian"
+    ],
+    "allergen_tags": [
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "egg",
+      "egg, whole, cooked, hard-boiled",
+      "eggs",
+      "legume",
+      "legumes",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "onion",
+      "onion, big",
+      "onions",
+      "pea",
+      "peas",
+      "peas, fresh",
+      "pulses",
+      "rice",
+      "rice, parboiled, milled",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Egg, whole, cooked, hard-boiled",
+        "grams": 110,
+        "ref": "USDA 173424"
+      },
+      {
+        "name": "Rice, parboiled, milled",
+        "grams": 80,
+        "ref": "IFCT A014"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 20,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 85,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Peas, fresh",
+        "grams": 60,
+        "ref": "IFCT D061"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 35,
+        "ref": "IFCT G017"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 5,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-chicken",
+    "name": "Roast chicken and vegetable rice bowl",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 445,
+    "calories_per_ref": 624.54,
+    "protein_g": 49.41,
+    "carbs_g": 71.82,
+    "fats_g": 13.35,
+    "diet_tags": [
+      "any",
+      "non_vegetarian"
+    ],
+    "allergen_tags": [
+      "capsicum, green",
+      "carrot, orange",
+      "chicken",
+      "chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "legume",
+      "legumes",
+      "meat",
+      "oil",
+      "oil, olive, salad or cooking",
+      "oils",
+      "pea",
+      "peas",
+      "peas, fresh",
+      "poultry",
+      "pulses",
+      "rice",
+      "rice, raw, milled"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+        "grams": 125,
+        "ref": "USDA 171477"
+      },
+      {
+        "name": "Rice, raw, milled",
+        "grams": 80,
+        "ref": "IFCT A015"
+      },
+      {
+        "name": "Peas, fresh",
+        "grams": 45,
+        "ref": "IFCT D061"
+      },
+      {
+        "name": "Carrot, orange",
+        "grams": 55,
+        "ref": "IFCT F002"
+      },
+      {
+        "name": "Capsicum, green",
+        "grams": 45,
+        "ref": "IFCT D033"
+      },
+      {
+        "name": "Oil, olive, salad or cooking",
+        "grams": 8,
+        "ref": "USDA 171413"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-fish",
+    "name": "Tilapia with brown rice and coconut spinach",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 450,
+    "calories_per_ref": 595.55,
+    "protein_g": 46.1,
+    "carbs_g": 57.67,
+    "fats_g": 19.8,
+    "diet_tags": [
+      "any",
+      "non_vegetarian"
+    ],
+    "allergen_tags": [
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "fish",
+      "fish, tilapia, cooked, dry heat",
+      "nut",
+      "nuts",
+      "oil",
+      "oil, coconut",
+      "oils",
+      "rice",
+      "rice, brown, long-grain, cooked (includes foods for usda's food distribution program)",
+      "seafood",
+      "spinach",
+      "tilapia",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Fish, tilapia, cooked, dry heat",
+        "grams": 145,
+        "ref": "USDA 175177"
+      },
+      {
+        "name": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+        "grams": 215,
+        "ref": "USDA 169704"
+      },
+      {
+        "name": "Spinach",
+        "grams": 75,
+        "ref": "IFCT C033"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 18,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Oil, coconut",
+        "grams": 6,
+        "ref": "USDA 171412"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-wrap",
+    "name": "Chicken chapati rolls with cucumber yoghurt",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 390,
+    "calories_per_ref": 576.06,
+    "protein_g": 50.46,
+    "carbs_g": 60.51,
+    "fats_g": 12.82,
+    "diet_tags": [
+      "any",
+      "non_vegetarian"
+    ],
+    "allergen_tags": [
+      "atta",
+      "chicken",
+      "chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "cucumber, green, elongate",
+      "curd",
+      "dairy",
+      "gluten",
+      "lactose",
+      "meat",
+      "milk",
+      "oil",
+      "oil, sunflower, linoleic, (approx. 65%)",
+      "oils",
+      "paneer",
+      "poultry",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes",
+      "wheat",
+      "wheat flour, atta",
+      "yoghurt",
+      "yogurt",
+      "yogurt, greek, plain, lowfat"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "name": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+        "grams": 110,
+        "ref": "USDA 171477"
+      },
+      {
+        "name": "Wheat flour, atta",
+        "grams": 85,
+        "ref": "IFCT A019"
+      },
+      {
+        "name": "Yogurt, Greek, plain, lowfat",
+        "grams": 65,
+        "ref": "USDA 170903"
+      },
+      {
+        "name": "Cucumber, green, elongate",
+        "grams": 55,
+        "ref": "IFCT D043"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 55,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Oil, sunflower, linoleic, (approx. 65%)",
+        "grams": 6,
+        "ref": "USDA 171025"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-sundal",
+    "name": "Kadala sundal with coconut",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 140,
+    "calories_per_ref": 226.24,
+    "protein_g": 10.31,
+    "carbs_g": 31.66,
+    "fats_g": 7.03,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "bengal gram",
+      "chana",
+      "chickpea",
+      "chickpeas",
+      "chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "coconut",
+      "coconut oil",
+      "coconut, kernel, fresh",
+      "cucumber, green, elongate",
+      "kadala",
+      "legume",
+      "legumes",
+      "nut",
+      "nuts",
+      "pulses",
+      "tree nuts"
+    ],
+    "meal_types": [
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+        "grams": 110,
+        "ref": "USDA 173757"
+      },
+      {
+        "name": "Coconut, kernel, fresh",
+        "grams": 10,
+        "ref": "IFCT H007"
+      },
+      {
+        "name": "Cucumber, green, elongate",
+        "grams": 25,
+        "ref": "IFCT D043"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-fruit",
+    "name": "Guava and roasted peanuts",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 180,
+    "calories_per_ref": 196.81,
+    "protein_g": 8.32,
+    "carbs_g": 13.27,
+    "fats_g": 12.91,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "groundnut",
+      "groundnuts",
+      "guava, white flesh",
+      "legume",
+      "legumes",
+      "nut",
+      "nuts",
+      "peanut",
+      "peanuts",
+      "peanuts, all types, dry-roasted, without salt",
+      "pulses"
+    ],
+    "meal_types": [
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "name": "Guava, white flesh",
+        "grams": 155,
+        "ref": "IFCT E028"
+      },
+      {
+        "name": "Peanuts, all types, dry-roasted, without salt",
+        "grams": 25,
+        "ref": "USDA 173806"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-apple",
+    "name": "Apple with walnuts",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 155,
+    "calories_per_ref": 215.09,
+    "protein_g": 3.44,
+    "carbs_g": 20.44,
+    "fats_g": 13.91,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "apple, big",
+      "nut",
+      "nuts",
+      "nuts, walnuts, english",
+      "tree nuts",
+      "walnut",
+      "walnuts"
+    ],
+    "meal_types": [
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "name": "Apple, big",
+        "grams": 135,
+        "ref": "IFCT E001"
+      },
+      {
+        "name": "Nuts, walnuts, english",
+        "grams": 20,
+        "ref": "USDA 170187"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-chaat",
+    "name": "Chickpea chaat with tomato and cucumber",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 215,
+    "calories_per_ref": 205.27,
+    "protein_g": 10.69,
+    "carbs_g": 34.42,
+    "fats_g": 3.15,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "bengal gram",
+      "chana",
+      "chickpea",
+      "chickpeas",
+      "chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "cucumber, green, elongate",
+      "kadala",
+      "legume",
+      "legumes",
+      "onion",
+      "onion, big",
+      "onions",
+      "pulses",
+      "tomato",
+      "tomato, ripe, local",
+      "tomatoes"
+    ],
+    "meal_types": [
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+        "grams": 110,
+        "ref": "USDA 173757"
+      },
+      {
+        "name": "Cucumber, green, elongate",
+        "grams": 50,
+        "ref": "IFCT D043"
+      },
+      {
+        "name": "Tomato, ripe, local",
+        "grams": 40,
+        "ref": "IFCT D076"
+      },
+      {
+        "name": "Onion, big",
+        "grams": 15,
+        "ref": "IFCT G017"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-sweet",
+    "name": "Roasted sweet potato with avocado",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 190,
+    "calories_per_ref": 257.09,
+    "protein_g": 3.16,
+    "carbs_g": 42.28,
+    "fats_g": 8.47,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "avocados, raw, all commercial varieties",
+      "sweet potato, brown skin"
+    ],
+    "meal_types": [
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "name": "Sweet potato, brown skin",
+        "grams": 155,
+        "ref": "IFCT F013"
+      },
+      {
+        "name": "Avocados, raw, all commercial varieties",
+        "grams": 55,
+        "ref": "USDA 171705"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-yogurt",
+    "name": "Papaya with Greek yoghurt and chia",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 270,
+    "calories_per_ref": 190.49,
+    "protein_g": 16.87,
+    "carbs_g": 15.84,
+    "fats_g": 6.65,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian"
+    ],
+    "allergen_tags": [
+      "chia",
+      "curd",
+      "dairy",
+      "lactose",
+      "milk",
+      "paneer",
+      "papaya, ripe",
+      "seeds",
+      "seeds, chia seeds, dried",
+      "yoghurt",
+      "yogurt",
+      "yogurt, greek, plain, lowfat"
+    ],
+    "meal_types": [
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "name": "Papaya, ripe",
+        "grams": 110,
+        "ref": "IFCT E049"
+      },
+      {
+        "name": "Yogurt, Greek, plain, lowfat",
+        "grams": 145,
+        "ref": "USDA 170903"
+      },
+      {
+        "name": "Seeds, chia seeds, dried",
+        "grams": 12,
+        "ref": "USDA 170554"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-smoothie",
+    "name": "Banana and peanut butter soy smoothie",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 275,
+    "calories_per_ref": 281.36,
+    "protein_g": 9.79,
+    "carbs_g": 37.02,
+    "fats_g": 10.83,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "banana",
+      "banana, ripe, robusta",
+      "bananas",
+      "groundnut",
+      "groundnuts",
+      "legume",
+      "legumes",
+      "nut",
+      "nuts",
+      "peanut",
+      "peanut butter, smooth style, without salt",
+      "peanuts",
+      "pulses",
+      "soy",
+      "soya",
+      "soybean",
+      "soymilk, original and vanilla, unfortified",
+      "tofu"
+    ],
+    "meal_types": [
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "name": "Banana, ripe, robusta",
+        "grams": 100,
+        "ref": "IFCT E012"
+      },
+      {
+        "name": "Peanut butter, smooth style, without salt",
+        "grams": 15,
+        "ref": "USDA 172470"
+      },
+      {
+        "name": "Soymilk, original and vanilla, unfortified",
+        "grams": 160,
+        "ref": "USDA 172446"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-egg",
+    "name": "Boiled egg with cucumber and avocado",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 175,
+    "calories_per_ref": 199.54,
+    "protein_g": 9.67,
+    "carbs_g": 7.33,
+    "fats_g": 15.05,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian"
+    ],
+    "allergen_tags": [
+      "avocados, raw, all commercial varieties",
+      "cucumber, green, elongate",
+      "egg",
+      "egg, whole, cooked, hard-boiled",
+      "eggs"
+    ],
+    "meal_types": [
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "name": "Egg, whole, cooked, hard-boiled",
+        "grams": 65,
+        "ref": "USDA 173424"
+      },
+      {
+        "name": "Cucumber, green, elongate",
+        "grams": 55,
+        "ref": "IFCT D043"
+      },
+      {
+        "name": "Avocados, raw, all commercial varieties",
+        "grams": 55,
+        "ref": "USDA 171705"
+      }
+    ]
+  },
+  {
+    "id": "recipe-v1-berry",
+    "name": "Pineapple and berry chia cup",
+    "source": "IFCT17+USDA-SR",
+    "reference_grams": 250,
+    "calories_per_ref": 187.32,
+    "protein_g": 4.43,
+    "carbs_g": 29.65,
+    "fats_g": 6.57,
+    "diet_tags": [
+      "any",
+      "non_vegetarian",
+      "eggetarian",
+      "vegetarian",
+      "vegan"
+    ],
+    "allergen_tags": [
+      "blueberries, raw",
+      "chia",
+      "pineapple",
+      "seeds",
+      "seeds, chia seeds, dried"
+    ],
+    "meal_types": [
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "name": "Pineapple",
+        "grams": 110,
+        "ref": "IFCT E053"
+      },
+      {
+        "name": "Blueberries, raw",
+        "grams": 75,
+        "ref": "USDA 171711"
+      },
+      {
+        "name": "Seeds, chia seeds, dried",
+        "grams": 20,
+        "ref": "USDA 170554"
+      }
+    ]
+  }
+]

@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kora — Profile &amp; Metrics Setup</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FCB339',
+        'success': '#1B6E42',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4DF',
+        'on-success-container': '#0B4627',
+        'warning': '#945200',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8CC',
+        'on-warning-container': '#5C3200',
+        'light-primary': '#003EA5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2356C7',
+        'light-on-primary-container': '#CCD7FF',
+        'light-secondary': '#815600',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCB339',
+        'light-on-secondary-container': '#6C4700',
+        'light-tertiary': '#7B2E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A13F00',
+        'light-on-tertiary-container': '#FFCDB8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B22',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E3',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FD',
+        'light-surface-container': '#EDEDF7',
+        'light-surface-container-high': '#E8E7F1',
+        'light-surface-container-highest': '#E2E2EC',
+        'light-on-surface': '#191B22',
+        'light-surface-variant': '#E0E2F2',
+        'light-on-surface-variant': '#434653',
+        'light-outline': '#737685',
+        'light-outline-variant': '#C3C6D6',
+        'light-inverse-surface': '#2E3038',
+        'light-inverse-on-surface': '#F0F0FA',
+        'light-inverse-primary': '#B3C5FF',
+        'dark-primary': '#B3C5FF',
+        'dark-on-primary': '#002A77',
+        'dark-primary-container': '#2356C7',
+        'dark-on-primary-container': '#CCD7FF',
+        'dark-secondary': '#FFBA4B',
+        'dark-on-secondary': '#442B00',
+        'dark-secondary-container': '#CB8901',
+        'dark-on-secondary-container': '#422A00',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#A13F00',
+        'dark-on-tertiary-container': '#FFCDB8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131A',
+        'dark-on-background': '#E2E2EC',
+        'dark-surface': '#11131A',
+        'dark-surface-dim': '#11131A',
+        'dark-surface-bright': '#373941',
+        'dark-surface-container-lowest': '#0C0E15',
+        'dark-surface-container-low': '#191B22',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A31',
+        'dark-surface-container-highest': '#33343C',
+        'dark-on-surface': '#E2E2EC',
+        'dark-surface-variant': '#434653',
+        'dark-on-surface-variant': '#C3C6D6',
+        'dark-outline': '#8D909F',
+        'dark-outline-variant': '#434653',
+        'dark-inverse-surface': '#E2E2EC',
+        'dark-inverse-on-surface': '#2E3038',
+        'dark-inverse-primary': '#2456C7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Task Flow Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md border-b border-light-outline-variant bg-light-surface">
+      <button type="button" aria-label="Go back" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_back</span>
+      </button>
+      <div class="flex flex-col items-center">
+        <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Step 2 of 2</span>
+        <h1 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Your wellness profile</h1>
+      </div>
+      <div class="w-10"></div>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg pb-28 flex flex-col gap-gutter-lg">
+
+      <!-- Body & Activity Metrics -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <header>
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Basics &amp; activity</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Used to estimate your daily energy needs.</p>
+        </header>
+
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="age" class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Age (yrs)</label>
+            <input id="age" type="number" value="26" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface tabular-nums font-body text-body-md">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="height" class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Height (cm)</label>
+            <input id="height" type="number" value="165" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface tabular-nums font-body text-body-md">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="weight" class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Weight (kg)</label>
+            <input id="weight" type="number" value="62" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface tabular-nums font-body text-body-md">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="bmr-sex" class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">BMR formula parameter</label>
+          <select id="bmr-sex" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md">
+            <option selected>Female (Mifflin-St Jeor)</option>
+            <option>Male (Mifflin-St Jeor)</option>
+            <option>Opt out (use general tracking)</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Primary goal</span>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-body text-label-md">General fitness</button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-md">Steady energy</button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-md">Build strength</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Diet & Equipment Preferences -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <header>
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Food &amp; home setup</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Hard exclusions are never overridden.</p>
+        </header>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Dietary preference</span>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-body text-label-md">Vegetarian</button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-md">Balanced (All)</button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-md">Eggetarian</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="allergies" class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Food exclusions / allergies</label>
+          <input id="allergies" type="text" value="Peanuts" placeholder="e.g., Peanuts, shellfish" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Available equipment</span>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-body text-label-md">No equipment (Home)</button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-md">Dumbbells</button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-md">Full gym</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Adult Safety Check -->
+      <article class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Safety &amp; eligibility check</h2>
+        <label class="flex items-center gap-gutter-sm cursor-pointer">
+          <input type="checkbox" checked class="rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary shrink-0">
+          <span class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            No medical conditions, injuries, pregnancy, or disordered-eating concerns requiring clinical supervision.
+          </span>
+        </label>
+      </article>
+
+      <!-- Estimated Health Metrics Summary -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Estimated metrics</h2>
+            <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Wellness estimates · Not a diagnosis</p>
+          </div>
+          <!-- COMPONENT: badge-success -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container">
+            <span class="font-body text-label-md" data-design-text-token="label-md">Eligible</span>
+          </span>
+        </header>
+
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Est. BMI</span>
+            <span class="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">22.8</span>
+          </div>
+          <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Est. BMR</span>
+            <span class="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">1,365</span>
+          </div>
+          <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Daily TDEE</span>
+            <span class="font-headline text-headline-sm text-light-primary tabular-nums" data-design-text-token="headline-sm">2,100</span>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Sticky Bottom CTA -->
+    <footer class="fixed bottom-0 left-0 right-0 z-20 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant p-page-margin">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Generate 7-day plan</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>
