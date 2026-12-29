@@ -1,13 +1,48 @@
 {
-  "folders": [{"path":"."}],
-  "settings": {"typescript.tsdk":"mobile/node_modules/typescript/lib", "files.exclude":{"**/node_modules":true}},
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "typescript.tsdk": "mobile/node_modules/typescript/lib",
+    "files.exclude": {
+      "**/node_modules": true
+    }
+  },
   "tasks": {
-    "version":"2.0.0",
-    "options":{"cwd":"${workspaceFolder}/mobile"},
-    "tasks":[
-      {"label":"Install FitGenie dependencies","type":"shell","command":"npm ci","problemMatcher":[]},
-      {"label":"Start FitGenie","type":"shell","command":"npx expo start --clear","problemMatcher":[]},
-      {"label":"Check FitGenie","type":"shell","command":"npm run typecheck && npm run check:api","windows":{"command":"cmd.exe /c \"npm run typecheck && npm run check:api\""},"problemMatcher":[]}
+    "version": "2.0.0",
+    "options": {
+      "cwd": "${workspaceFolder}/mobile"
+    },
+    "tasks": [
+      {
+        "label": "Install FitGenie dependencies",
+        "type": "shell",
+        "command": "npm ci",
+        "problemMatcher": []
+      },
+      {
+        "label": "Start FitGenie",
+        "type": "shell",
+        "command": "npx expo start --clear",
+        "problemMatcher": [],
+        "windows": {
+          "command": "cmd.exe /d /c START.cmd",
+          "options": {
+            "cwd": "${workspaceFolder}"
+          }
+        }
+      },
+      {
+        "label": "Check FitGenie",
+        "type": "shell",
+        "command": "npm run typecheck && npm run check:api",
+        "windows": {
+          "command": "cmd.exe /c \"npm run typecheck && npm run check:api\""
+        },
+        "problemMatcher": []
+      }
     ]
   }
 }

@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.android_updates import router as android_updates_router
 from app.api.v1.routers import habits, meals, media, plans, progress, users, workouts
 from app.core.config import get_settings
 from app.data.seed_catalogue import ensure_seed_catalogue
@@ -49,3 +50,4 @@ app.include_router(media.router, prefix=API_PREFIX)
 app.include_router(workouts.router, prefix=API_PREFIX)
 app.include_router(habits.router, prefix=API_PREFIX)
 app.include_router(progress.router, prefix=API_PREFIX)
+app.include_router(android_updates_router, prefix=API_PREFIX)

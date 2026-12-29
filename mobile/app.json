@@ -24,8 +24,8 @@
       "permissions": [
         "CAMERA"
       ],
-      "package": "com.gecidukki.fitnessai",
-      "versionCode": 2
+      "package": "com.gecidukki.fitnessai.sync",
+      "versionCode": 3
     },
     "web": {
       "favicon": "./assets/favicon.png"

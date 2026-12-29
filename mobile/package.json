@@ -15,6 +15,7 @@
     "expo-linear-gradient": "~58.0.4",
     "expo-secure-store": "~58.0.4",
     "expo-status-bar": "~58.0.6",
+    "expo-updates": "~58.0.25",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.2",
@@ -34,7 +35,8 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "check:api": "node --test tests/*.test.cjs"
+    "check:api": "node --test tests/*.test.cjs",
+    "export:android": "expo export --platform android --max-workers 2 && node scripts/android-update.cjs"
   },
   "private": true
 }

@@ -1,5 +1,7 @@
 # FitGenie for Android and VS Code
 
+[Android installation, live preview and automatic updates](PHONE.md)
+
 ## Version 1.1
 
 Open FitGenie.code-workspace for development. The separately distributed Android package targets ARM64 phones. Start with [email setup](EMAIL-SETUP.md) before sending to users outside the project team. Use Quick Demo from the welcome screen to test without sending email.
