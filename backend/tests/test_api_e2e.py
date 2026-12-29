@@ -70,6 +70,11 @@ def test_full_api_happy_path_and_auth_guards(client: TestClient, monkeypatch):
     assert prof.json()["is_eligible"] is True
     assert prof.json()["bmi"] == 22.0
 
+    auto = client.post("/api/v1/plans/ensure", headers=headers)
+    assert auto.status_code == 200 and auto.json()["status"] == "active"
+    assert len(auto.json()["plan_json"]["days"]) == 7
+    assert client.post("/api/v1/plans/ensure", headers=headers).json()["id"] == auto.json()["id"]
+
     # 4. Generate & activate 7-day plan (UC-03)
     gen = client.post("/api/v1/plans/generate", headers=headers)
     assert gen.status_code == 201

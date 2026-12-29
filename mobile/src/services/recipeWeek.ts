@@ -18,11 +18,11 @@ export function canLogDay(index: number, date = new Date()) {
   return index === localDayIndex(date);
 }
 
-// Never replace a real account's draft or active plan with an on-device ranking.
+// A server week is usable only when each slot references the current catalogue.
 export function savedWeek(plan?: BackendPlan | null): BackendPlanDay[] {
-  const days = plan?.plan_json.days ?? [];
+  const days = plan?.plan_json?.days ?? [];
   if (days.length !== 7 || !days.every((day, i) =>
-    day.day_index === i && mealSlots.every(slot => recipeById.has(day.meals[slot]?.food_id))
+    day.day_index === i && mealSlots.every(slot => recipeById.has(day.meals?.[slot]?.food_id))
   )) return [];
   return days;
 }

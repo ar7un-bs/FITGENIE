@@ -1,3 +1,4 @@
+import { BrandMark } from '../components/BrandMark';
 import React, { useCallback, useMemo, useRef } from 'react';
 import {
   Animated,
@@ -166,7 +167,10 @@ export function DashboardScreen() {
           </View>
         </View>
 
-        <ThemeToggleButton />
+        <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>
+          <BrandMark size={26} color={theme.textPrimary} />
+          <ThemeToggleButton />
+        </View>
       </View>
 
       {/* Main Steps & Energy Card with Staggered Entrance */}

@@ -15,7 +15,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { RootStackParamList } from '../types/navigation';
 import {
   ActivityLevel,
-  BackendPlan,
   DietPreference,
   FitnessGoal,
   WorkoutLevel,
@@ -23,15 +22,13 @@ import {
 import { RADIUS, SPACING } from '../theme/colors';
 import { WHEEL_ITEM_HEIGHT, WheelOption, WheelPicker } from '../components/WheelPicker';
 import { AnimatedThemeBackground } from '../components/AnimatedThemeBackground';
-import { MealWeek } from '../components/MealWeek';
-import { savedWeek } from '../services/recipeWeek';
+import { BrandMark } from '../components/BrandMark';
+import { ensureWeek } from '../services/defaultWeek';
 import { ThemeToggleButton } from '../components/ThemeToggleButton';
 import { useAppContext } from '../context/AppContext';
 import {
   ApiError,
-  apiActivatePlan,
   cloud,
-  apiGeneratePlan,
   apiUpdateProfile,
 } from '../services/backendApi';
 
@@ -143,12 +140,11 @@ export function ProfileSetupScreen({ navigation, route }: Props) {
   const [restrictions, setRestrictions] = useState(profile.restrictions.join(', '));
   const [days, setDays] = useState(profile.availableDays);
   const consent = profile.aiConsent;
-  const planAI = profile.dietaryPrefs?.plan_ai === true;
+  const [planAI, setPlanAI] = useState(profile.dietaryPrefs?.plan_ai === true);
   const [wake, setWake] = useState(String(profile.dietaryPrefs?.wake_time ?? '07:00'));
   const [minutes, setMinutes] = useState(Number(profile.dietaryPrefs?.workout_minutes ?? 30));
   const [generalOnly, setGeneralOnly] = useState(profile.safetyFlags.length > 0);
   const [error, setError] = useState('');
-  const [draft, setDraft] = useState<BackendPlan | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [gender, setGender] = useState<'Male' | 'Female' | 'Other'>(profile.gender);
   const [age, setAge] = useState(profile.age);
@@ -293,10 +289,6 @@ export function ProfileSetupScreen({ navigation, route }: Props) {
   const handleBack = async () => {
     if (isSaving) return;
     setError('');
-    if (draft) {
-      setDraft(null);
-      return;
-    }
     if (step > 0) {
       setStep((s) => s - 1);
       return;
@@ -326,71 +318,63 @@ export function ProfileSetupScreen({ navigation, route }: Props) {
     }
     setIsSaving(true);
     try {
-      if (draft) {
-        await apiActivatePlan(draft.id);
-        await syncAllFromBackend();
+      const exclusions = restrictions
+        .split(',')
+        .map((x) => x.trim())
+        .filter(Boolean);
+      const safetyFlags = generalOnly
+        ? profile.safetyFlags.length
+          ? profile.safetyFlags
+          : ['clinical_review_requested']
+        : [];
+      if (isDemoSession) {
+        updateProfile({
+          gender,
+          age,
+          heightCm: normalizedHeightCm,
+          weightKg: normalizedWeightKg,
+          goal,
+          activityLevel,
+          dietPreference,
+          workoutLevel,
+          equipment,
+          availableDays: days,
+          dietaryPrefs: {workout_minutes: minutes},
+          restrictions: exclusions,
+          aiConsent: consent,
+          safetyFlags,
+        });
       } else {
-        const exclusions = restrictions
-          .split(',')
-          .map((x) => x.trim())
-          .filter(Boolean);
-        const safetyFlags = generalOnly
-          ? profile.safetyFlags.length
-            ? profile.safetyFlags
-            : ['clinical_review_requested']
-          : [];
-        if (isDemoSession) {
-          updateProfile({
-            gender,
-            age,
-            heightCm: normalizedHeightCm,
-            weightKg: normalizedWeightKg,
-            goal,
-            activityLevel,
-            dietPreference,
-            workoutLevel,
-            equipment,
-            availableDays: days,
-            dietaryPrefs: {workout_minutes: minutes},
-            restrictions: exclusions,
-            aiConsent: consent,
-            safetyFlags,
-          });
-        } else {
-          const metrics = await apiUpdateProfile({
-            gender: gender === 'Other' ? 'opt_out' : gender.toLowerCase(),
-            age,
-            height_cm: normalizedHeightCm,
-            weight_kg: normalizedWeightKg,
-            goal_type: {
-              'Lose Weight': 'fat_loss',
-              'Build Muscle': 'muscle_gain',
-              'General Fitness': 'general_fitness',
-              Maintenance: 'maintenance',
-            }[goal],
-            activity_level:
-              activityLevel === 'Athlete' ? 'very_active' : activityLevel.toLowerCase(),
-            workout_level: workoutLevel,
-            dietary_prefs: { ...profile.dietaryPrefs, diet_type: dietPreference,
-              workout_minutes: minutes, wake_time: wake, plan_ai: !cloud && planAI },
-            restrictions: exclusions,
-            equipment,
-            available_days: days,
-            ai_consent: consent,
-            safety_flags: safetyFlags,
-            timezone: profile.timezone,
-            unit_preference: profile.unitPreference,
-          });
-          await syncAllFromBackend();
+        const metrics = await apiUpdateProfile({
+          gender: gender === 'Other' ? 'opt_out' : gender.toLowerCase(),
+          age,
+          height_cm: normalizedHeightCm,
+          weight_kg: normalizedWeightKg,
+          goal_type: {
+            'Lose Weight': 'fat_loss',
+            'Build Muscle': 'muscle_gain',
+            'General Fitness': 'general_fitness',
+            Maintenance: 'maintenance',
+          }[goal],
+          activity_level:
+            activityLevel === 'Athlete' ? 'very_active' : activityLevel.toLowerCase(),
+          workout_level: workoutLevel,
+          dietary_prefs: { ...profile.dietaryPrefs, diet_type: dietPreference,
+            workout_minutes: minutes, wake_time: wake, plan_ai: !cloud && planAI },
+          restrictions: exclusions,
+          equipment,
+          available_days: days,
+          ai_consent: consent,
+          safety_flags: safetyFlags,
+          timezone: profile.timezone,
+          unit_preference: profile.unitPreference,
+        });
+        try {
           if (metrics.is_eligible && metrics.daily_calorie_target != null) {
-            const generated = await apiGeneratePlan();
-            if (!savedWeek(generated).length) {
-              setError('The Kerala menu is not ready on the server. Please try again after the update.');
-              return;
-            }
-            setDraft(generated);
-            return;
+            await ensureWeek();
           }
+        } finally {
+          await syncAllFromBackend();
         }
       }
       if (isEditing) navigation.goBack();
@@ -489,14 +473,14 @@ export function ProfileSetupScreen({ navigation, route }: Props) {
         <View style={styles.questionHeader}>
           <View style={styles.badgeRow}>
             <View style={[styles.brandBadge, { backgroundColor: theme.accent }]}>
-              <Ionicons name="pulse" size={15} color={theme.onAccent} />
+              <BrandMark size={15} color={theme.onAccent} />
             </View>
             <Text style={[styles.badgeLabel, { color: theme.textSecondary }]}>
               {stepBadges[step]}
             </Text>
           </View>
           <Text style={[styles.questionTitle, { color: theme.textPrimary }]}>
-            {draft ? 'Your weekly plan' : stepTitles[step]}
+            {stepTitles[step]}
           </Text>
         </View>
 
@@ -792,16 +776,15 @@ export function ProfileSetupScreen({ navigation, route }: Props) {
             </ScrollView>
           ) : null}
 
-          {step === 6 && draft ? (
-            <ScrollView key="preview" contentContainerStyle={styles.prefsStage}>
-              <MealWeek days={savedWeek(draft)} plan={draft} showWorkout />
-            </ScrollView>
-          ) : step === 6 ? (
+          {step === 6 ? (
             <ScrollView
               key="prefs"
               contentContainerStyle={styles.prefsStage}
               keyboardShouldPersistTaps="handled"
             >
+              <Text style={{ color: theme.textSecondary, lineHeight: 20 }}>
+                We’ll match Kerala meals and portions to your goals, diet and exclusions.
+              </Text>
               <Text style={[styles.prefLabel, { color: theme.textSecondary }]}>
                 DIETARY PREFERENCE
               </Text>
@@ -958,6 +941,17 @@ export function ProfileSetupScreen({ navigation, route }: Props) {
                   backgroundColor: theme.surface,
                 }}
               />
+              {!cloud && !isDemoSession && !generalOnly && age >= 18 && gender !== 'Other' && (
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                  <View style={{ flex: 1, gap: 4 }}>
+                    <Text style={{ color: theme.textPrimary, fontWeight: '700' }}>Gemini suggestions</Text>
+                    <Text style={{ color: theme.textSecondary, lineHeight: 19 }}>
+                      Allow Google Gemini to use your goal, training level, schedule, targets, meal and workout options and preference scores. You still get personalised meals with this off.
+                    </Text>
+                  </View>
+                  <Switch accessibilityLabel="Gemini plan suggestions" value={planAI} onValueChange={setPlanAI} />
+                </View>
+              )}
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
                 <Text style={{ flex: 1, color: theme.textPrimary }}>
                   Use general tracking only if you have a medical condition, serious allergy, pregnancy or a restriction on food, fluids or exercise. Ask a qualified professional for a plan.
@@ -973,8 +967,6 @@ export function ProfileSetupScreen({ navigation, route }: Props) {
           <Text style={[styles.footerNote, { color: theme.textSecondary }]}>
             {error ? (
               <Text style={{ color: theme.danger }}>{error}</Text>
-            ) : draft ? (
-              'Your profile is saved. Activate this plan to use it for meals and workouts.'
             ) : age < 18 || generalOnly || gender === 'Other' ? (
               'General wellness tracking only.'
             ) : (
@@ -994,13 +986,11 @@ export function ProfileSetupScreen({ navigation, route }: Props) {
             <Text style={[styles.nextBtnText, { color: theme.onAccent }]}>
               {isSaving
                 ? 'SAVING PLAN...'
-                : draft
-                  ? 'ACTIVATE PLAN'
-                  : step !== TOTAL_STEPS - 1
-                    ? 'NEXT'
-                    : !isDemoSession && !generalOnly && age >= 18 && gender !== 'Other'
-                      ? 'SAVE & PREVIEW PLAN'
-                      : 'FINISH'}
+                : step !== TOTAL_STEPS - 1
+                  ? 'NEXT'
+                  : !isDemoSession && !generalOnly && age >= 18 && gender !== 'Other'
+                    ? 'SAVE & FINISH'
+                    : 'FINISH'}
             </Text>
           </TouchableOpacity>
         </View>

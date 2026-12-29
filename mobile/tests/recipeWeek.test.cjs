@@ -24,7 +24,7 @@ const p = {
 };
 test("Only IFCT dishes and fruit are available in both catalogues", () => {
   const mobile = require("../src/data/recipes.json");
-  assert.equal(api.recipeById.size, 42);
+  assert.equal(api.recipeById.size, 60);
   for (const r of mobile) {
     assert.match(r.id, /^kerala-v2-/);
     assert.equal(r.source, 'IFCT17-KL2');

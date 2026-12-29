@@ -1,6 +1,12 @@
 # FitGenie Kerala menu
 
-The active catalogue contains 42 options. There are 13 breakfasts, 16 dishes for lunch or dinner and 13 fruit snacks. Each snack contains fruit, sometimes with rice flakes, nuts, coconut or milk. All nutrient estimates use IFCT ingredient records. The foods are recipe adaptations, not lab-tested servings.
+The active catalogue contains 60 options. There are 18 breakfasts, 24 dishes for lunch or dinner and 18 fruit snacks. Each snack contains fruit, sometimes with rice flakes, nuts, coconut or milk. All nutrient estimates use IFCT ingredient records. The foods are recipe adaptations, not lab-tested servings.
+
+## Catalogue update
+
+This revision adds 18 FitGenie recipe combinations to the original 42. The final 18 rows of [recipes.csv](recipes.csv) contain five breakfasts, eight mains and five snacks. Examples include pathiri with mutta roast, choru with ayala curry and cheera thoran, and mango with aval and coconut. The IFCT edition and the external pairing dataset are unchanged. These are calculated recipe records, not new model training data. The mobile and FastAPI JSON files and optional SQL seed are generated from the same CSV.
+
+Saved compatible weeks retain their food IDs. New weeks can use the expanded menu. The FastAPI ranker uses nutrient similarity, serving size, goals and, after four logged days in the last 28, similarity to logged meals. Gemini selection requires a configured server key and the user's separate plan consent. Logging and profile data are not part of the distributed catalogue.
 
 ## Sources and limitations
 

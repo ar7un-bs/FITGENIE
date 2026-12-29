@@ -7,7 +7,10 @@ from app.api.deps import get_current_user
 from app.db.models import MetricSnapshot, Recommendation, User, UserProfile
 from app.db.session import get_db
 from app.schemas.all import PlanResponse
-from app.services.planner import create_plan
+from app.services.planner import create_plan, SHARES
+from app.data.seed_catalogue import SEED_FOODS
+
+MENU_IDS = frozenset(food["id"] for food in SEED_FOODS)
 
 router = APIRouter(prefix="/plans", tags=["Plans"])
 
@@ -18,8 +21,20 @@ router = APIRouter(prefix="/plans", tags=["Plans"])
 async def generate_plan(
     user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)
 ):
+    return await _build(user, db, automatic=False)
+
+
+@router.post("/ensure", response_model=PlanResponse)
+async def ensure_plan(
+    user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)
+):
+    """Create the default week once, including after a profile change."""
+    return await _build(user, db, automatic=True)
+
+
+async def _build(user, db, *, automatic):
     profile = (
-        await db.execute(select(UserProfile).where(UserProfile.user_id == user.id))
+        await db.execute(select(UserProfile).where(UserProfile.user_id == user.id).with_for_update())
     ).scalar_one_or_none()
     if profile is None:
         raise HTTPException(
@@ -31,6 +46,21 @@ async def generate_plan(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Automated personalized plans are disabled due to eligibility/safety flags.",
         )
+
+    previous = None
+    if automatic:
+        previous = await db.scalar(select(Recommendation).where(
+            Recommendation.user_id == user.id, Recommendation.status == "active"
+        ))
+        if previous:
+            days = previous.plan_json.get("days") or []
+            if len(days) == 7 and all(
+                day.get("day_index") == i and all(
+                    ((day.get("meals") or {}).get(slot) or {}).get("food_id") in MENU_IDS
+                    for slot in SHARES
+                ) for i, day in enumerate(days)
+            ):
+                return previous
 
     snapshot = (
         await db.execute(
@@ -47,6 +77,17 @@ async def generate_plan(
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         )
+
+    if previous:
+        # A catalogue migration should not replace the user's workout routine.
+        old_days = {d.get("day_index"): d for d in days}
+        for day in plan_json["days"]:
+            old = old_days.get(day["day_index"], {})
+            if isinstance(old.get("workout"), list):
+                day["workout"] = old["workout"]
+                day["is_rest_day"] = not old["workout"]
+        previous.status = "archived"
+        await db.flush()
 
     max_ver = (
         await db.execute(
@@ -68,7 +109,8 @@ async def generate_plan(
         user_id=user.id,
         metric_snapshot_id=snapshot.id if snapshot else None,
         version=int(max_ver) + 1,
-        status="draft",
+        status="active" if automatic else "draft",
+        effective_from=date.today() if automatic else None,
         plan_json=plan_json,
         explanation=explanation,
     )

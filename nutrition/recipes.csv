@@ -41,3 +41,21 @@ fruit-cup,S,Mango and papaya with groundnuts,265,E040:130 E049:110 H012:25
 dates,S,Banana with dates,200,E012:165 E017:35
 chakka,S,Jackfruit with coconut and rice flakes,200,E030:155 H007:20 A011:25
 milk-fruit,S,Kerala banana milk with dates,285,E010:100 L002:165 E017:20
+puttu-payar,B,Puttu with cherupayar curry,365,A015:62 H007:18 B011:52 G017:25
+pathiri-egg,B,Pathiri with mutta roast,325,A015:65 M004:105 G017:50 D076:55
+ragi-dosa,B,Ragi dosa with sambar,405,A010:55 B003:20 B021:35 D076:65 F002:55 G017:20
+aval-kadala,B,Aval with steamed kadala and coconut,260,A011:55 B002:48 H007:15 G017:20
+appam-peas,B,Appam with green peas stew,385,A015:68 H007:24 D061:95 F002:45 G017:25
+choru-ayala,M,Choru with ayala curry and cheera thoran,500,A014:78 P034:125 C033:100 H007:16 G017:30 D076:55
+kanji-kadala,M,Kanji with kadala and coconut,540,A014:65 B002:60 H007:20 G017:20
+chicken-choru,M,Choru with chicken curry and carrot thoran,495,A014:75 N003:135 F002:100 H007:20 G017:35 D076:55
+idiyappam-stew,M,Idiyappam with Kerala chicken stew,445,A015:80 N003:125 H007:27 F002:55 G017:35
+chapathi-egg,M,Chapathi with egg roast,350,A019:90 M004:115 G017:55 D076:75
+puttu-fish,M,Puttu with mathi curry,405,A015:85 H007:18 P071:130 D076:70 G017:30
+dosa-chana,M,Dosa with kadala curry,435,A015:70 B003:25 B002:55 D076:65 G017:30 H007:12
+choru-payar,M,Choru with cherupayar and beetroot thoran,510,A014:80 B011:60 F001:100 H007:18 G017:25
+banana-kadala,S,Steamed banana with black chickpeas,215,E010:140 B002:30
+mango-aval,S,Mango with aval and coconut,200,E040:160 A011:28 H007:12
+papaya-cashew,S,Papaya with cashews,215,E049:190 H005:25
+guava-dates,S,Guava with dates,205,E029:165 E017:40
+chakka-banana,S,Jackfruit and red banana,215,E030:115 E011:100

@@ -303,7 +303,7 @@ export function AuthScreen({
   return (
     <ScreenContainer
       title={title}
-      subtitle="FitGenie  /  Your account"
+      subtitle="Your account"
       showThemeToggle
     >
       <KeyboardAvoidingView

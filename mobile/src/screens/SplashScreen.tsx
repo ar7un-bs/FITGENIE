@@ -3,7 +3,7 @@ import { Animated, Easing, StyleSheet, Text, TouchableOpacity, View } from 'reac
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Ionicons } from '@expo/vector-icons';
+import { BrandMark } from "../components/BrandMark";
 import { RootStackParamList } from '../types/navigation';
 import { RADIUS, SPACING } from '../theme/colors';
 import { useAppContext } from '../context/AppContext';
@@ -63,15 +63,11 @@ export function SplashScreen({ navigation }: Props) {
         >
           {/* Center Minimalist Icon Symbol */}
           <View style={[styles.logoBadge, { borderColor: theme.border }]}>
-            <Ionicons name="fitness" size={32} color={theme.textPrimary} />
+            <BrandMark size={46} color={theme.textPrimary} />
           </View>
 
           <Text style={[styles.title, { color: theme.textPrimary }]}>
-            Welcome to{' '}
-            <Text style={{ color: theme.mode === 'light' ? '#796700' : theme.accent }}>
-              Fit
-            </Text>
-            Genie
+            Welcome
           </Text>
           <Text style={[styles.subtitle, { color: theme.textSecondary }]}>
             Plan meals, track workouts and follow your progress.

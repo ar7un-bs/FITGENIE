@@ -1,18 +1,19 @@
+import { ensureWeek } from '../services/defaultWeek';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { CompositeNavigationProp, useNavigation } from '@react-navigation/native';
+import { CompositeNavigationProp, useIsFocused, useNavigation } from '@react-navigation/native';
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { MainTabParamList, RootStackParamList } from '../types/navigation';
-import { BackendFoodItem, BackendPlan, BackendPlanMeal, MealCategory } from '../types/health';
+import { BackendFoodItem, BackendPlanMeal, MealCategory } from '../types/health';
 import { RADIUS, SPACING } from '../theme/colors';
 import { ScreenContainer } from '../components/ScreenContainer';
 import { RingProgress } from '../components/RingProgress';
 import { useAppContext } from '../context/AppContext';
 import { MealWeek } from '../components/MealWeek';
 import { canLogDay, MealSlot, previewWeek, savedWeek } from '../services/recipeWeek';
-import { ApiError, apiActivatePlan, apiGeneratePlan, apiSearchFoods } from '../services/backendApi';
+import { ApiError, apiSearchFoods } from '../services/backendApi';
 
 type DietNavProp = CompositeNavigationProp<
   BottomTabNavigationProp<MainTabParamList, 'DietPlan'>,
@@ -35,8 +36,10 @@ export function DietPlanScreen() {
   } = useAppContext();
 
   const [viewingToday, setViewingToday] = useState(true);
-  const [draft, setDraft] = useState<BackendPlan | null>(null);
-  const [saving, setSaving] = useState(false);
+  const focused = useIsFocused();
+  const [planError, setPlanError] = useState('');
+  const [attempt, setAttempt] = useState(0);
+  const pending = React.useRef<Promise<void> | null>(null);
   const [grams, setGrams] = useState('150');
   const [showAddForm, setShowAddForm] = useState(false);
   const [mealName, setMealName] = useState('');
@@ -78,38 +81,27 @@ export function DietPlanScreen() {
     };
   }, [meals]);
 
-  const plan = draft ?? activePlan;
+  const plan = activePlan;
   const planDays = useMemo(() => isDemoSession ? previewWeek(profile) : savedWeek(plan),
     [isDemoSession, profile, plan]);
   const eligible = !!profile.calorieGoal && profile.age >= 18 &&
     !profile.safetyFlags.length && profile.gender !== 'Other';
-  const canEnter = viewingToday && !draft;
+  const canEnter = viewingToday;
   useEffect(() => { if (!canEnter) setShowAddForm(false); }, [canEnter]);
 
-  // Accounts with an older plan can review and replace it without re-entering setup.
-  async function refreshPlan() {
-    if (saving) return;
-    setSaving(true);
-    try {
-      if (draft) {
-        await apiActivatePlan(draft.id);
-        await syncAllFromBackend();
-        setDraft(null);
-        setViewingToday(true);
-      } else {
-        const next = await apiGeneratePlan();
-        if (!savedWeek(next).length) {
-          Alert.alert('Update pending', 'The Kerala menu is not ready on the server yet. Please try again later.');
-          return;
-        }
-        setDraft(next);
-      }
-    } catch (error) {
-      Alert.alert('Could not update the plan', error instanceof ApiError ? error.message : 'Check your connection and try again.');
-    } finally {
-      setSaving(false);
-    }
-  }
+  // Only request a replacement while Diet is visible, never during profile edits.
+  useEffect(() => {
+    if (!focused || isDemoSession || !eligible || planDays.length) return;
+    let current = true;
+    setPlanError('');
+    const request = pending.current ??= ensureWeek().finally(() => { pending.current = null; });
+    request.then(async () => {
+      if (current) await syncAllFromBackend();
+    }).catch(error => {
+      if (current) setPlanError(error instanceof ApiError ? error.message : 'Could not load your meals. Check your connection.');
+    });
+    return () => { current = false; };
+  }, [focused, isDemoSession, eligible, planDays.length, attempt, syncAllFromBackend]);
 
   const calorieProgress = !profile.calorieGoal
     ? 0
@@ -258,25 +250,20 @@ export function DietPlanScreen() {
       {planDays.length > 0 ? (
         <MealWeek key={plan?.id ?? 'demo'} days={planDays} plan={plan}
           logging={loggingId} onChangeDay={setViewingToday}
-          showWorkout={!!draft} onLog={draft ? undefined : handleLogPlannedMeal} />
+          onLog={handleLogPlannedMeal} />
       ) : (
         <Text style={{ color: theme.textSecondary, lineHeight: 20, marginBottom: 16 }}>
           {!eligible ? 'General tracking is on. You can record today’s meals below.'
             : isDemoSession ? 'No matching week for these exclusions. Keep your restrictions and use manual tracking.'
-            : 'Preview a Kerala week using your saved preferences. Your previous meal logs will stay available.'}
+            : planError || 'Personalising your meals…'}
         </Text>
       )}
-      {!isDemoSession && eligible && (!planDays.length || draft) && (
-        <TouchableOpacity accessibilityRole="button" disabled={saving} onPress={refreshPlan}
-          style={{ backgroundColor: theme.accent, padding: 15, borderRadius: 18, marginBottom: 18 }}>
-          <Text style={{ color: theme.onAccent, fontWeight: '800', textAlign: 'center' }}>
-            {saving ? 'Please wait…' : draft ? 'Activate plan' : 'Preview Kerala plan'}
-          </Text>
+      {!!planError && eligible && !isDemoSession && !planDays.length && (
+        <TouchableOpacity accessibilityRole="button" onPress={() => setAttempt(n => n + 1)}
+          style={{ paddingVertical: 12, marginBottom: 12 }}>
+          <Text style={{ color: theme.textPrimary, fontWeight: '700' }}>Retry loading meals</Text>
         </TouchableOpacity>
       )}
-      {draft && <TouchableOpacity disabled={saving} onPress={() => { setDraft(null); setViewingToday(true); }}>
-        <Text style={{ textAlign: 'center', marginBottom: 20, color: theme.textSecondary }}>Cancel preview</Text>
-      </TouchableOpacity>}
 
       {canEnter && <>
       <View style={styles.sectionHeader}>

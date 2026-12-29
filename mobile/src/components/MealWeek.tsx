@@ -15,9 +15,9 @@ interface Props {
   onChangeDay?: (today: boolean) => void;
 }
 
-// Setup and Diet render the same four portions from the same server response.
+
 export function MealWeek({ days, plan, showWorkout, logging, onLog, onChangeDay }: Props) {
-  const { theme, meals } = useAppContext();
+  const { theme, meals, profile } = useAppContext();
   const [index, setIndex] = useState(() => localDayIndex());
   const [date, setDate] = useState(() => todayIsoDate());
   const today = canLogDay(index);
@@ -48,15 +48,18 @@ export function MealWeek({ days, plan, showWorkout, logging, onLog, onChangeDay 
   const schedule = plan?.plan_json.sleep_schedule;
   return (
     <View style={{ gap: 12, marginBottom: 20 }}>
-      <Text style={[ink, { fontSize: 19, fontWeight: '800' }]}>Your Kerala week</Text>
+      <Text style={[ink, { fontSize: 19, fontWeight: '800' }]}>Recommended meals</Text>
       <Text style={muted}>
         {!plan
           ? 'Sample week based on your demo profile.'
           : plan.plan_json.engine === 'gemini'
-            ? 'AI selections tailored to your goals and preferences.'
+            ? 'Gemini helped choose meals that fit your preferences.'
             : adapted
               ? 'Personalised using the meals you logged.'
               : 'Portions matched to your daily goal and food preferences.'}
+      </Text>
+      <Text style={[ink, { fontWeight: '600', fontSize: 13 }]}>
+        {profile.goal} · {profile.dietPreference === 'any' ? 'Balanced' : profile.dietPreference.replace('_', '-')} · {Math.round(profile.calorieGoal)} kcal/day
       </Text>
       <View style={{ flexDirection: 'row', gap: 4 }}>
         {days.map((d) => {

@@ -1,3 +1,4 @@
+import { BrandMark } from './BrandMark';
 import React, { useCallback, useRef } from 'react';
 import {
   Animated,
@@ -88,7 +89,7 @@ export function ScreenContainer({
             >
               <Ionicons name="chevron-back" size={19} color={theme.textPrimary} />
             </TouchableOpacity>
-          ) : null}
+          ) : title ? <BrandMark size={25} color={theme.textPrimary} /> : null}
           <View style={styles.titleBlock}>
             {title ? (
               <Text style={[styles.title, { color: theme.textPrimary }]} numberOfLines={1}>

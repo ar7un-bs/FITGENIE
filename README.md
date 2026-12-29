@@ -6,7 +6,7 @@
 
 Open FitGenie.code-workspace for development. The separately distributed Android package targets ARM64 phones. Start with [email setup](EMAIL-SETUP.md) before sending to users outside the project team. Use Quick Demo from the welcome screen to test without sending email.
 
-The setup preview and Diet use the same saved Kerala week. In Diet, choose a day to see its four meals. Only today's meals have Log buttons. Water & Sleep shows both recorded totals on Home. Profile editing is available from the card at the top of Menu. See [catalogue sources and limits](nutrition/README.md).
+On launch, tap to skip the 5.8-second intro. Saving an eligible profile automatically creates a personalised week of Kerala meals. In Diet, choose a day to see its four meals. Only today's meals have Log buttons. Water & Sleep shows both recorded totals on Home. Profile editing is available from the card at the top of Menu. See [catalogue sources and limits](nutrition/README.md).
 
 ## Start with the hosted backend
 
@@ -25,16 +25,16 @@ The sections below describe the alternative direct Supabase setup and local deve
 
 1. Extract this archive in a fresh directory. Stop the older Expo terminal with Ctrl+C. Use Node 24.3 or newer in the 24.x series.
 2. On Windows double-click START.cmd. Keep your phone and laptop on the same Wi-Fi. Scan the terminal QR with the compatible Expo Go app, or press W for web. If port 3000 is busy, stop the old instance before starting. For a native development build use npm.cmd run android from mobile with Android Studio installed.
-3. Select **Log in** and enter your email and password. Use **Create Account** for a new email. If the account has no fitness profile, complete onboarding and activate a plan.
+3. Select **Log in** and enter your email and password. Use **Create Account** for a new email. If the account has no fitness profile, complete onboarding.
 
 ## Try the new meal planner
 
-**Quick Demo** uses an on-device sample goal and the same Kerala foods and fruit. For a signed-in account, the server calculates portions, saves the draft and returns the same meals after activation.
+**Quick Demo** uses an on-device sample target. Signed-in accounts use the saved profile and server recommendations.
 
-1. Deploy the updated FastAPI service before the mobile bundle. It adds the versioned Kerala records at startup. No manual SQL is required for the default hosted API configuration.
-2. If you have an older plan, open **Diet → Preview Kerala plan** to review the replacement before choosing **Activate plan**. This also updates the workout schedule. Existing logs remain available.
-3. To change your profile, tap the profile card at the top of **Menu**. Saving a profile archives the previous plan. Choose **Save & Preview Plan** and then **Activate Plan**.
-4. Compare the same weekday in the preview and Diet. Try another day and confirm it is read-only. Return to today, log a meal and reopen the app.
+1. Deploy FastAPI before the new app. Startup adds the new recipes. The app calls POST `/api/v1/plans/ensure` to create or fetch the active week. A new native build is required for the launcher icons and expo-video.
+2. In **Menu**, open the profile and choose **Save & Finish** after reviewing your preferences. This recalculates meals and workouts for eligible profiles. General tracking remains available without recommendations.
+3. Open **Diet**. Existing compatible weeks stay in place. FastAPI automatically replaces legacy menus and carries over scheduled workouts. The alternative direct SQL setup generates the entire schedule again when replacing a legacy menu.
+4. Check the four recommendations for today and log a meal. Other weekdays are read-only. Reopen the app to check the saved entry.
 
 For the optional direct SQL setup only, install the base schema and cloud/mobile.sql on a fresh database before applying [cloud/meal_upgrade.sql](cloud/meal_upgrade.sql). On an existing installation the meal upgrade adds new rows and replaces the planner. Do not rerun the base schema. The default API uses separate endpoints for AI permissions and planned-meal checks.
 
@@ -45,7 +45,7 @@ The optional Supabase-only mode uses SQL planning and needs no AI key. Use FastA
 1. Use Python 3.11 or 3.12. Install `pip install -r web-requirements.txt` in a virtual environment inside backend. Configure backend/.env from the example using the existing scoped fit_api database connection, SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY. Keep database credentials and keys on the server. Existing users with a configured backend can reuse their settings.
 2. For optional Gemini selection, set GEMINI_API_KEY and GEMINI_MODEL=gemini-3.8-flash in backend/.env. Review the [model](https://aistudio.google.com/docs/models/gemini-3.8-flash), account availability and quota. Leave the key empty for local selection. Start the backend from backend with `python -m uvicorn app.main:app --host 127.0.0.1 --port 8000` for local web tests. For a physical phone, host the API on a trusted HTTPS origin.
 3. In mobile/.env.local set EXPO_PUBLIC_FITGENIE_CLOUD=0 and EXPO_PUBLIC_API_BASE_URL=http://localhost:8000/api/v1 for web or the hosted HTTPS API ending in /api/v1 for a phone. Leave the Supabase client settings in place. Restart Expo. To opt in for future plans, enable **Menu → AI privacy → Plan suggestions**. This consent is independent of the photo and video setting.
-4. Generate a new plan. The preview identifies Gemini-assisted or catalogue selection. A missing key, refused consent, API error or invalid output keeps the local planner available. The server sends only the goal, level, schedule constraints, calculated targets, preference scores and compatible catalogue options. It requests stateless operation. Consider the provider's data terms before enabling this feature.
+4. Save your profile. Diet identifies Gemini-assisted suggestions when the model succeeds. A missing key, refused consent, API error or invalid output keeps the local planner available. The server sends only the goal, level, schedule constraints, calculated targets, preference scores and compatible catalogue options. It requests stateless operation. Consider the provider's data terms before enabling this feature.
 5. Log meals and completed or skipped exercises. In **Stats → Weekly Plan Review**, tap **Evaluate** after four logged days in a week. Review and accept or reject the proposed rotation. The system never increases intensity or lowers calories on the basis of missed logs.
 
 The local model uses the latest 28 days. After four distinct days of confirmed recipe logs it ranks ingredient similarity with scikit-learn. Logistic regression ranks eligible exercises when at least eight exercise observations across four sessions include both completions and skips. Sets of one exercise in a session count once. These are preference estimates with no claim of clinical or predictive accuracy. No shared pre-trained user model is bundled.

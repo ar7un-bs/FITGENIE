@@ -1594,6 +1594,691 @@ insert into public.foods select * from jsonb_populate_recordset(null::public.foo
   "meal_types": [
    "snack"
   ]
+ },
+ {
+  "id": "kerala-v2-puttu-payar",
+  "name": "Puttu with cherupayar curry",
+  "source": "IFCT17-KL2",
+  "reference_grams": 365,
+  "calories_per_ref": 459.74,
+  "protein_g": 17.7,
+  "carbs_g": 76.02,
+  "fats_g": 8.42,
+  "diet_tags": [
+   "any",
+   "non_vegetarian",
+   "eggetarian",
+   "vegetarian",
+   "vegan"
+  ],
+  "allergen_tags": [
+   "cherupayar",
+   "coconut",
+   "coconut, kernel, fresh",
+   "dal",
+   "green gram",
+   "green gram, whole",
+   "legume",
+   "legumes",
+   "lentil",
+   "lentils",
+   "moong",
+   "mung",
+   "nut",
+   "nuts",
+   "onion",
+   "onion, big",
+   "onions",
+   "parippu",
+   "payar",
+   "pulses",
+   "rice",
+   "rice, raw, milled",
+   "thenga",
+   "tree nuts"
+  ],
+  "meal_types": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "kerala-v2-pathiri-egg",
+  "name": "Pathiri with mutta roast",
+  "source": "IFCT17-KL2",
+  "reference_grams": 325,
+  "calories_per_ref": 421.93,
+  "protein_g": 20.51,
+  "carbs_g": 57.13,
+  "fats_g": 11.78,
+  "diet_tags": [
+   "any",
+   "non_vegetarian",
+   "eggetarian"
+  ],
+  "allergen_tags": [
+   "egg",
+   "egg, poultry, whole, boiled",
+   "eggs",
+   "mutta",
+   "onion",
+   "onion, big",
+   "onions",
+   "rice",
+   "rice, raw, milled",
+   "tomato",
+   "tomato, ripe, local",
+   "tomatoes"
+  ],
+  "meal_types": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "kerala-v2-ragi-dosa",
+  "name": "Ragi dosa with sambar",
+  "source": "IFCT17-KL2",
+  "reference_grams": 405,
+  "calories_per_ref": 398.0,
+  "protein_g": 17.55,
+  "carbs_g": 73.01,
+  "fats_g": 2.55,
+  "diet_tags": [
+   "any",
+   "non_vegetarian",
+   "eggetarian",
+   "vegetarian",
+   "vegan"
+  ],
+  "allergen_tags": [
+   "black gram",
+   "black gram, dal",
+   "carrot, orange",
+   "dal",
+   "finger millet",
+   "legume",
+   "legumes",
+   "lentil",
+   "lentils",
+   "millet",
+   "millets",
+   "onion",
+   "onion, big",
+   "onions",
+   "parippu",
+   "pulses",
+   "ragi",
+   "red gram",
+   "red gram, dal",
+   "tomato",
+   "tomato, ripe, local",
+   "tomatoes",
+   "toor",
+   "urad"
+  ],
+  "meal_types": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "kerala-v2-aval-kadala",
+  "name": "Aval with steamed kadala and coconut",
+  "source": "IFCT17-KL2",
+  "reference_grams": 260,
+  "calories_per_ref": 403.67,
+  "protein_g": 13.98,
+  "carbs_g": 64.06,
+  "fats_g": 9.33,
+  "diet_tags": [
+   "any",
+   "non_vegetarian",
+   "eggetarian",
+   "vegetarian",
+   "vegan"
+  ],
+  "allergen_tags": [
+   "bengal gram",
+   "bengal gram, whole",
+   "chana",
+   "chickpea",
+   "chickpeas",
+   "coconut",
+   "coconut, kernel, fresh",
+   "kadala",
+   "legume",
+   "legumes",
+   "nut",
+   "nuts",
+   "onion",
+   "onion, big",
+   "onions",
+   "pulses",
+   "rice",
+   "rice flakes",
+   "thenga",
+   "tree nuts"
+  ],
+  "meal_types": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "kerala-v2-appam-peas",
+  "name": "Appam with green peas stew",
+  "source": "IFCT17-KL2",
+  "reference_grams": 385,
+  "calories_per_ref": 445.05,
+  "protein_g": 14.01,
+  "carbs_g": 70.89,
+  "fats_g": 10.68,
+  "diet_tags": [
+   "any",
+   "non_vegetarian",
+   "eggetarian",
+   "vegetarian",
+   "vegan"
+  ],
+  "allergen_tags": [
+   "carrot, orange",
+   "coconut",
+   "coconut, kernel, fresh",
+   "legume",
+   "legumes",
+   "nut",
+   "nuts",
+   "onion",
+   "onion, big",
+   "onions",
+   "pea",
+   "peas",
+   "peas, fresh",
+   "pulses",
+   "rice",
+   "rice, raw, milled",
+   "thenga",
+   "tree nuts"
+  ],
+  "meal_types": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "kerala-v2-choru-ayala",
+  "name": "Choru with ayala curry and cheera thoran",
+  "source": "IFCT17-KL2",
+  "reference_grams": 500,
+  "calories_per_ref": 516.1,
+  "protein_g": 36.68,
+  "carbs_g": 67.6,
+  "fats_g": 9.93,
+  "diet_tags": [
+   "any",
+   "non_vegetarian"
+  ],
+  "allergen_tags": [
+   "cheera",
+   "coconut",
+   "coconut, kernel, fresh",
+   "fish",
+   "mackerel",
+   "meen",
+   "nut",
+   "nuts",
+   "onion",
+   "onion, big",
+   "onions",
+   "rice",
+   "rice, parboiled, milled",
+   "seafood",
+   "spinach",
+   "thenga",
+   "tomato",
+   "tomato, ripe, local",
+   "tomatoes",
+   "tree nuts"
+  ],
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "kerala-v2-kanji-kadala",
+  "name": "Kanji with kadala and coconut",
+  "source": "IFCT17-KL2",
+  "reference_grams": 540,
+  "calories_per_ref": 492.62,
+  "protein_g": 17.41,
+  "carbs_g": 77.06,
+  "fats_g": 11.75,
+  "diet_tags": [
+   "any",
+   "non_vegetarian",
+   "eggetarian",
+   "vegetarian",
+   "vegan"
+  ],
+  "allergen_tags": [
+   "bengal gram",
+   "bengal gram, whole",
+   "chana",
+   "chickpea",
+   "chickpeas",
+   "coconut",
+   "coconut, kernel, fresh",
+   "kadala",
+   "legume",
+   "legumes",
+   "nut",
+   "nuts",
+   "onion",
+   "onion, big",
+   "onions",
+   "pulses",
+   "rice",
+   "rice, parboiled, milled",
+   "thenga",
+   "tree nuts"
+  ],
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "kerala-v2-chicken-choru",
+  "name": "Choru with chicken curry and carrot thoran",
+  "source": "IFCT17-KL2",
+  "reference_grams": 495,
+  "calories_per_ref": 634.04,
+  "protein_g": 38.04,
+  "carbs_g": 69.52,
+  "fats_g": 21.65,
+  "diet_tags": [
+   "any",
+   "non_vegetarian"
+  ],
+  "allergen_tags": [
+   "carrot, orange",
+   "chicken",
+   "chicken, poultry, breast, skinless",
+   "coconut",
+   "coconut, kernel, fresh",
+   "meat",
+   "nut",
+   "nuts",
+   "onion",
+   "onion, big",
+   "onions",
+   "poultry",
+   "rice",
+   "rice, parboiled, milled",
+   "thenga",
+   "tomato",
+   "tomato, ripe, local",
+   "tomatoes",
+   "tree nuts"
+  ],
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "kerala-v2-idiyappam-stew",
+  "name": "Idiyappam with Kerala chicken stew",
+  "source": "IFCT17-KL2",
+  "reference_grams": 445,
+  "calories_per_ref": 641.52,
+  "protein_g": 35.7,
+  "carbs_g": 70.69,
+  "fats_g": 23.18,
+  "diet_tags": [
+   "any",
+   "non_vegetarian"
+  ],
+  "allergen_tags": [
+   "carrot, orange",
+   "chicken",
+   "chicken, poultry, breast, skinless",
+   "coconut",
+   "coconut, kernel, fresh",
+   "meat",
+   "nut",
+   "nuts",
+   "onion",
+   "onion, big",
+   "onions",
+   "poultry",
+   "rice",
+   "rice, raw, milled",
+   "thenga",
+   "tree nuts"
+  ],
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "kerala-v2-chapathi-egg",
+  "name": "Chapathi with egg roast",
+  "source": "IFCT17-KL2",
+  "reference_grams": 350,
+  "calories_per_ref": 499.7,
+  "protein_g": 26.46,
+  "carbs_g": 65.04,
+  "fats_g": 13.98,
+  "diet_tags": [
+   "any",
+   "non_vegetarian",
+   "eggetarian"
+  ],
+  "allergen_tags": [
+   "atta",
+   "egg",
+   "egg, poultry, whole, boiled",
+   "eggs",
+   "gluten",
+   "mutta",
+   "onion",
+   "onion, big",
+   "onions",
+   "tomato",
+   "tomato, ripe, local",
+   "tomatoes",
+   "wheat",
+   "wheat flour, atta"
+  ],
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "kerala-v2-puttu-fish",
+  "name": "Puttu with mathi curry",
+  "source": "IFCT17-KL2",
+  "reference_grams": 405,
+  "calories_per_ref": 603.14,
+  "protein_g": 31.8,
+  "carbs_g": 72.4,
+  "fats_g": 19.98,
+  "diet_tags": [
+   "any",
+   "non_vegetarian"
+  ],
+  "allergen_tags": [
+   "coconut",
+   "coconut, kernel, fresh",
+   "fish",
+   "meen",
+   "nut",
+   "nuts",
+   "onion",
+   "onion, big",
+   "onions",
+   "rice",
+   "rice, raw, milled",
+   "sardine",
+   "seafood",
+   "thenga",
+   "tomato",
+   "tomato, ripe, local",
+   "tomatoes",
+   "tree nuts"
+  ],
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "kerala-v2-dosa-chana",
+  "name": "Dosa with kadala curry",
+  "source": "IFCT17-KL2",
+  "reference_grams": 435,
+  "calories_per_ref": 565.11,
+  "protein_g": 23.14,
+  "carbs_g": 94.66,
+  "fats_g": 8.94,
+  "diet_tags": [
+   "any",
+   "non_vegetarian",
+   "eggetarian",
+   "vegetarian",
+   "vegan"
+  ],
+  "allergen_tags": [
+   "bengal gram",
+   "bengal gram, whole",
+   "black gram",
+   "black gram, dal",
+   "chana",
+   "chickpea",
+   "chickpeas",
+   "coconut",
+   "coconut, kernel, fresh",
+   "dal",
+   "kadala",
+   "legume",
+   "legumes",
+   "lentil",
+   "lentils",
+   "nut",
+   "nuts",
+   "onion",
+   "onion, big",
+   "onions",
+   "parippu",
+   "pulses",
+   "rice",
+   "rice, raw, milled",
+   "thenga",
+   "tomato",
+   "tomato, ripe, local",
+   "tomatoes",
+   "tree nuts",
+   "urad"
+  ],
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "kerala-v2-choru-payar",
+  "name": "Choru with cherupayar and beetroot thoran",
+  "source": "IFCT17-KL2",
+  "reference_grams": 510,
+  "calories_per_ref": 579.29,
+  "protein_g": 22.78,
+  "carbs_g": 99.11,
+  "fats_g": 8.77,
+  "diet_tags": [
+   "any",
+   "non_vegetarian",
+   "eggetarian",
+   "vegetarian",
+   "vegan"
+  ],
+  "allergen_tags": [
+   "beet root",
+   "cherupayar",
+   "coconut",
+   "coconut, kernel, fresh",
+   "dal",
+   "green gram",
+   "green gram, whole",
+   "legume",
+   "legumes",
+   "lentil",
+   "lentils",
+   "moong",
+   "mung",
+   "nut",
+   "nuts",
+   "onion",
+   "onion, big",
+   "onions",
+   "parippu",
+   "payar",
+   "pulses",
+   "rice",
+   "rice, parboiled, milled",
+   "thenga",
+   "tree nuts"
+  ],
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "kerala-v2-banana-kadala",
+  "name": "Steamed banana with black chickpeas",
+  "source": "IFCT17-KL2",
+  "reference_grams": 215,
+  "calories_per_ref": 235.24,
+  "protein_g": 7.72,
+  "carbs_g": 44.64,
+  "fats_g": 2.02,
+  "diet_tags": [
+   "any",
+   "non_vegetarian",
+   "eggetarian",
+   "vegetarian",
+   "vegan"
+  ],
+  "allergen_tags": [
+   "banana",
+   "banana, ripe, poovam",
+   "bananas",
+   "bengal gram",
+   "bengal gram, whole",
+   "chana",
+   "chickpea",
+   "chickpeas",
+   "kadala",
+   "legume",
+   "legumes",
+   "pulses"
+  ],
+  "meal_types": [
+   "snack"
+  ]
+ },
+ {
+  "id": "kerala-v2-mango-aval",
+  "name": "Mango with aval and coconut",
+  "source": "IFCT17-KL2",
+  "reference_grams": 200,
+  "calories_per_ref": 216.39,
+  "protein_g": 3.63,
+  "carbs_g": 35.38,
+  "fats_g": 6.16,
+  "diet_tags": [
+   "any",
+   "non_vegetarian",
+   "eggetarian",
+   "vegetarian",
+   "vegan"
+  ],
+  "allergen_tags": [
+   "coconut",
+   "coconut, kernel, fresh",
+   "mango, ripe, neelam",
+   "nut",
+   "nuts",
+   "rice",
+   "rice flakes",
+   "thenga",
+   "tree nuts"
+  ],
+  "meal_types": [
+   "snack"
+  ]
+ },
+ {
+  "id": "kerala-v2-papaya-cashew",
+  "name": "Papaya with cashews",
+  "source": "IFCT17-KL2",
+  "reference_grams": 215,
+  "calories_per_ref": 191.27,
+  "protein_g": 5.49,
+  "carbs_g": 15.12,
+  "fats_g": 11.6,
+  "diet_tags": [
+   "any",
+   "non_vegetarian",
+   "eggetarian",
+   "vegetarian",
+   "vegan"
+  ],
+  "allergen_tags": [
+   "cashew",
+   "cashew nut",
+   "cashews",
+   "nut",
+   "nuts",
+   "papaya, ripe",
+   "tree nuts"
+  ],
+  "meal_types": [
+   "snack"
+  ]
+ },
+ {
+  "id": "kerala-v2-guava-dates",
+  "name": "Guava with dates",
+  "source": "IFCT17-KL2",
+  "reference_grams": 205,
+  "calories_per_ref": 205.2,
+  "protein_g": 2.94,
+  "carbs_g": 45.04,
+  "fats_g": 0.55,
+  "diet_tags": [
+   "any",
+   "non_vegetarian",
+   "eggetarian",
+   "vegetarian",
+   "vegan"
+  ],
+  "allergen_tags": [
+   "dates",
+   "dates, dry, pale brown",
+   "guava, pink flesh"
+  ],
+  "meal_types": [
+   "snack"
+  ]
+ },
+ {
+  "id": "kerala-v2-chakka-banana",
+  "name": "Jackfruit and red banana",
+  "source": "IFCT17-KL2",
+  "reference_grams": 215,
+  "calories_per_ref": 194.81,
+  "protein_g": 4.44,
+  "carbs_g": 41.32,
+  "fats_g": 0.46,
+  "diet_tags": [
+   "any",
+   "non_vegetarian",
+   "eggetarian",
+   "vegetarian",
+   "vegan"
+  ],
+  "allergen_tags": [
+   "banana",
+   "banana, ripe, red",
+   "bananas",
+   "chakka",
+   "jack fruit, ripe",
+   "jackfruit"
+  ],
+  "meal_types": [
+   "snack"
+  ]
  }
 ]
 $catalogue$::jsonb) on conflict (id) do nothing;

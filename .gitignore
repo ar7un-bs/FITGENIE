@@ -16,6 +16,7 @@ venv/
 # Local media / storage
 backend/local_storage/
 *.mp4
+!mobile/assets/FitGenie-Intro.mp4
 *.mov
 
 # Node / Expo / React Native / Android
