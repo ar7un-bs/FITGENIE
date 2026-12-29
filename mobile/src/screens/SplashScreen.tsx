@@ -1,213 +1,99 @@
-import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React from 'react';
+import {
+  ImageBackground,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
-import { BrandMark } from "../components/BrandMark";
 import { RootStackParamList } from '../types/navigation';
-import { RADIUS, SPACING } from '../theme/colors';
 import { useAppContext } from '../context/AppContext';
+import { BrandMark } from '../components/BrandMark';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Splash'>;
-
 export function SplashScreen({ navigation }: Props) {
-  const { theme, startDemo } = useAppContext();
-  const fadeAnim = useRef(new Animated.Value(0)).current;
-  const slideAnim = useRef(new Animated.Value(20)).current;
-
-  useEffect(() => {
-    Animated.parallel([
-      Animated.timing(fadeAnim, {
-        toValue: 1,
-        duration: 600,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: true,
-      }),
-      Animated.timing(slideAnim, {
-        toValue: 0,
-        duration: 600,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: true,
-      }),
-    ]).start();
-  }, [fadeAnim, slideAnim]);
-
-  const handleGetStarted = () => {
-    navigation.replace('Auth', { initialMode: 'register' });
-  };
-
-  const handleLogin = () => {
-    navigation.replace('Auth', { initialMode: 'login' });
-  };
-
+  const { startDemo } = useAppContext();
+  const { height, width } = useWindowDimensions();
+  const size = Math.min(42, width * 0.096, height * 0.048);
   return (
-    <View style={[styles.container, { backgroundColor: theme.bg }]}>
-      {/* Top Luminous Halo / Glowing Arc Beam */}
-      <View style={styles.haloContainer}>
-        <LinearGradient
-          colors={['rgba(255, 234, 0, 0.45)', 'rgba(255, 234, 0, 0.1)', 'transparent']}
-          style={styles.haloBeam}
-          start={{ x: 0.5, y: 0 }}
-          end={{ x: 0.5, y: 1 }}
-        />
-      </View>
-
-      <SafeAreaView style={styles.safeArea}>
-        <View style={styles.spacer} />
-
-        <Animated.View
-          style={[
-            styles.contentBlock,
-            { opacity: fadeAnim, transform: [{ translateY: slideAnim }] },
-          ]}
+    <View style={{ flex: 1, backgroundColor: '#DCF1E7', alignItems: 'center' }}>
+      <View style={{ width: '100%', maxWidth: 560, flex: 1 }}>
+        <ImageBackground
+          source={require('../../assets/studio/welcome.jpg')}
+          resizeMode="cover"
+          style={{
+            position: 'absolute',
+            top: 0,
+            width: '100%',
+            height: Math.min(height - 128, width * 1.56, 840),
+          }}
         >
-          {/* Center Minimalist Icon Symbol */}
-          <View style={[styles.logoBadge, { borderColor: theme.border }]}>
-            <BrandMark size={46} color={theme.textPrimary} />
-          </View>
-
-          <Text style={[styles.title, { color: theme.textPrimary }]}>
-            Welcome
-          </Text>
-          <Text style={[styles.subtitle, { color: theme.textSecondary }]}>
-            Plan meals, track workouts and follow your progress.
-          </Text>
-        </Animated.View>
-
-        {/* Bottom Actions & Legal */}
-        <Animated.View
-          style={[
-            styles.footer,
-            { opacity: fadeAnim, transform: [{ translateY: slideAnim }] },
-          ]}
-        >
-          {/* Solid White Get Started Button */}
-          <TouchableOpacity
-            style={styles.getStartedBtn}
-            activeOpacity={0.88}
-            onPress={handleGetStarted}
-          >
-            <Text style={styles.getStartedText}>Create Account</Text>
-          </TouchableOpacity>
-
-          {/* Already have an account? Log in */}
-          <TouchableOpacity style={styles.loginLink} onPress={handleLogin} activeOpacity={0.8}>
-            <Text style={[styles.loginText, { color: theme.textSecondary }]}>
-              Already have an account?{' '}
-              <Text style={[styles.loginTextBold, { color: theme.textPrimary }]}>Log in</Text>
+          <LinearGradient
+            colors={['#DCF1E700', '#DCF1E7']}
+            style={{ position: 'absolute', bottom: 0, height: '18%', width: '100%' }}
+          />
+        </ImageBackground>
+        <SafeAreaView style={{ flex: 1, justifyContent: 'space-between', paddingHorizontal: 25 }}>
+          <View style={{ marginTop: 20, gap: height > 700 ? 34 : 15 }}>
+            <BrandMark size={38} color="#086853" />
+            <Text
+              style={{
+                fontSize: size,
+                lineHeight: size * 1.11,
+                letterSpacing: -1.5,
+                fontWeight: '700',
+                color: '#12392F',
+              }}
+            >
+              Move well.{'\n'}Eat well.{'\n'}
+              <Text style={{ color: '#08755F' }}>Feel good.</Text>
             </Text>
-          </TouchableOpacity>
-
-          {/* Terms and Privacy policy */}
-          <TouchableOpacity accessibilityRole="button" onPress={async () => {
-            await startDemo();
-            navigation.replace("ProfileSetup", { isEditing: false });
-          }}>
-            <Text style={[styles.legalText, { color: theme.textSecondary }]}>Quick Demo · No email needed</Text>
-          </TouchableOpacity>
-        </Animated.View>
-      </SafeAreaView>
+          </View>
+          <View style={{ marginBottom: 10, alignItems: 'center', width: '100%' }}>
+            <TouchableOpacity
+              accessibilityRole="button"
+              onPress={() => navigation.replace('Auth', { initialMode: 'register' })}
+              style={{
+                backgroundColor: '#097963',
+                width: '100%',
+                height: 54,
+                borderRadius: 27,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Text style={{ fontSize: 16, color: '#FFFFFF', fontWeight: '700' }}>
+                Create Account
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => navigation.replace('Auth', { initialMode: 'login' })}
+              style={styles.link}
+            >
+              <Text style={{ color: '#28493D' }}>
+                Already have an account? <Text style={{ fontWeight: '700' }}>Log in</Text>
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              accessibilityRole="button"
+              style={styles.link}
+              onPress={async () => {
+                await startDemo();
+                navigation.replace('ProfileSetup', { isEditing: false });
+              }}
+            >
+              <Text style={{ fontSize: 13, color: '#295E50', fontWeight: '600' }}>
+                Quick Demo · No email needed
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </SafeAreaView>
+      </View>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  haloContainer: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    height: 380,
-    overflow: 'hidden',
-  },
-  haloBeam: {
-    width: '140%',
-    height: 380,
-    alignSelf: 'center',
-    borderBottomLeftRadius: 300,
-    borderBottomRightRadius: 300,
-    transform: [{ scaleX: 1.4 }],
-  },
-  safeArea: {
-    flex: 1,
-    justifyContent: 'space-between',
-    paddingHorizontal: SPACING.xl,
-    paddingVertical: SPACING.xl,
-  },
-  spacer: {
-    height: 40,
-  },
-  contentBlock: {
-    alignItems: 'center',
-    textAlign: 'center',
-    marginTop: 40,
-  },
-  logoBadge: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: SPACING.xl,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: '900',
-    letterSpacing: -0.6,
-    textAlign: 'center',
-    marginBottom: SPACING.sm,
-  },
-  subtitle: {
-    fontSize: 14,
-    lineHeight: 21,
-    textAlign: 'center',
-    maxWidth: 290,
-  },
-  footer: {
-    width: '100%',
-    alignItems: 'center',
-    gap: SPACING.lg,
-    marginBottom: SPACING.md,
-  },
-  getStartedBtn: {
-    width: '100%',
-    height: 56,
-    backgroundColor: '#FFFFFF',
-    borderRadius: RADIUS.pill,
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOpacity: 0.25,
-    shadowRadius: 16,
-    elevation: 6,
-  },
-  getStartedText: {
-    color: '#12100E',
-    fontSize: 16,
-    fontWeight: '800',
-    letterSpacing: -0.3,
-  },
-  loginLink: {
-    paddingVertical: 4,
-  },
-  loginText: {
-    fontSize: 13,
-  },
-  loginTextBold: {
-    fontWeight: '800',
-  },
-  legalText: {
-    fontSize: 11,
-    textAlign: 'center',
-    lineHeight: 16,
-    maxWidth: 310,
-  },
-  legalLink: {
-    textDecorationLine: 'underline',
-  },
-});
+const styles = StyleSheet.create({ link: { justifyContent: 'center', minHeight: 44 } });

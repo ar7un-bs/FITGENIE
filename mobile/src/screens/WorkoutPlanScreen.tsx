@@ -1,6 +1,7 @@
+import { SessionPhoto, WeekStrip, ui } from '../components/Studio';
 import { workoutGuide } from '../services/workoutGuide';
 import React, { useEffect, useMemo, useState } from 'react';
-import { Alert, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, StyleSheet, TextInput, Text, TouchableOpacity, View } from 'react-native';
 import { CompositeNavigationProp, useNavigation } from '@react-navigation/native';
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -18,18 +19,13 @@ type WorkoutNavProp = CompositeNavigationProp<
 >;
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const;
-const CATEGORIES: ('All' | WorkoutCategory)[] = [
-  'All',
-  'Strength',
-  'HIIT',
-  'Cardio',
-  'Mobility',
-];
+const CATEGORIES: ('All' | WorkoutCategory)[] = ['All', 'Strength', 'HIIT', 'Cardio', 'Mobility'];
 
 export function WorkoutPlanScreen() {
   const navigation = useNavigation<WorkoutNavProp>();
   const {
-    theme, profile,
+    theme,
+    profile,
     isDemoSession,
     activePlan,
     exercises,
@@ -43,6 +39,8 @@ export function WorkoutPlanScreen() {
   }, []);
 
   const [selectedDayIdx, setSelectedDayIdx] = useState(todayIndex);
+  const [query, setQuery] = useState('');
+  const [showGuide, setShowGuide] = useState(false);
   const [category, setCategory] = useState<'All' | WorkoutCategory>('All');
   const [skipped, setSkipped] = useState<string[]>([]);
   useEffect(() => {
@@ -75,7 +73,9 @@ export function WorkoutPlanScreen() {
     return activePlan.plan_json.days.find((d) => d.day_index === selectedDayIdx) || null;
   }, [activePlan, selectedDayIdx]);
 
-  const demoTraining = Array.from({length:profile.availableDays},(_,i)=>Math.floor(7*i/profile.availableDays)).includes(selectedDayIdx);
+  const demoTraining = Array.from({ length: profile.availableDays }, (_, i) =>
+    Math.floor((7 * i) / profile.availableDays),
+  ).includes(selectedDayIdx);
   const recovery = selectedPlanDay?.is_rest_day ?? (isDemoSession && !demoTraining);
   const dayExercises: ExerciseItem[] = useMemo(() => {
     if (recovery) return [];
@@ -100,13 +100,27 @@ export function WorkoutPlanScreen() {
     }));
   }, [exercises, selectedDayIdx, selectedPlanDay, todayIndex, recovery]);
 
-  const filtered = useMemo(
-    () =>
-      category === 'All' ? dayExercises : dayExercises.filter((e) => e.category === category),
-    [category, dayExercises]
+  const filtered = dayExercises.filter(
+    (e) =>
+      (category === 'All' || e.category === category) &&
+      [e.name, e.targetMuscle, e.category]
+        .join(' ')
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
   );
+  const chooseDay = (i: number) => {
+    setSelectedDayIdx(i);
+    setCategory('All');
+    setQuery('');
+    setShowGuide(false);
+  };
 
-  const guide = workoutGuide(profile, selectedDayIdx, recovery, dayExercises.map(e=>e.name));
+  const guide = workoutGuide(
+    profile,
+    selectedDayIdx,
+    recovery,
+    dayExercises.map((e) => e.name),
+  );
   const completedCount = dayExercises.filter((e) => e.completed).length;
   const pct =
     dayExercises.length === 0 ? 0 : Math.round((completedCount / dayExercises.length) * 100);
@@ -117,7 +131,7 @@ export function WorkoutPlanScreen() {
     if (completedItems.length === 0) {
       Alert.alert(
         'Select Exercises',
-        'Check at least one completed exercise before saving your workout session.'
+        'Check at least one completed exercise before saving your workout session.',
       );
       return;
     }
@@ -147,7 +161,7 @@ export function WorkoutPlanScreen() {
                   ? Math.round(seconds / completedItems.length / (ex.sets ?? 1))
                   : null,
               skipped: !ex.completed,
-            }))
+            })),
           ),
       });
       setSavedBanner(true);
@@ -161,163 +175,166 @@ export function WorkoutPlanScreen() {
   };
 
   return (
-    <ScreenContainer
-      title="Workout Plan"
-      subtitle="7-day split & live session tracking"
-      hasFloatingDock
-      showThemeToggle
-    >
-      <View style={styles.daysRow}>
-        {DAYS.map((day, idx) => {
-          const active = idx === selectedDayIdx;
-          return (
-            <TouchableOpacity
-              key={day}
-              style={[
-                styles.dayPill,
-                {
-                  backgroundColor: active ? theme.accent : theme.surface,
-                  borderColor: active ? theme.accent : theme.border,
-                },
-              ]}
-              onPress={() => setSelectedDayIdx(idx)}
-            >
-              <Text
-                style={[
-                  styles.dayText,
-                  { color: active ? theme.onAccent : theme.textSecondary },
-                ]}
-              >
-                {day}
-              </Text>
-            </TouchableOpacity>
-          );
-        })}
-      </View>
-
-      {activePlan?.plan_json.adaptation?.includes('exercise completion') && (
-        <Text style={{ color: theme.textSecondary, marginBottom: 14, lineHeight: 20 }}>
-          Your exercise selection reflects recent completions and skips, within your equipment and training level.
-        </Text>
-      )}
-      {guide && <View style={{padding:16,borderRadius:18,backgroundColor:theme.surfaceAlt,marginBottom:14,gap:6}}>
-        <Text style={{fontWeight:'800',color:theme.textPrimary}}>{guide.title}</Text>
-        <Text style={{lineHeight:21,color:theme.textSecondary}}>{guide.body}</Text>
-      </View>}
-      <View
-        style={[
-          styles.sessionBanner,
-          { backgroundColor: theme.surface, borderColor: theme.border },
-        ]}
-      >
-        <View style={styles.sessionTop}>
-          <View style={{ flex: 1 }}>
-            <Text style={[styles.sessionEyebrow, { color: theme.textSecondary }]}>
-              {DAYS[selectedDayIdx].toUpperCase()} •{' '}
-              {recovery ? 'RECOVERY DAY' : 'TRAINING SESSION'}
-            </Text>
-            <Text style={[styles.sessionTitle, { color: theme.textPrimary }]}>
-              {recovery
-                ? 'Active Recovery & Mobility'
-                : activePlan
-                  ? 'Personalized Daily Split'
-                  : isDemoSession
-                    ? 'Upper Body & Conditioning'
-                    : 'No active plan'}
-            </Text>
-          </View>
-          <View style={[styles.pctBadge, { backgroundColor: theme.accentSoft }]}>
-            <Text style={[styles.pctText, { color: theme.textPrimary }]}>{pct}%</Text>
-          </View>
-        </View>
-
-        <View style={[styles.progressTrack, { backgroundColor: theme.surfaceAlt }]}>
-          <View
-            style={[styles.progressFill, { width: `${pct}%`, backgroundColor: theme.accent }]}
+    <ScreenContainer title="Workouts" hasFloatingDock showThemeToggle>
+      <View style={{ gap: 13, marginBottom: 14 }}>
+        <WeekStrip index={selectedDayIdx} select={chooseDay} />
+        {guide && (
+          <SessionPhoto
+            kind={
+              recovery
+                ? 2
+                : category === 'Cardio' || category === 'HIIT'
+                  ? 1
+                  : category === 'Mobility'
+                    ? 2
+                    : 0
+            }
+            title={recovery ? 'Recovery day' : category === 'All' ? 'Daily training' : category}
+            caption={recovery ? DAYS[selectedDayIdx] + ' · Rest' : guide.title}
+            action={showGuide ? 'Hide guide' : 'Session guide'}
+            onPress={() => setShowGuide((v) => !v)}
           />
-        </View>
-
-        <View style={styles.timerRow}>
-          <View style={styles.timerDisplay}>
-            <Ionicons name="timer-outline" size={18} color={theme.textPrimary} />
-            <Text style={[styles.timerValue, { color: theme.textPrimary }]}>
-              {formattedTime}
+        )}
+        {guide && showGuide && (
+          <View style={[ui.card, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+            <Text style={{ color: theme.textSecondary, lineHeight: 21 }}>{guide.body}</Text>
+          </View>
+        )}
+        {activePlan?.plan_json.adaptation?.includes('exercise completion') && (
+          <Text style={{ color: theme.textSecondary, lineHeight: 20 }}>
+            Exercise selection reflects recent completions and skips.
+          </Text>
+        )}
+      </View>
+      {selectedDayIdx === todayIndex && dayExercises.length > 0 && (
+        <View
+          style={[
+            styles.sessionBanner,
+            { backgroundColor: theme.surface, borderColor: theme.border },
+          ]}
+        >
+          <View style={ui.row}>
+            <Text style={[ui.title, { color: theme.textPrimary }]}>Session progress</Text>
+            <Text style={{ color: theme.accent, fontWeight: '600' }}>
+              {completedCount} of {dayExercises.length}
             </Text>
           </View>
-          <View style={styles.timerBtns}>
-            <TouchableOpacity
-              style={[styles.playBtn, { backgroundColor: theme.accent }]}
-              onPress={() => setTimerActive((prev) => !prev)}
-            >
-              <Ionicons
-                name={timerActive ? 'pause' : 'play'}
-                size={15}
-                color={theme.onAccent}
-              />
-              <Text style={[styles.playText, { color: theme.onAccent }]}>
-                {timerActive ? 'Pause' : 'Start Timer'}
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.resetBtn, { backgroundColor: theme.contrastBg }]}
-              onPress={() => {
-                setTimerActive(false);
-                setSeconds(0);
-              }}
-            >
-              <Ionicons name="refresh" size={16} color={theme.onContrast} />
-            </TouchableOpacity>
+          <View style={[styles.progressTrack, { backgroundColor: theme.surfaceAlt }]}>
+            <View
+              style={[styles.progressFill, { width: `${pct}%`, backgroundColor: theme.accent }]}
+            />
           </View>
-        </View>
-      </View>
 
-      {selectedDayIdx === todayIndex ? (
-        <View style={styles.filterRow}>
-          {CATEGORIES.filter(
-            (cat) =>
-              isDemoSession || cat === 'All' || exercises.some((e) => e.category === cat)
-          ).map((cat) => {
-            const active = cat === category;
-            return (
+          <View style={styles.timerRow}>
+            <View style={styles.timerDisplay}>
+              <Ionicons name="timer-outline" size={18} color={theme.textPrimary} />
+              <Text style={[styles.timerValue, { color: theme.textPrimary }]}>{formattedTime}</Text>
+            </View>
+            <View style={styles.timerBtns}>
               <TouchableOpacity
-                key={cat}
-                style={[
-                  styles.filterChip,
-                  {
-                    backgroundColor: active ? theme.contrastBg : theme.surface,
-                    borderColor: active ? theme.contrastBg : theme.border,
-                  },
-                ]}
-                onPress={() => setCategory(cat)}
+                style={[styles.playBtn, { backgroundColor: theme.accent }]}
+                onPress={() => setTimerActive((prev) => !prev)}
               >
-                <Text
-                  style={[
-                    styles.filterText,
-                    { color: active ? theme.onContrast : theme.textSecondary },
-                  ]}
-                >
-                  {cat}
+                <Ionicons name={timerActive ? 'pause' : 'play'} size={15} color={theme.onAccent} />
+                <Text style={[styles.playText, { color: theme.onAccent }]}>
+                  {timerActive ? 'Pause' : 'Start Timer'}
                 </Text>
               </TouchableOpacity>
-            );
-          })}
+              <TouchableOpacity
+                accessibilityLabel="Reset timer"
+                style={[styles.resetBtn, { backgroundColor: theme.contrastBg }]}
+                onPress={() => {
+                  setTimerActive(false);
+                  setSeconds(0);
+                }}
+              >
+                <Ionicons name="refresh" size={16} color={theme.onContrast} />
+              </TouchableOpacity>
+            </View>
+          </View>
         </View>
-      ) : null}
-
+      )}
+      {!recovery && !!dayExercises.length && (
+        <>
+          <View style={[ui.row, { marginBottom: 12 }]}>
+            <Text style={[ui.title, { color: theme.textPrimary }]}>Exercises</Text>
+            <Text style={[ui.small, { color: theme.textSecondary }]}>
+              {selectedDayIdx === todayIndex ? 'Tap to complete' : 'Preview only'}
+            </Text>
+          </View>
+          <View
+            style={[
+              ui.row,
+              {
+                backgroundColor: theme.surface,
+                paddingHorizontal: 14,
+                borderRadius: 16,
+                marginBottom: 10,
+              },
+            ]}
+          >
+            <Ionicons name="search-outline" size={18} color={theme.textSecondary} />
+            <TextInput
+              accessibilityLabel="Search exercises"
+              value={query}
+              onChangeText={setQuery}
+              placeholder="Search exercises"
+              placeholderTextColor={theme.textMuted}
+              style={{ flex: 1, height: 44, color: theme.textPrimary, fontSize: 14 }}
+            />
+            {!!query && (
+              <TouchableOpacity accessibilityLabel="Clear search" onPress={() => setQuery('')}>
+                <Ionicons name="close-circle" size={18} color={theme.textSecondary} />
+              </TouchableOpacity>
+            )}
+          </View>
+          {new Set(dayExercises.map((e) => e.category)).size > 1 && (
+            <View style={styles.filterRow}>
+              {CATEGORIES.filter(
+                (cat) => cat === 'All' || dayExercises.some((e) => e.category === cat),
+              ).map((cat) => (
+                <TouchableOpacity
+                  key={cat}
+                  style={[
+                    styles.filterChip,
+                    {
+                      backgroundColor: category === cat ? theme.accent : theme.surface,
+                      borderColor: 'transparent',
+                    },
+                  ]}
+                  onPress={() => setCategory(cat)}
+                >
+                  <Text
+                    style={[
+                      styles.filterText,
+                      { color: category === cat ? theme.onAccent : theme.textSecondary },
+                    ]}
+                  >
+                    {cat}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          )}
+        </>
+      )}
+      {!recovery && !filtered.length && (
+        <Text style={{ color: theme.textSecondary, paddingVertical: 16 }}>
+          {dayExercises.length
+            ? 'No matching exercises. Try another search or category.'
+            : 'No scheduled exercises. Check your profile in Menu.'}
+        </Text>
+      )}
       <View style={styles.list}>
         {recovery && filtered.length === 0 ? (
           <View
-            style={[
-              styles.restCard,
-              { backgroundColor: theme.surface, borderColor: theme.border },
-            ]}
+            style={[styles.restCard, { backgroundColor: theme.surface, borderColor: theme.border }]}
           >
             <Ionicons name="leaf-outline" size={28} color={theme.accent} />
-            <Text style={[styles.restTitle, { color: theme.textPrimary }]}>
-              Scheduled Rest Day
-            </Text>
+            <Text style={[styles.restTitle, { color: theme.textPrimary }]}>Scheduled Rest Day</Text>
             <Text style={[styles.restSub, { color: theme.textSecondary }]}>
-              Check Water & Sleep for your current routine. Keep today light before your next training day.
+              Check Water & Sleep for your current routine. Keep today light before your next
+              training day.
             </Text>
           </View>
         ) : (
@@ -365,7 +382,8 @@ export function WorkoutPlanScreen() {
                 </View>
                 <Text style={[styles.exName, { color: theme.textPrimary }]}>{item.name}</Text>
                 <Text style={[styles.exTarget, { color: theme.textSecondary }]}>
-                  {item.targetMuscle} • {item.setsReps}
+                  {item.targetMuscle === 'Planned Exercise' ? '' : item.targetMuscle + ' · '}
+                  {item.setsReps}
                 </Text>
                 {item.instructions ? (
                   <Text style={[styles.exInstructions, { color: theme.textMuted }]}>
@@ -378,15 +396,13 @@ export function WorkoutPlanScreen() {
                       setSkipped((prev) =>
                         prev.includes(item.id)
                           ? prev.filter((id) => id !== item.id)
-                          : [...prev, item.id]
+                          : [...prev, item.id],
                       );
                       setSavedBanner(false);
                     }}
                     style={{ paddingVertical: 8 }}
                   >
-                    <Text
-                      style={{ color: theme.textSecondary, fontWeight: '600', fontSize: 12 }}
-                    >
+                    <Text style={{ color: theme.textSecondary, fontWeight: '600', fontSize: 12 }}>
                       {skipped.includes(item.id) ? 'Skipped · Undo' : 'Skip exercise'}
                     </Text>
                   </TouchableOpacity>
@@ -443,55 +459,12 @@ export function WorkoutPlanScreen() {
 }
 
 const styles = StyleSheet.create({
-  daysRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: SPACING.lg,
-  },
-  dayPill: {
-    width: '13%',
-    maxWidth: 42,
-    height: 42,
-    borderRadius: 21,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  dayText: {
-    fontSize: 12,
-    fontWeight: '700',
-  },
   sessionBanner: {
     borderRadius: RADIUS.xl,
     borderWidth: 1,
     padding: SPACING.lg,
     marginBottom: SPACING.lg,
     gap: SPACING.md,
-  },
-  sessionTop: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    gap: SPACING.sm,
-  },
-  sessionEyebrow: {
-    fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 0.7,
-  },
-  sessionTitle: {
-    fontSize: 18,
-    fontWeight: '800',
-    marginTop: 2,
-  },
-  pctBadge: {
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: RADIUS.pill,
-  },
-  pctText: {
-    fontSize: 12,
-    fontWeight: '800',
   },
   progressTrack: {
     height: 7,
@@ -543,11 +516,11 @@ const styles = StyleSheet.create({
   filterRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: SPACING.sm,
+    gap: 4,
     marginBottom: SPACING.md,
   },
   filterChip: {
-    paddingHorizontal: 13,
+    paddingHorizontal: 9,
     paddingVertical: 7,
     borderRadius: RADIUS.pill,
     borderWidth: 1,

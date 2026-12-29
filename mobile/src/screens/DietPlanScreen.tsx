@@ -1,3 +1,4 @@
+import { ui } from '../components/Studio';
 import { ensureWeek } from '../services/defaultWeek';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
@@ -84,25 +85,43 @@ export function DietPlanScreen() {
 
   const plan = activePlan;
   const upgrade = metricsSummary?.sleep_nights != null && plan?.plan_json.optimised_days == null;
-  const planDays = useMemo(() => isDemoSession ? previewWeek(profile) : upgrade ? [] : savedWeek(plan),
-    [isDemoSession, profile, plan, upgrade]);
-  const eligible = !!profile.calorieGoal && profile.age >= 18 &&
-    !profile.safetyFlags.length && profile.gender !== 'Other';
+  const planDays = useMemo(
+    () => (isDemoSession ? previewWeek(profile) : upgrade ? [] : savedWeek(plan)),
+    [isDemoSession, profile, plan, upgrade],
+  );
+  const eligible =
+    !!profile.calorieGoal &&
+    profile.age >= 18 &&
+    !profile.safetyFlags.length &&
+    profile.gender !== 'Other';
   const canEnter = viewingToday;
-  useEffect(() => { if (!canEnter) setShowAddForm(false); }, [canEnter]);
+  useEffect(() => {
+    if (!canEnter) setShowAddForm(false);
+  }, [canEnter]);
 
   // Only request a replacement while Diet is visible, never during profile edits.
   useEffect(() => {
     if (!focused || isDemoSession || !eligible || planDays.length) return;
     let current = true;
     setPlanError('');
-    const request = pending.current ??= ensureWeek().finally(() => { pending.current = null; });
-    request.then(async () => {
-      if (current) await syncAllFromBackend();
-    }).catch(error => {
-      if (current) setPlanError(error instanceof ApiError ? error.message : 'Could not load your meals. Check your connection.');
-    });
-    return () => { current = false; };
+    const request = (pending.current ??= ensureWeek().finally(() => {
+      pending.current = null;
+    }));
+    request
+      .then(async () => {
+        if (current) await syncAllFromBackend();
+      })
+      .catch((error) => {
+        if (current)
+          setPlanError(
+            error instanceof ApiError
+              ? error.message
+              : 'Could not load your meals. Check your connection.',
+          );
+      });
+    return () => {
+      current = false;
+    };
   }, [focused, isDemoSession, eligible, planDays.length, attempt, syncAllFromBackend]);
 
   const calorieProgress = !profile.calorieGoal
@@ -180,7 +199,10 @@ export function DietPlanScreen() {
         source: 'curated',
       });
     } catch (error) {
-      Alert.alert('Could not log meal', error instanceof Error ? error.message : 'Please try again.');
+      Alert.alert(
+        'Could not log meal',
+        error instanceof Error ? error.message : 'Please try again.',
+      );
     } finally {
       setLoggingId(null);
     }
@@ -188,141 +210,262 @@ export function DietPlanScreen() {
 
   return (
     <ScreenContainer
-      title="Diet Plan"
-      subtitle="Today’s intake and weekly meals"
+      title="Nutrition"
       hasFloatingDock
       showThemeToggle
-      rightElement={canEnter ? (
-        <TouchableOpacity
-          style={[styles.scanChip, { backgroundColor: theme.accent }]}
-          onPress={() => navigation.navigate('FoodScanner')}
-        >
-          <Ionicons name="scan-outline" size={15} color={theme.onAccent} />
-          <Text style={[styles.scanChipText, { color: theme.onAccent }]}>Scan</Text>
-        </TouchableOpacity>
-      ) : undefined}
+      rightElement={
+        canEnter ? (
+          <TouchableOpacity
+            style={[styles.scanChip, { backgroundColor: theme.accent }]}
+            onPress={() => navigation.navigate('FoodScanner')}
+          >
+            <Ionicons name="scan-outline" size={15} color={theme.onAccent} />
+            <Text style={[styles.scanChipText, { color: theme.onAccent }]}>Scan</Text>
+          </TouchableOpacity>
+        ) : undefined
+      }
     >
       <View
-        style={[
-          styles.summaryCard,
-          { backgroundColor: theme.surface, borderColor: theme.border },
-        ]}
+        style={[ui.card, { backgroundColor: theme.surface, borderColor: theme.border, gap: 10 }]}
       >
-        <RingProgress
-          size={112}
-          strokeWidth={10}
-          progress={calorieProgress}
-          color={theme.accent}
-        >
-          <Text style={[styles.calVal, { color: theme.textPrimary }]}>{totals.calories}</Text>
-          <Text style={[styles.calSub, { color: theme.textSecondary }]}>kcal</Text>
-        </RingProgress>
-
-        <View style={styles.macrosCol}>
-          <Text style={[styles.budgetText, { color: theme.textSecondary }]}>
-            {profile.calorieGoal ? `Target ${profile.calorieGoal} • ` : 'Intake today'}
-            <Text style={{ color: theme.textPrimary, fontWeight: '800' }}>
-              {profile.calorieGoal
-                ? `${Math.max(0, profile.calorieGoal - totals.calories)} left`
-                : ''}
-            </Text>
+        <View style={ui.row}>
+          <Text style={{ color: theme.textSecondary, fontSize: 14, fontWeight: '600' }}>
+            Calories today
           </Text>
-
-          <MacroBar
-            label="Protein"
-            value={totals.protein}
-            target={profile.proteinGoalG}
-            color={theme.accent}
-          />
-          <MacroBar
-            label="Carbs"
-            value={totals.carbs}
-            target={profile.carbsGoalG}
-            color={theme.barMuted}
-          />
-          <MacroBar
-            label="Fats"
-            value={totals.fat}
-            target={profile.fatGoalG}
-            color={theme.textSecondary}
-          />
+          <Text style={{ color: theme.textSecondary, fontSize: 13 }}>
+            {profile.calorieGoal
+              ? Math.abs(profile.calorieGoal - totals.calories) +
+                (totals.calories > profile.calorieGoal ? ' over' : ' left')
+              : 'Logged'}
+          </Text>
         </View>
+        <Text
+          style={{ fontSize: 28, fontWeight: '700', letterSpacing: -1, color: theme.textPrimary }}
+        >
+          {totals.calories.toLocaleString()}
+          <Text
+            style={{
+              fontSize: 15,
+              color: theme.textSecondary,
+              fontWeight: '500',
+              letterSpacing: 0,
+            }}
+          >
+            {profile.calorieGoal ? ' / ' + profile.calorieGoal.toLocaleString() : ''} kcal
+          </Text>
+        </Text>
+        {!!profile.calorieGoal && (
+          <View
+            style={{
+              height: 8,
+              borderRadius: 5,
+              backgroundColor: theme.mode === 'light' ? '#F7E3D7' : theme.surfaceAlt,
+            }}
+          >
+            <View
+              style={{
+                height: 8,
+                borderRadius: 5,
+                backgroundColor: '#E98460',
+                width: `${100 * calorieProgress}%`,
+              }}
+            />
+          </View>
+        )}
+      </View>
+      <View style={[ui.row, { marginTop: 10, marginBottom: 20 }]}>
+        {(
+          [
+            ['Carbs', totals.carbs, profile.carbsGoalG, '#E58C53'],
+            ['Protein', totals.protein, profile.proteinGoalG, theme.accent],
+            ['Fat', totals.fat, profile.fatGoalG, '#A189CB'],
+          ] as const
+        ).map(([label, value, target, color]) => (
+          <View
+            key={label}
+            style={{
+              backgroundColor: theme.surface,
+              flex: 1,
+              borderRadius: 18,
+              paddingVertical: 12,
+              alignItems: 'center',
+              gap: 5,
+            }}
+          >
+            <Text style={{ color: theme.textSecondary, fontWeight: '600', fontSize: 13 }}>
+              {label}
+            </Text>
+            <RingProgress
+              size={60}
+              strokeWidth={5}
+              color={color}
+              trackColor={color + '2A'}
+              progress={target ? value / target : 0}
+            >
+              <Text
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                style={{ fontWeight: '700', color: theme.textPrimary, fontSize: 14, maxWidth: 46 }}
+              >
+                {Math.round(value)}g
+              </Text>
+            </RingProgress>
+            <Text style={[ui.small, { color: theme.textSecondary }]}>
+              {target ? 'of ' + target + ' g' : 'Logged'}
+            </Text>
+          </View>
+        ))}
       </View>
 
       {planDays.length > 0 ? (
-        <MealWeek key={plan?.id ?? 'demo'} days={planDays} plan={plan}
-          logging={loggingId} onChangeDay={setViewingToday}
-          onLog={handleLogPlannedMeal} />
+        <MealWeek
+          key={plan?.id ?? 'demo'}
+          days={planDays}
+          plan={plan}
+          logging={loggingId}
+          onChangeDay={setViewingToday}
+          onLog={handleLogPlannedMeal}
+        />
       ) : (
         <Text style={{ color: theme.textSecondary, lineHeight: 20, marginBottom: 16 }}>
-          {!eligible ? 'General tracking is on. You can record today’s meals below.'
-            : isDemoSession ? 'No matching week for these exclusions. Keep your restrictions and use manual tracking.'
-            : planError || 'Personalising your meals…'}
+          {!eligible
+            ? 'General tracking is on. You can record today’s meals below.'
+            : isDemoSession
+              ? 'No matching week for these exclusions. Keep your restrictions and use manual tracking.'
+              : planError || 'Personalising your meals…'}
         </Text>
       )}
       {!!planError && eligible && !isDemoSession && !planDays.length && (
-        <TouchableOpacity accessibilityRole="button" onPress={() => setAttempt(n => n + 1)}
-          style={{ paddingVertical: 12, marginBottom: 12 }}>
+        <TouchableOpacity
+          accessibilityRole="button"
+          onPress={() => setAttempt((n) => n + 1)}
+          style={{ paddingVertical: 12, marginBottom: 12 }}
+        >
           <Text style={{ color: theme.textPrimary, fontWeight: '700' }}>Retry loading meals</Text>
         </TouchableOpacity>
       )}
 
-      {canEnter && <>
-      <View style={styles.sectionHeader}>
-        <Text style={[styles.sectionTitle, { color: theme.textPrimary }]}>Logged today</Text>
-        <TouchableOpacity
-          style={[styles.addBtn, { backgroundColor: theme.contrastBg }]}
-          onPress={() => setShowAddForm((prev) => !prev)}
-        >
-          <Ionicons name={showAddForm ? 'close' : 'add'} size={15} color={theme.onContrast} />
-          <Text style={[styles.addBtnText, { color: theme.onContrast }]}>
-            {showAddForm ? 'Cancel' : 'Log Meal'}
-          </Text>
-        </TouchableOpacity>
-      </View>
-
-      {showAddForm ? (
-        <View
-          style={[
-            styles.formCard,
-            { backgroundColor: theme.surface, borderColor: theme.border },
-          ]}
-        >
-          <View style={styles.catRow}>
-            {(['Breakfast', 'Lunch', 'Snack', 'Dinner'] as const).map((cat) => {
-              const active = mealCategory === cat;
-              return (
-                <TouchableOpacity
-                  key={cat}
-                  style={[
-                    styles.catChip,
-                    {
-                      backgroundColor: active ? theme.contrastBg : theme.bgElevated,
-                    },
-                  ]}
-                  onPress={() => setMealCategory(cat)}
-                >
-                  <Text
-                    style={[
-                      styles.catChipText,
-                      {
-                        color: active ? theme.onContrast : theme.textSecondary,
-                      },
-                    ]}
-                  >
-                    {cat}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })}
+      {canEnter && (
+        <>
+          <View style={styles.sectionHeader}>
+            <Text style={[styles.sectionTitle, { color: theme.textPrimary }]}>Logged today</Text>
+            <TouchableOpacity
+              style={[styles.addBtn, { backgroundColor: theme.contrastBg }]}
+              onPress={() => setShowAddForm((prev) => !prev)}
+            >
+              <Ionicons name={showAddForm ? 'close' : 'add'} size={15} color={theme.onContrast} />
+              <Text style={[styles.addBtnText, { color: theme.onContrast }]}>
+                {showAddForm ? 'Cancel' : 'Log Meal'}
+              </Text>
+            </TouchableOpacity>
           </View>
 
-          {!isDemoSession ? (
-            <View style={styles.datasetSearchBlock}>
+          {showAddForm ? (
+            <View
+              style={[
+                styles.formCard,
+                { backgroundColor: theme.surface, borderColor: theme.border },
+              ]}
+            >
+              <View style={styles.catRow}>
+                {(['Breakfast', 'Lunch', 'Snack', 'Dinner'] as const).map((cat) => {
+                  const active = mealCategory === cat;
+                  return (
+                    <TouchableOpacity
+                      key={cat}
+                      style={[
+                        styles.catChip,
+                        {
+                          backgroundColor: active ? theme.contrastBg : theme.bgElevated,
+                        },
+                      ]}
+                      onPress={() => setMealCategory(cat)}
+                    >
+                      <Text
+                        style={[
+                          styles.catChipText,
+                          {
+                            color: active ? theme.onContrast : theme.textSecondary,
+                          },
+                        ]}
+                      >
+                        {cat}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+
+              {!isDemoSession ? (
+                <View style={styles.datasetSearchBlock}>
+                  <TextInput
+                    value={foodQuery}
+                    onChangeText={setFoodQuery}
+                    placeholder="Search idli, banana, chicken…"
+                    placeholderTextColor={theme.textMuted}
+                    style={[
+                      styles.input,
+                      {
+                        backgroundColor: theme.bgElevated,
+                        borderColor: theme.border,
+                        color: theme.textPrimary,
+                      },
+                    ]}
+                  />
+                  <TextInput
+                    value={grams}
+                    onChangeText={setGrams}
+                    placeholder="Portion in grams"
+                    accessibilityLabel="Portion in grams"
+                    keyboardType="decimal-pad"
+                    style={[
+                      styles.input,
+                      {
+                        backgroundColor: theme.bgElevated,
+                        color: theme.textPrimary,
+                        borderColor: theme.border,
+                      },
+                    ]}
+                  />
+                  <Text style={{ color: theme.textMuted }}>Tap a food to log {grams || '…'} g</Text>
+                  {foodResults.slice(0, 4).map((f) => (
+                    <TouchableOpacity
+                      key={f.id}
+                      style={[
+                        styles.foodResultRow,
+                        {
+                          backgroundColor: theme.bgElevated,
+                          borderColor: theme.border,
+                        },
+                      ]}
+                      onPress={() => handleLogFoodFromDataset(f)}
+                      disabled={loggingId === f.id}
+                    >
+                      <View style={{ flex: 1 }}>
+                        <Text style={[styles.foodResultName, { color: theme.textPrimary }]}>
+                          {f.name}
+                        </Text>
+                        <Text style={[styles.foodResultMeta, { color: theme.textSecondary }]}>
+                          {Math.round(f.calories_per_ref)} kcal / {f.reference_grams}g • P{' '}
+                          {f.protein_g}g
+                        </Text>
+                      </View>
+                      <Text style={[styles.addFoodTag, { color: theme.accent }]}>
+                        {loggingId === f.id ? '...' : '+ Add'}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              ) : null}
+
+              <Text style={[styles.customDivider, { color: theme.textMuted }]}>
+                OR ENTER CUSTOM MEAL
+              </Text>
+
               <TextInput
-                value={foodQuery}
-                onChangeText={setFoodQuery}
-                placeholder="Search idli, banana, chicken…"
+                value={mealName}
+                onChangeText={setMealName}
+                placeholder="Meal name (e.g. Puttu)"
                 placeholderTextColor={theme.textMuted}
                 style={[
                   styles.input,
@@ -333,233 +476,138 @@ export function DietPlanScreen() {
                   },
                 ]}
               />
-              <TextInput
-                value={grams}
-                onChangeText={setGrams}
-                placeholder="Portion in grams"
-                accessibilityLabel="Portion in grams"
-                keyboardType="decimal-pad"
-                style={[
-                  styles.input,
-                  {
-                    backgroundColor: theme.bgElevated,
-                    color: theme.textPrimary,
-                    borderColor: theme.border,
-                  },
-                ]}
-              />
-              <Text style={{ color: theme.textMuted }}>
-                Tap a food to log {grams || '…'} g
-              </Text>
-              {foodResults.slice(0, 4).map((f) => (
-                <TouchableOpacity
-                  key={f.id}
+              <Text style={{ color: theme.textSecondary }}>Optional nutrients in grams</Text>
+              <View style={styles.formRow}>
+                {['Protein', 'Carbs', 'Fat'].map((label, index) => (
+                  <TextInput
+                    key={label}
+                    placeholder={label}
+                    accessibilityLabel={label}
+                    placeholderTextColor={theme.textMuted}
+                    keyboardType="decimal-pad"
+                    value={macros[index]}
+                    onChangeText={(v) =>
+                      setMacros((prev) => prev.map((s, i) => (i === index ? v : s)))
+                    }
+                    style={[
+                      styles.input,
+                      {
+                        flex: 1,
+                        color: theme.textPrimary,
+                        borderColor: theme.border,
+                        backgroundColor: theme.bgElevated,
+                      },
+                    ]}
+                  />
+                ))}
+              </View>
+              <View style={styles.formRow}>
+                <TextInput
+                  value={mealCalories}
+                  onChangeText={setMealCalories}
+                  keyboardType="numeric"
+                  placeholder="Calories"
+                  placeholderTextColor={theme.textMuted}
                   style={[
-                    styles.foodResultRow,
+                    styles.input,
                     {
+                      flex: 1,
                       backgroundColor: theme.bgElevated,
                       borderColor: theme.border,
+                      color: theme.textPrimary,
                     },
                   ]}
-                  onPress={() => handleLogFoodFromDataset(f)}
-                  disabled={loggingId === f.id}
+                />
+                <TouchableOpacity
+                  style={[styles.saveMealBtn, { backgroundColor: theme.accent }]}
+                  onPress={handleQuickAdd}
                 >
-                  <View style={{ flex: 1 }}>
-                    <Text style={[styles.foodResultName, { color: theme.textPrimary }]}>
-                      {f.name}
-                    </Text>
-                    <Text style={[styles.foodResultMeta, { color: theme.textSecondary }]}>
-                      {Math.round(f.calories_per_ref)} kcal / {f.reference_grams}g • P{' '}
-                      {f.protein_g}g
-                    </Text>
-                  </View>
-                  <Text style={[styles.addFoodTag, { color: theme.accent }]}>
-                    {loggingId === f.id ? '...' : '+ Add'}
-                  </Text>
+                  <Text style={[styles.saveMealText, { color: theme.onAccent }]}>Add Meal</Text>
                 </TouchableOpacity>
-              ))}
+              </View>
             </View>
           ) : null}
 
-          <Text style={[styles.customDivider, { color: theme.textMuted }]}>
-            OR ENTER CUSTOM MEAL
-          </Text>
-
-          <TextInput
-            value={mealName}
-            onChangeText={setMealName}
-            placeholder="Meal name (e.g. Puttu)"
-            placeholderTextColor={theme.textMuted}
-            style={[
-              styles.input,
-              {
-                backgroundColor: theme.bgElevated,
-                borderColor: theme.border,
-                color: theme.textPrimary,
-              },
-            ]}
-          />
-          <Text style={{ color: theme.textSecondary }}>Optional nutrients in grams</Text>
-          <View style={styles.formRow}>
-            {['Protein', 'Carbs', 'Fat'].map((label, index) => (
-              <TextInput
-                key={label}
-                placeholder={label}
-                accessibilityLabel={label}
-                placeholderTextColor={theme.textMuted}
-                keyboardType="decimal-pad"
-                value={macros[index]}
-                onChangeText={(v) =>
-                  setMacros((prev) => prev.map((s, i) => (i === index ? v : s)))
-                }
+          <View style={styles.mealsList}>
+            {meals.length === 0 ? (
+              <View
                 style={[
-                  styles.input,
-                  {
-                    flex: 1,
-                    color: theme.textPrimary,
-                    borderColor: theme.border,
-                    backgroundColor: theme.bgElevated,
-                  },
+                  styles.emptyCard,
+                  { backgroundColor: theme.surface, borderColor: theme.border },
                 ]}
-              />
-            ))}
-          </View>
-          <View style={styles.formRow}>
-            <TextInput
-              value={mealCalories}
-              onChangeText={setMealCalories}
-              keyboardType="numeric"
-              placeholder="Calories"
-              placeholderTextColor={theme.textMuted}
-              style={[
-                styles.input,
-                {
-                  flex: 1,
-                  backgroundColor: theme.bgElevated,
-                  borderColor: theme.border,
-                  color: theme.textPrimary,
-                },
-              ]}
-            />
-            <TouchableOpacity
-              style={[styles.saveMealBtn, { backgroundColor: theme.accent }]}
-              onPress={handleQuickAdd}
-            >
-              <Text style={[styles.saveMealText, { color: theme.onAccent }]}>Add Meal</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      ) : null}
-
-      <View style={styles.mealsList}>
-        {meals.length === 0 ? (
-          <View
-            style={[
-              styles.emptyCard,
-              { backgroundColor: theme.surface, borderColor: theme.border },
-            ]}
-          >
-            <Text style={[styles.emptyText, { color: theme.textSecondary }]}>
-              No meals logged yet today. Tap Log above or use Food Scanner.
-            </Text>
-          </View>
-        ) : (
-          meals.map((meal) => (
-            <TouchableOpacity
-              key={meal.id}
-              style={[
-                styles.mealCard,
-                {
-                  backgroundColor: theme.surface,
-                  borderColor: meal.completed ? theme.accent : theme.border,
-                },
-              ]}
-              onPress={isDemoSession ? () => toggleMealCompleted(meal.id) : undefined}
-              activeOpacity={0.82}
-            >
-              <View style={styles.mealLeft}>
-                <View
+              >
+                <Text style={[styles.emptyText, { color: theme.textSecondary }]}>
+                  No meals logged yet today. Tap Log above or use Food Scanner.
+                </Text>
+              </View>
+            ) : (
+              meals.map((meal) => (
+                <TouchableOpacity
+                  key={meal.id}
                   style={[
-                    styles.checkBox,
-                    { borderColor: theme.borderLight },
-                    meal.completed && {
-                      backgroundColor: theme.accent,
-                      borderColor: theme.accent,
+                    styles.mealCard,
+                    {
+                      backgroundColor: theme.surface,
+                      borderColor: meal.completed ? theme.accent : theme.border,
                     },
                   ]}
+                  onPress={isDemoSession ? () => toggleMealCompleted(meal.id) : undefined}
+                  activeOpacity={0.82}
                 >
-                  {meal.completed ? (
-                    <Ionicons name="checkmark" size={14} color={theme.onAccent} />
-                  ) : null}
-                </View>
-                <View style={styles.mealInfo}>
-                  <View style={styles.mealTop}>
-                    <Text style={[styles.mealCat, { color: theme.textSecondary }]}>
-                      {meal.category}
-                    </Text>
-                    <Text style={[styles.mealTime, { color: theme.textMuted }]}>
-                      {meal.time}
-                    </Text>
+                  <View style={styles.mealLeft}>
+                    <View
+                      style={[
+                        styles.checkBox,
+                        { borderColor: theme.borderLight },
+                        meal.completed && {
+                          backgroundColor: theme.accent,
+                          borderColor: theme.accent,
+                        },
+                      ]}
+                    >
+                      {meal.completed ? (
+                        <Ionicons name="checkmark" size={14} color={theme.onAccent} />
+                      ) : null}
+                    </View>
+                    <View style={styles.mealInfo}>
+                      <View style={styles.mealTop}>
+                        <Text style={[styles.mealCat, { color: theme.textSecondary }]}>
+                          {meal.category}
+                        </Text>
+                        <Text style={[styles.mealTime, { color: theme.textMuted }]}>
+                          {meal.time}
+                        </Text>
+                      </View>
+                      <Text style={[styles.mealName, { color: theme.textPrimary }]}>
+                        {meal.name}
+                      </Text>
+                      <Text style={[styles.mealMacros, { color: theme.textSecondary }]}>
+                        P {meal.proteinG}g • C {meal.carbsG}g • F {meal.fatG}g
+                      </Text>
+                    </View>
                   </View>
-                  <Text style={[styles.mealName, { color: theme.textPrimary }]}>
-                    {meal.name}
-                  </Text>
-                  <Text style={[styles.mealMacros, { color: theme.textSecondary }]}>
-                    P {meal.proteinG}g • C {meal.carbsG}g • F {meal.fatG}g
-                  </Text>
-                </View>
-              </View>
-              <View style={styles.mealRightCol}>
-                <Text style={[styles.mealCal, { color: theme.textPrimary }]}>
-                  {meal.calories} kcal
-                </Text>
-                {!isDemoSession ? (
-                  <TouchableOpacity
-                    onPress={() =>
-                      deleteMealEntry(meal.id).catch(() =>
-                        Alert.alert('Could not remove meal')
-                      )
-                    }
-                    hitSlop={8}
-                  >
-                    <Ionicons name="trash-outline" size={15} color={theme.textMuted} />
-                  </TouchableOpacity>
-                ) : null}
-              </View>
-            </TouchableOpacity>
-          ))
-        )}
-      </View>
-      </>}
+                  <View style={styles.mealRightCol}>
+                    <Text style={[styles.mealCal, { color: theme.textPrimary }]}>
+                      {meal.calories} kcal
+                    </Text>
+                    {!isDemoSession ? (
+                      <TouchableOpacity
+                        onPress={() =>
+                          deleteMealEntry(meal.id).catch(() => Alert.alert('Could not remove meal'))
+                        }
+                        hitSlop={8}
+                      >
+                        <Ionicons name="trash-outline" size={15} color={theme.textMuted} />
+                      </TouchableOpacity>
+                    ) : null}
+                  </View>
+                </TouchableOpacity>
+              ))
+            )}
+          </View>
+        </>
+      )}
     </ScreenContainer>
-  );
-}
-
-function MacroBar({
-  label,
-  value,
-  target,
-  color,
-}: {
-  label: string;
-  value: number;
-  target: number;
-  color: string;
-}) {
-  const { theme } = useAppContext();
-  const pct = !target ? 0 : Math.min(100, Math.round((value / Math.max(1, target)) * 100));
-  return (
-    <View style={styles.macroRow}>
-      <View style={styles.macroLabels}>
-        <Text style={[styles.macroName, { color: theme.textSecondary }]}>{label}</Text>
-        <Text style={[styles.macroNums, { color: theme.textPrimary }]}>
-          {value}g{target ? ` / ${target}g` : ''}
-        </Text>
-      </View>
-      <View style={[styles.track, { backgroundColor: theme.surfaceAlt }]}>
-        <View style={[styles.fill, { width: `${pct}%`, backgroundColor: color }]} />
-      </View>
-    </View>
   );
 }
 
@@ -575,51 +623,6 @@ const styles = StyleSheet.create({
   scanChipText: {
     fontSize: 12,
     fontWeight: '800',
-  },
-  summaryCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.lg,
-    borderRadius: RADIUS.xl,
-    borderWidth: 1,
-    padding: SPACING.lg,
-    marginBottom: SPACING.xl,
-  },
-  calVal: {
-    fontSize: 20,
-    fontWeight: '800',
-  },
-  calSub: { fontSize: 11 },
-  macrosCol: {
-    flex: 1,
-    gap: 8,
-  },
-  budgetText: {
-    fontSize: 12,
-    fontWeight: '600',
-    marginBottom: 2,
-  },
-  macroRow: { gap: 4 },
-  macroLabels: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  macroName: {
-    fontSize: 11,
-    fontWeight: '600',
-  },
-  macroNums: {
-    fontSize: 11,
-    fontWeight: '700',
-  },
-  track: {
-    height: 6,
-    borderRadius: 3,
-    overflow: 'hidden',
-  },
-  fill: {
-    height: '100%',
-    borderRadius: 3,
   },
   sectionHeader: {
     flexDirection: 'row',

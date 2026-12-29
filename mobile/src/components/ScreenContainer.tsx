@@ -171,8 +171,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: SPACING.lg,
-    paddingTop: SPACING.sm,
+    paddingHorizontal: 19,
+    paddingTop: 16,
     paddingBottom: SPACING.md,
     gap: SPACING.md,
   },
@@ -196,9 +196,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
-    fontSize: 21,
-    fontWeight: '800',
-    letterSpacing: -0.5,
+    fontSize: 24,
+    fontWeight: '700',
+    letterSpacing: -0.8,
   },
   subtitle: {
     fontSize: 12,
@@ -206,11 +206,11 @@ const styles = StyleSheet.create({
   },
   scroll: { flex: 1 },
   scrollContent: {
-    paddingHorizontal: SPACING.lg,
+    paddingHorizontal: 19,
   },
   flexContent: {
     flex: 1,
-    paddingHorizontal: SPACING.lg,
+    paddingHorizontal: 19,
   },
   bottomFade: {
     position: 'absolute',

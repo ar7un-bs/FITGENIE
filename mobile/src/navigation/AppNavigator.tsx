@@ -154,21 +154,19 @@ function FloatingCapsuleDock({ state, navigation }: BottomTabBarProps) {
             >
               <Ionicons
                 name={isFocused ? cfg.activeIcon : cfg.inactiveIcon}
-                size={19}
+                size={21}
                 color={
                   isFocused ? theme.dockActiveIcon : theme.dockInactiveIcon
                 }
               />
-              {isFocused ? (
-                <Text
-                  style={[
-                    styles.dockActiveLabel,
-                    { color: theme.dockActiveIcon },
-                  ]}
-                >
-                  {cfg.label}
-                </Text>
-              ) : null}
+              <Text
+                style={[
+                  styles.dockActiveLabel,
+                  { color: isFocused ? theme.dockActiveIcon : theme.dockInactiveIcon },
+                ]}
+              >
+                {cfg.label}
+              </Text>
             </TouchableOpacity>
           );
         })}
@@ -319,39 +317,39 @@ const styles = StyleSheet.create({
   dockCapsule: {
     width: "100%",
     maxWidth: 420,
-    height: 62,
-    borderRadius: 999,
+    height: 68,
+    borderRadius: 26,
     borderWidth: 1,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     paddingHorizontal: 8,
     shadowColor: "#000",
-    shadowOpacity: 0.24,
+    shadowOpacity: 0.09,
     shadowRadius: 18,
     shadowOffset: { width: 0, height: 8 },
-    elevation: 12,
+    elevation: 4,
   },
   dockSelection: {
     position: "absolute",
     left: 8,
     top: 7,
-    height: 46,
-    borderRadius: 23,
+    height: 52,
+    borderRadius: 19,
   },
   dockTab: {
     flex: 1,
-    height: 46,
+    height: 52,
     paddingHorizontal: 4,
-    borderRadius: 23,
-    flexDirection: "row",
+    borderRadius: 19,
+    flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
-    gap: 6,
+    gap: 3,
   },
   dockActiveLabel: {
-    fontSize: 12,
-    fontWeight: "800",
+    fontSize: 10,
+    fontWeight: "600",
     letterSpacing: -0.2,
   },
 });

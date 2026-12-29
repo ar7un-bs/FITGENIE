@@ -160,8 +160,7 @@ export function ProgressTrackingScreen() {
 
   return (
     <ScreenContainer
-      title="Progress Tracking"
-      subtitle="Logged intake, workouts & weekly reviews"
+      title="Progress"
       hasFloatingDock
       showThemeToggle
     >
@@ -199,9 +198,9 @@ export function ProgressTrackingScreen() {
           <Text style={[styles.kpiSub, { color: theme.textMuted }]}>completed</Text>
         </View>
         <LinearGradient colors={[theme.accent, theme.accentDeep]} style={styles.kpiCard}>
-          <Text style={[styles.kpiLabel, { color: 'rgba(18,21,16,0.72)' }]}>Active Days</Text>
+          <Text style={[styles.kpiLabel, { color: theme.onAccent }]}>Active Days</Text>
           <Text style={[styles.kpiVal, { color: theme.onAccent }]}>{stats.loggedDays}d</Text>
-          <Text style={[styles.kpiSub, { color: 'rgba(18,21,16,0.72)' }]}>
+          <Text style={[styles.kpiSub, { color: theme.onAccent }]}>
             {[...series].reverse().find((d) => d.weight_kg != null)?.weight_kg ??
               profile.weightKg}{' '}
             kg

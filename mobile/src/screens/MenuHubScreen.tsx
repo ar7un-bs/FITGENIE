@@ -156,7 +156,7 @@ export function MenuHubScreen() {
               <Text
                 style={[
                   styles.profileMeta,
-                  { color: "rgba(18, 21, 16, 0.75)" },
+                  { color: theme.onAccent },
                 ]}
               >
                 {profile.goal} • BMI{" "}
