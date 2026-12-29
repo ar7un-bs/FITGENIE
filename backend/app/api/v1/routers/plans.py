@@ -54,7 +54,7 @@ async def _build(user, db, *, automatic):
         ))
         if previous:
             days = previous.plan_json.get("days") or []
-            if len(days) == 7 and all(
+            if "optimised_days" in previous.plan_json and len(days) == 7 and all(
                 day.get("day_index") == i and all(
                     ((day.get("meals") or {}).get(slot) or {}).get("food_id") in MENU_IDS
                     for slot in SHARES
@@ -86,6 +86,8 @@ async def _build(user, db, *, automatic):
             if isinstance(old.get("workout"), list):
                 day["workout"] = old["workout"]
                 day["is_rest_day"] = not old["workout"]
+        # The previous routine was kept, not ranked again.
+        plan_json["adaptation"] = [x for x in plan_json["adaptation"] if x != "exercise completion"]
         previous.status = "archived"
         await db.flush()
 
@@ -99,7 +101,7 @@ async def _build(user, db, *, automatic):
 
     explanation = "Your Kerala week includes a fruit snack each day. "
     if plan_json["engine"] == "gemini":
-        explanation += "Gemini helped select meals and exercises."
+        explanation += "Gemini contributed suggestions to this week."
     else:
         explanation += "Meal portions and workouts reflect your profile."
     if plan_json["adaptation"]:

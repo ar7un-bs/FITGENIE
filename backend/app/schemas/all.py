@@ -31,6 +31,9 @@ class MetricsSummaryResponse(BaseModel):
     macro_targets: dict[str, int]
     water_target_ml: int
     sleep_target_hours: float
+    sleep_forecast_hours: float | None = None
+    sleep_nights: int = 0
+    sleep_schedule: dict[str, str] | None = None
     rule_version: str
     note: str
 

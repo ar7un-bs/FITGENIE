@@ -1,6 +1,8 @@
 # FitGenie for Android and VS Code
 
 [Android installation, live preview and automatic updates](PHONE.md)
+[How FitGenie builds a plan](RECOMMENDATIONS.md)
+
 
 ## Version 1.1
 
@@ -33,7 +35,7 @@ The sections below describe the alternative direct Supabase setup and local deve
 
 1. Deploy FastAPI before the new app. Startup adds the new recipes. The app calls POST `/api/v1/plans/ensure` to create or fetch the active week. A new native build is required for the launcher icons and expo-video.
 2. In **Menu**, open the profile and choose **Save & Finish** after reviewing your preferences. This recalculates meals and workouts for eligible profiles. General tracking remains available without recommendations.
-3. Open **Diet**. Existing compatible weeks stay in place. FastAPI automatically replaces legacy menus and carries over scheduled workouts. The alternative direct SQL setup generates the entire schedule again when replacing a legacy menu.
+3. Open **Diet**. Existing optimised weeks stay in place. FastAPI automatically replaces legacy menus and carries over scheduled workouts. The alternative direct SQL setup generates the entire schedule again when replacing a legacy menu.
 4. Check the four recommendations for today and log a meal. Other weekdays are read-only. Reopen the app to check the saved entry.
 
 For the optional direct SQL setup only, install the base schema and cloud/mobile.sql on a fresh database before applying [cloud/meal_upgrade.sql](cloud/meal_upgrade.sql). On an existing installation the meal upgrade adds new rows and replaces the planner. Do not rerun the base schema. The default API uses separate endpoints for AI permissions and planned-meal checks.
@@ -50,7 +52,7 @@ The optional Supabase-only mode uses SQL planning and needs no AI key. Use FastA
 
 The local model uses the latest 28 days. After four distinct days of confirmed recipe logs it ranks ingredient similarity with scikit-learn. Logistic regression ranks eligible exercises when at least eight exercise observations across four sessions include both completions and skips. Sets of one exercise in a session count once. These are preference estimates with no claim of clinical or predictive accuracy. No shared pre-trained user model is bundled.
 
-Gemini selects IDs from filtered weekly options and a sleep habit. Pydantic validates the response and the assembled plan before saving. The server controls portions, totals, intensity, rest days and sleep timing. The existing BMI, Mifflin–St Jeor, activity, hydration and sleep rules produce general wellness estimates. These rules and the recipe yields have not been clinically validated. Workout time controls routine size rather than guaranteeing an exact duration. Users under 18, those selecting general tracking, and profiles without a calculated calorie target skip personalised planning. Use tracking only for medical concerns and consult a qualified professional.
+Gemini suggests IDs from filtered weekly options, structured reasons and a sleep habit. Pydantic validates the response and the assembled plan before saving. The server controls portions, totals, intensity, rest days and sleep timing. The existing BMI, Mifflin–St Jeor, activity, hydration and sleep rules produce general wellness estimates. These rules and the recipe yields have not been clinically validated. Workout time controls routine size rather than guaranteeing an exact duration. Users under 18, those selecting general tracking, and profiles without a calculated calorie target skip personalised planning. Use tracking only for medical concerns and consult a qualified professional.
 
 See [data sources, limitations and rebuild instructions](nutrition/README.md) and the [sample seven-day JSON](nutrition/example-week.json).
 

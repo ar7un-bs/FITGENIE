@@ -5,7 +5,10 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from app.db.models import ExerciseItem, FoodItem
-from app.services.plan_ai import choose, TIPS
+from app.services.plan_ai import choose, TIPS, explain
+from app.services.metrics import macro_goals
+from app.services.portions import optimise
+from app.services.wellness import live_metrics
 from app.services.preferences import history, rank_portions
 
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -62,6 +65,8 @@ class Plan(BaseModel):
     engine: str
     adaptation: list[str]
     constraints_applied: dict
+    optimised_days: int
+    rationale: list[str]
 
 
 def options(profile, target, foods, exercises):
@@ -141,30 +146,37 @@ def options(profile, target, foods, exercises):
 def assemble(profile, metrics, options_tuple, scores, adaptation, choices, week):
     pools, moves, active, count, constraints = options_tuple
     used = Counter()
+    optimised_days = 0
     days = []
     target = metrics.daily_calorie_target
     fit = rank_portions(pools, target, getattr(metrics, "macro_targets", {}) or {}, SHARES)
     for d, day_name in enumerate(DAYS):
-        meals = {}
-        for slot, share in SHARES.items():
+        selected = {}
+        for slot in SHARES:
             pool = sorted(pools[slot], key=lambda f: f.id)
             preferred = getattr(choices, slot)[d] if choices else None
 
             def cost(food):
                 protein = food.protein_g * 4 / food.calories_per_ref
                 return (
-                    food.id == meals.get("lunch", {}).get("food_id"),
+                    food is selected.get("lunch"),
                     used[food.id],
-                    food.id != preferred,
-                    -round(scores.get(food.id, 0), 2),
-                    -round(protein, 1) if profile.goal_type == "muscle_gain" else 0,
-                    -fit.get((slot, food.id), 0),
+                    -(fit.get((slot, food.id), 0)
+                      + 0.15 * scores.get(food.id, 0)
+                      + 0.08 * (food.id == preferred)
+                      + (0.25 * protein if profile.goal_type == "muscle_gain" else 0)),
                 )
 
             start = (week + 2 * d + (slot == "dinner")) % len(pool)
             f = min(pool[start:] + pool[:start], key=cost)
             used[f.id] += 1
-            grams = round(target * share * f.reference_grams / f.calories_per_ref)
+            selected[slot] = f
+
+        factors, solved = optimise(selected, target, metrics.macro_targets, SHARES)
+        optimised_days += int(solved)
+        meals = {}
+        for slot, f in selected.items():
+            grams = round(factors[slot] * f.reference_grams)
             factor = grams / f.reference_grams
             meals[slot] = dict(
                 food_id=f.id,
@@ -180,11 +192,9 @@ def assemble(profile, metrics, options_tuple, scores, adaptation, choices, week)
         if d in active:
             start = (week + d) % len(moves)
             ordered = moves[start:] + moves[:start]
-            if choices:
-                lookup = {e.id: e for e in moves}
-                ordered = [lookup[i] for i in choices.workout[d]]
-            else:
-                ordered.sort(key=lambda e: -scores.get(e.id, 0))
+            # Keep learned completion scores in the ranking with or without Gemini.
+            preferred_moves = set(choices.workout[d]) if choices else set()
+            ordered.sort(key=lambda e: -(scores.get(e.id, 0) + .08 * (e.id in preferred_moves)))
             for e in ordered[:count]:
                 workout.append(
                     dict(
@@ -226,6 +236,8 @@ def assemble(profile, metrics, options_tuple, scores, adaptation, choices, week)
     return Plan(
         days=days,
         engine="gemini" if choices else "catalogue",
+        optimised_days=optimised_days,
+        rationale=explain(choices, adaptation, profile.goal_type),
         adaptation=adaptation,
         daily_calories=target,
         daily_water_ml=metrics.water_target_ml,
@@ -249,11 +261,8 @@ def build_seven_day_plan(
     exercises,
 ):
     metrics = SimpleNamespace(
-        macro_targets={
-            "protein_g": round(daily_calorie_target * 0.25 / 4),
-            "carbs_g": round(daily_calorie_target * 0.45 / 4),
-            "fats_g": round(daily_calorie_target * 0.3 / 9),
-        } if daily_calorie_target else {},
+        macro_targets=macro_goals(daily_calorie_target, profile.goal_type, profile.activity_level, profile.weight_kg)
+        if daily_calorie_target else {},
         daily_calorie_target=daily_calorie_target,
         water_target_ml=water_target_ml,
         sleep_target_hours=sleep_target_hours,
@@ -272,6 +281,7 @@ def build_seven_day_plan(
 async def create_plan(db, profile, metrics, *, next_week=False):
     if not metrics:
         raise ValueError("Save your profile to calculate targets first.")
+    metrics = await live_metrics(db, profile, metrics)
     foods = (
         await db.scalars(
             select(FoodItem).where(FoodItem.source == SOURCE).order_by(FoodItem.id)

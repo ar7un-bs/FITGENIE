@@ -9,6 +9,7 @@ from app.db.models import MediaAsset, MetricSnapshot, User, UserProfile, Recomme
 from app.db.session import get_db
 from app.schemas.all import MetricsSummaryResponse, ProfileUpsertRequest
 from app.services.metrics import compute_health_metrics
+from app.services.wellness import live_metrics
 from app.services.storage import delete_object
 
 router = APIRouter(tags=["Users & Metrics"])
@@ -85,6 +86,7 @@ async def upsert_profile(
         activity_level=payload.activity_level,
         goal_type=payload.goal_type,
         safety_flags=payload.safety_flags,
+        hot_environment=payload.dietary_prefs.get("hot_environment") is True,
     )
 
     profile = (
@@ -122,18 +124,7 @@ async def upsert_profile(
     db.add(snapshot)
     await db.commit()
 
-    return MetricsSummaryResponse(
-        is_eligible=metrics.is_eligible,
-        bmi=metrics.bmi,
-        bmr=metrics.bmr,
-        tdee=metrics.tdee,
-        daily_calorie_target=metrics.daily_calorie_target,
-        macro_targets=metrics.macro_targets,
-        water_target_ml=metrics.water_target_ml,
-        sleep_target_hours=metrics.sleep_target_hours,
-        rule_version=settings.rule_version,
-        note=metrics.note,
-    )
+    return await get_metrics_summary(user, db)
 
 
 @router.get("/metrics/summary", response_model=MetricsSummaryResponse)
@@ -158,16 +149,10 @@ async def get_metrics_summary(
             detail="Complete your profile to view metrics.",
         )
 
+    current = await live_metrics(db, profile, snapshot)
     return MetricsSummaryResponse(
         is_eligible=profile.is_eligible,
-        bmi=snapshot.bmi,
-        bmr=snapshot.bmr,
-        tdee=snapshot.tdee,
-        daily_calorie_target=snapshot.daily_calorie_target,
-        macro_targets=snapshot.macro_targets,
-        water_target_ml=snapshot.water_target_ml,
-        sleep_target_hours=snapshot.sleep_target_hours,
-        rule_version=snapshot.rule_version,
+        **vars(current),
         note="Estimated targets for general wellness only, not a medical diagnosis.",
     )
 

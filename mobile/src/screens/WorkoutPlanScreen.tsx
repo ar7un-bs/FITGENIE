@@ -195,6 +195,11 @@ export function WorkoutPlanScreen() {
         })}
       </View>
 
+      {activePlan?.plan_json.adaptation?.includes('exercise completion') && (
+        <Text style={{ color: theme.textSecondary, marginBottom: 14, lineHeight: 20 }}>
+          Your exercise selection reflects recent completions and skips, within your equipment and training level.
+        </Text>
+      )}
       {guide && <View style={{padding:16,borderRadius:18,backgroundColor:theme.surfaceAlt,marginBottom:14,gap:6}}>
         <Text style={{fontWeight:'800',color:theme.textPrimary}}>{guide.title}</Text>
         <Text style={{lineHeight:21,color:theme.textSecondary}}>{guide.body}</Text>
@@ -312,8 +317,7 @@ export function WorkoutPlanScreen() {
               Scheduled Rest Day
             </Text>
             <Text style={[styles.restSub, { color: theme.textSecondary }]}>
-              Focus on hydration, 7.5h sleep, and light walking to recover for your next
-              training day.
+              Check Water & Sleep for your current routine. Keep today light before your next training day.
             </Text>
           </View>
         ) : (

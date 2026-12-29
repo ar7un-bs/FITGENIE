@@ -14,6 +14,10 @@ class WeekChoices(BaseModel):
     snack: list[str] = Field(min_length=7, max_length=7)
     dinner: list[str] = Field(min_length=7, max_length=7)
     workout: list[list[str]] = Field(min_length=7, max_length=7)
+    # Structured explanations prevent invented nutrition and medical claims.
+    reasons: list[Literal["goal", "variety", "portions", "training", "history"]] = Field(
+        default_factory=list, max_length=3
+    )
     sleep_tip: Literal["consistent", "wind_down", "quiet"]
 
 
@@ -24,6 +28,22 @@ TIPS = {
 }
 
 
+def explain(choices, adaptation, goal):
+    goal_name = {"muscle_gain": "muscle gain", "fat_loss": "fat loss",
+                 "maintenance": "maintenance"}.get(goal, "general fitness")
+    facts = {
+        "goal": f"Your {goal_name} goal helps set your calorie and protein targets.",
+        "variety": "The planner favours less repeated dishes and different lunch and dinner options.",
+        "portions": "Portions use recipe estimates and your daily energy target. Actual macros can vary.",
+        "training": "Exercises are filtered by your experience and available equipment.",
+    }
+    if "meal similarity" in adaptation:
+        facts["history"] = "Meals with ingredients similar to those you logged get a higher ranking."
+    codes = choices.reasons if choices else []
+    reasons = [facts[key] for key in dict.fromkeys(codes) if key in facts]
+    return reasons or [facts["goal"], facts["history" if "history" in facts else "portions"]]
+
+
 async def choose(profile, pools, exercises, active, count, metrics, scores):
     settings = get_settings()
     if (profile.dietary_prefs or {}).get(
@@ -32,6 +52,7 @@ async def choose(profile, pools, exercises, active, count, metrics, scores):
         return None
     context = {
         "goal": profile.goal_type,
+        "has_meal_history": any(f.id in scores for pool in pools.values() for f in pool),
         "level": profile.workout_level,
         "targets": {
             k: getattr(metrics, k)
@@ -65,6 +86,9 @@ async def choose(profile, pools, exercises, active, count, metrics, scores):
         "Rows are ID, name, protein per 100 kcal, preference. Prefer distinct lunch and dinner, "
         "balance protein and variety. Choose only listed exercise IDs, no duplicates per day. "
         "Workout is seven arrays, [] on rest days, Monday index 0. Account for preferences and goal. "
+        "Explain the plan by choosing two or three relevant reasons in priority order. "
+        "Use goal for energy targets, variety for rotation, portions for macro fit, "
+        "training for suitable workouts, and history only when has_meal_history is true. "
         "Pick a sleep habit from the enum. Do not generate quantities. Catalogue data follows. "
         + json.dumps(context)
     )

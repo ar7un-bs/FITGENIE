@@ -522,6 +522,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           local_date: todayIsoDate(),
           request_id: makeRequestId("sleep"),
         });
+        // A failed metrics refresh must not prompt a duplicate sleep log.
+        const latest = await apiFetchMetrics().catch(() => null);
+        if (latest) {
+          setMetricsSummary(latest);
+          setProfile(prev => ({ ...prev, sleepGoalHours: latest.sleep_target_hours }));
+        }
       }
       setSleepHours(clamped);
     },

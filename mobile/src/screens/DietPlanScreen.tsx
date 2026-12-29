@@ -27,6 +27,7 @@ export function DietPlanScreen() {
     isDemoSession,
     profile,
     activePlan,
+    metricsSummary,
     syncAllFromBackend,
     curatedFoods,
     meals,
@@ -82,8 +83,9 @@ export function DietPlanScreen() {
   }, [meals]);
 
   const plan = activePlan;
-  const planDays = useMemo(() => isDemoSession ? previewWeek(profile) : savedWeek(plan),
-    [isDemoSession, profile, plan]);
+  const upgrade = metricsSummary?.sleep_nights != null && plan?.plan_json.optimised_days == null;
+  const planDays = useMemo(() => isDemoSession ? previewWeek(profile) : upgrade ? [] : savedWeek(plan),
+    [isDemoSession, profile, plan, upgrade]);
   const eligible = !!profile.calorieGoal && profile.age >= 18 &&
     !profile.safetyFlags.length && profile.gender !== 'Other';
   const canEnter = viewingToday;

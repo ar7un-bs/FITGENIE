@@ -73,6 +73,9 @@ def test_full_api_happy_path_and_auth_guards(client: TestClient, monkeypatch):
     auto = client.post("/api/v1/plans/ensure", headers=headers)
     assert auto.status_code == 200 and auto.json()["status"] == "active"
     assert len(auto.json()["plan_json"]["days"]) == 7
+    assert auto.json()["plan_json"]["optimised_days"] == 7
+    assert auto.json()["plan_json"]["rationale"]
+    assert prof.json()["sleep_nights"] == 0
     assert client.post("/api/v1/plans/ensure", headers=headers).json()["id"] == auto.json()["id"]
 
     # 4. Generate & activate 7-day plan (UC-03)

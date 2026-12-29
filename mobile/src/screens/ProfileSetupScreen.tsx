@@ -140,6 +140,7 @@ export function ProfileSetupScreen({ navigation, route }: Props) {
   const [restrictions, setRestrictions] = useState(profile.restrictions.join(', '));
   const [days, setDays] = useState(profile.availableDays);
   const consent = profile.aiConsent;
+  const [hot, setHot] = useState(profile.dietaryPrefs?.hot_environment === true);
   const [planAI, setPlanAI] = useState(profile.dietaryPrefs?.plan_ai === true);
   const [wake, setWake] = useState(String(profile.dietaryPrefs?.wake_time ?? '07:00'));
   const [minutes, setMinutes] = useState(Number(profile.dietaryPrefs?.workout_minutes ?? 30));
@@ -360,7 +361,7 @@ export function ProfileSetupScreen({ navigation, route }: Props) {
             activityLevel === 'Athlete' ? 'very_active' : activityLevel.toLowerCase(),
           workout_level: workoutLevel,
           dietary_prefs: { ...profile.dietaryPrefs, diet_type: dietPreference,
-            workout_minutes: minutes, wake_time: wake, plan_ai: !cloud && planAI },
+            workout_minutes: minutes, wake_time: wake, hot_environment: hot, plan_ai: !cloud && planAI },
           restrictions: exclusions,
           equipment,
           available_days: days,
@@ -941,12 +942,23 @@ export function ProfileSetupScreen({ navigation, route }: Props) {
                   backgroundColor: theme.surface,
                 }}
               />
+              {!cloud && !isDemoSession && age >= 18 && !generalOnly && (
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                  <View style={{ flex: 1, gap: 4 }}>
+                    <Text style={{ color: theme.textPrimary, fontWeight: '700' }}>Regular heat exposure</Text>
+                    <Text style={{ color: theme.textSecondary, lineHeight: 19 }}>
+                      Turn on if you often work or train in hot conditions. This adjusts your water estimate without using location.
+                    </Text>
+                  </View>
+                  <Switch accessibilityLabel="Regular heat exposure" value={hot} onValueChange={setHot} />
+                </View>
+              )}
               {!cloud && !isDemoSession && !generalOnly && age >= 18 && gender !== 'Other' && (
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
                   <View style={{ flex: 1, gap: 4 }}>
                     <Text style={{ color: theme.textPrimary, fontWeight: '700' }}>Gemini suggestions</Text>
                     <Text style={{ color: theme.textSecondary, lineHeight: 19 }}>
-                      Allow Google Gemini to use your goal, training level, schedule, targets, meal and workout options and preference scores. You still get personalised meals with this off.
+                      Allow Google Gemini to suggest options and explain your plan using your goal, training level, schedule, targets, meal and workout options and preference scores. You still get personalised meals with this off.
                     </Text>
                   </View>
                   <Switch accessibilityLabel="Gemini plan suggestions" value={planAI} onValueChange={setPlanAI} />

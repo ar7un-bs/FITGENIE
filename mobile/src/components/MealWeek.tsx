@@ -18,6 +18,7 @@ interface Props {
 
 export function MealWeek({ days, plan, showWorkout, logging, onLog, onChangeDay }: Props) {
   const { theme, meals, profile } = useAppContext();
+  const [details, setDetails] = useState(false);
   const [index, setIndex] = useState(() => localDayIndex());
   const [date, setDate] = useState(() => todayIsoDate());
   const today = canLogDay(index);
@@ -45,6 +46,15 @@ export function MealWeek({ days, plan, showWorkout, logging, onLog, onChangeDay 
   const ink = { color: theme.textPrimary };
   const muted = { color: theme.textSecondary, fontSize: 13, lineHeight: 19 };
   const adapted = plan?.plan_json.adaptation?.includes('meal similarity');
+  const gaps = [
+    { label: 'Protein', planned: day.daily_protein, target: profile.proteinGoalG },
+    { label: 'Carbs', planned: day.daily_carbs, target: profile.carbsGoalG },
+    { label: 'Fat', planned: day.daily_fats, target: profile.fatGoalG },
+  ].flatMap(({label, planned, target}) => {
+    if (!planned || !target || Math.abs(planned - target) <= target * 0.1) return [];
+    return [label + ' ' + Math.abs(Math.round(planned) - Math.round(target)) + ' g ' +
+      (planned < target ? 'below' : 'above')];
+  });
   const schedule = plan?.plan_json.sleep_schedule;
   return (
     <View style={{ gap: 12, marginBottom: 20 }}>
@@ -107,6 +117,32 @@ export function MealWeek({ days, plan, showWorkout, logging, onLog, onChangeDay 
           Protein {Math.round(day.daily_protein ?? 0)} g · Carbs {Math.round(day.daily_carbs ?? 0)} g ·
           Fat {Math.round(day.daily_fats ?? 0)} g
         </Text>
+        {!!plan?.plan_json.rationale?.length && gaps.length > 0 && (
+          <Text style={muted}>Compared with targets · {gaps.join(' · ')}</Text>
+        )}
+        {!!plan?.plan_json.rationale?.length && (
+          <>
+            <TouchableOpacity accessibilityRole="button" accessibilityState={{ expanded: details }}
+              onPress={() => setDetails(value => !value)}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44 }}>
+              <Ionicons name={details ? 'chevron-up' : 'chevron-down'} size={16} color={theme.textPrimary} />
+              <Text style={[ink, { fontWeight: '700' }]}>Why these meals?</Text>
+            </TouchableOpacity>
+            {details && (
+              <View style={{ gap: 8 }}>
+                {plan.plan_json.rationale.map(line => <Text key={line} style={muted}>{line}</Text>)}
+                <Text style={muted}>
+                  {plan.plan_json.optimised_days === 7
+                    ? 'Portions aim to reduce macro differences while keeping daily calories steady.'
+                    : 'Some meals use standard portions based on your calorie target.'}
+                </Text>
+                <Text style={[ink, { fontWeight: '600' }]}>
+                  Daily targets · Protein {profile.proteinGoalG} g · Carbs {profile.carbsGoalG} g · Fat {profile.fatGoalG} g
+                </Text>
+              </View>
+            )}
+          </>
+        )}
         {!today && onLog && <Text style={muted}>Preview only. You can log meals for today.</Text>}
       </View>
       {mealSlots.map((slot) => {

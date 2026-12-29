@@ -98,6 +98,7 @@ async def test_consent_and_model_validation(monkeypatch):
         [e.id for e in allowed[:count]] if d in active else [] for d in range(7)
     ]
     choices["sleep_tip"] = "quiet"
+    choices["reasons"] = ["variety", "goal"]
     calls = []
 
     async def fake(self, url, headers, json):
@@ -131,6 +132,10 @@ async def test_consent_and_model_validation(monkeypatch):
     assert (
         result and assemble(p, metrics, opts, {}, [], result, 0)["engine"] == "gemini"
     )
+    assert "lunch and dinner" in assemble(p, metrics, opts, {}, [], result, 0)["rationale"][0]
+    choices["reasons"] = ["invented"]
+    assert await request() is None
+    choices["reasons"] = ["goal"]
     choices["daily_calories"] = 10
     assert await request() is None
     choices.pop("daily_calories")

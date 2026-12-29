@@ -103,6 +103,9 @@ export interface BackendMetricsSummary {
   };
   water_target_ml: number;
   sleep_target_hours: number;
+  sleep_forecast_hours?: number | null;
+  sleep_nights?: number;
+  sleep_schedule?: {bed: string; wake: string} | null;
   rule_version: string;
   note: string;
 }
@@ -154,6 +157,8 @@ export interface BackendPlan {
     daily_calories?: number;
     sleep_schedule?: {bed: string; wake: string};
     recommendations?: string[];
+    optimised_days?: number;
+    rationale?: string[];
     constraints_applied?: {
       diet_type?: string | null;
       exclusions?: string[];

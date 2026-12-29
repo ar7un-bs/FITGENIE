@@ -15,7 +15,7 @@ Saved compatible weeks retain their food IDs. New weeks can use the expanded men
 
 The meal codes in recipes.csv are B for breakfast, M for lunch or dinner and S for snacks. Each ingredient code is followed by its edible grams. Rice and pulse weights refer to dry foods. Oil, garnishes and spices outside the listed weights are excluded. The recipes assume no added oil. The total serving weight estimates the finished yield including water. Actual cooking methods can change these estimates. These suggestions cannot rule out allergens or cross-contact.
 
-The builder sums energy, protein, available carbohydrate and fat from the listed quantities. It divides IFCT energy in kJ by 4.18. The serving calculator scales these totals to the planned grams. Daily meal shares are 25%, 35%, 10% and 30%. Recommendations use the profile's targets and exclusions. The Python planner ranks compatible options by nutrient similarity and portion size, with meal history when available. Optional Gemini choices are validated against those same options.
+The builder sums energy, protein, available carbohydrate and fat from the listed quantities. It divides IFCT energy in kJ by 4.18. The serving calculator scales these totals to the planned grams. The starting meal shares are 25%, 35%, 10% and 30%. FastAPI adjusts these using [linear programming](../RECOMMENDATIONS.md). Recommendations use the profile's targets and exclusions. The Python planner ranks compatible options by nutrient similarity and portion size, with meal history when available. Optional Gemini choices are validated against those same options.
 
 ## Rebuild
 

@@ -13,11 +13,14 @@ type Props = NativeStackScreenProps<RootStackParamList, 'WaterSleep'>;
 const SLEEP_PRESETS = [6.0, 7.0, 7.5, 8.0, 9.0] as const;
 
 export function WaterSleepScreen({ navigation }: Props) {
-  const { theme, profile, activePlan, waterMl, waterLog, sleepHours, addWater, logSleep } =
+  const { theme, profile, activePlan, metricsSummary, waterMl, waterLog, sleepHours, addWater, logSleep } =
     useAppContext();
 
   const general = profile.safetyFlags.length>0 || profile.age<18;
-  const schedule = activePlan?.plan_json.sleep_schedule;
+  const schedule = metricsSummary?.sleep_schedule ?? activePlan?.plan_json.sleep_schedule;
+  const forecast = metricsSummary?.sleep_forecast_hours;
+  const nights = metricsSummary?.sleep_nights;
+  const hot = profile.dietaryPrefs?.hot_environment === true;
   const [draftSleep, setDraftSleep] = useState<number>(sleepHours || profile.sleepGoalHours);
   const [savingSleep, setSavingSleep] = useState(false);
   const [sleepSaved, setSleepSaved] = useState(false);
@@ -73,6 +76,16 @@ export function WaterSleepScreen({ navigation }: Props) {
           </View>
         </View>
 
+        {!general && nights !== undefined && (
+          <View style={{ backgroundColor: theme.surfaceAlt, padding: 14, borderRadius: 16, gap: 5 }}>
+            <Text style={{ color: theme.textPrimary, fontWeight: '700' }}>
+              {profile.activityLevel} · {hot ? 'Regular heat exposure' : 'No extra heat adjustment'}
+            </Text>
+            <Text style={{ color: theme.textSecondary, lineHeight: 19 }}>
+              Estimated from your weight, activity and heat setting. Your actual needs can vary.
+            </Text>
+          </View>
+        )}
         <View style={styles.waterRow}>
           <RingProgress
             size={118}
@@ -151,12 +164,29 @@ export function WaterSleepScreen({ navigation }: Props) {
           </View>
         </View>
 
+        {!general && nights !== undefined && (
+          <View style={{ backgroundColor: theme.surfaceAlt, padding: 14, borderRadius: 16, gap: 5 }}>
+            <Text style={{ color: theme.textPrimary, fontWeight: '700' }}>
+              {forecast == null ? 'Learn your sleep pattern' : 'Next night estimate · ' + forecast.toFixed(1) + ' h'}
+            </Text>
+            <Text style={{ color: theme.textSecondary, lineHeight: 19 }}>
+              {forecast == null
+                ? 'Log sleep on three separate days in two weeks to see a forecast. ' + nights + ' of 3 logged.'
+                : 'Based on ' + nights + ' recent nights, with more weight on newer entries. Your goal also accounts for your age.'}
+            </Text>
+            {forecast != null && forecast < profile.sleepGoalHours && (
+              <Text style={{ color: theme.textPrimary }}>Your usual sleep falls short of the goal. Try starting your wind-down earlier.</Text>
+            )}
+          </View>
+        )}
         {!general && schedule && (
           <View style={{gap:5,marginBottom:12}}>
             <Text style={{color:theme.textPrimary,fontWeight:'700'}}>
               Bedtime {schedule.bed} · Wake up {schedule.wake}
             </Text>
-            <Text style={{color:theme.textSecondary}}>{activePlan?.plan_json.recommendations?.[0]}</Text>
+            {!!activePlan?.plan_json.recommendations?.[0] && (
+              <Text style={{color:theme.textSecondary}}>{activePlan.plan_json.recommendations[0]}</Text>
+            )}
           </View>
         )}
         <View style={styles.sleepStepperRow}>

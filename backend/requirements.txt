@@ -16,4 +16,6 @@ mediapipe==0.10.20
 pytest==8.3.4
 pytest-asyncio==0.25.0
 
+scipy==1.15.3
+tzdata==2025.2
 scikit-learn==1.7.2
