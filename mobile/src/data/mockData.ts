@@ -1,6 +1,6 @@
+import recipes from './recipes.json';
 import {
   ExerciseItem,
-  MealItem,
   PostureAssessment,
   ScannedFoodPreset,
   UserProfile,
@@ -30,53 +30,6 @@ export const DEFAULT_USER_PROFILE: UserProfile = {
   fatGoalG: 75,
   sleepGoalHours: 7.5,
 };
-
-export const INITIAL_MEALS: MealItem[] = [
-  {
-    id: 'm1',
-    name: 'Protein Oats & Blueberries',
-    category: 'Breakfast',
-    calories: 420,
-    proteinG: 32,
-    carbsG: 52,
-    fatG: 9,
-    time: '08:15 AM',
-    completed: true,
-  },
-  {
-    id: 'm2',
-    name: 'Grilled Chicken Quinoa Bowl',
-    category: 'Lunch',
-    calories: 640,
-    proteinG: 48,
-    carbsG: 58,
-    fatG: 20,
-    time: '01:10 PM',
-    completed: true,
-  },
-  {
-    id: 'm3',
-    name: 'Greek Yogurt & Almonds',
-    category: 'Snack',
-    calories: 240,
-    proteinG: 20,
-    carbsG: 14,
-    fatG: 11,
-    time: '04:45 PM',
-    completed: true,
-  },
-  {
-    id: 'm4',
-    name: 'Herb Salmon & Sweet Potato',
-    category: 'Dinner',
-    calories: 560,
-    proteinG: 42,
-    carbsG: 44,
-    fatG: 21,
-    time: '08:00 PM',
-    completed: false,
-  },
-];
 
 export const INITIAL_EXERCISES: ExerciseItem[] = [
   {
@@ -198,60 +151,18 @@ export const SLEEP_STAGES = [
   { label: 'Awake', duration: '17m', pct: 4, shade: 'muted' },
 ] as const;
 
-export const SCANNED_FOOD_PRESETS: ScannedFoodPreset[] = [
-  {
-    id: 'f1',
-    name: 'Avocado Egg Sourdough Toast',
-    barcode: '890412005812',
-    serving: '1 plate (260g)',
-    calories: 390,
-    proteinG: 19,
-    carbsG: 34,
-    fatG: 20,
-    healthScore: 91,
-    confidence: '98% AI Match',
-    tags: ['High Fiber', 'Healthy Fats', 'Whole Grain'],
-  },
-  {
-    id: 'f2',
-    name: 'Teriyaki Salmon & Edamame Bowl',
-    barcode: '890412009234',
-    serving: '1 bowl (380g)',
-    calories: 540,
-    proteinG: 41,
-    carbsG: 48,
-    fatG: 19,
-    healthScore: 94,
-    confidence: '97% AI Match',
-    tags: ['Omega-3 Rich', 'High Protein', 'Balanced'],
-  },
-  {
-    id: 'f3',
-    name: 'Double Whey Banana Smoothie',
-    barcode: '890412003119',
-    serving: '450 ml bottle',
-    calories: 310,
-    proteinG: 36,
-    carbsG: 30,
-    fatG: 4,
-    healthScore: 88,
-    confidence: '99% Barcode',
-    tags: ['Post-Workout', 'Fast Recovery', 'Low Fat'],
-  },
-  {
-    id: 'f4',
-    name: 'Mediterranean Chickpea Salad',
-    barcode: '890412007741',
-    serving: '1 bowl (310g)',
-    calories: 360,
-    proteinG: 16,
-    carbsG: 42,
-    fatG: 14,
-    healthScore: 92,
-    confidence: '96% AI Match',
-    tags: ['Plant Protein', 'Micronutrients', 'Low Sugar'],
-  },
-];
+export const SCANNED_FOOD_PRESETS: ScannedFoodPreset[] = recipes
+  .filter(food => ['puttu', 'idli', 'banana', 'mango'].includes(food.id.replace('kerala-v2-', '')))
+  .map(food => ({
+    id: food.id,
+    name: food.name,
+    serving: `${food.reference_grams} g`,
+    calories: Math.round(food.calories_per_ref),
+    proteinG: Math.round(food.protein_g),
+    carbsG: Math.round(food.carbs_g),
+    fatG: Math.round(food.fats_g),
+    confidence: 'Sample meal',
+  }));
 
 export const POSTURE_ASSESSMENTS: Record<
   'Standing' | 'Desk Sitting' | 'Squat Form',

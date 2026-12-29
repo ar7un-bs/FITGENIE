@@ -5,7 +5,7 @@ import pytest
 from app.data.seed_catalogue import SEED_FOODS, SEED_EXERCISES
 from app.db.models import FoodItem, ExerciseItem
 from app.services.planner import options, assemble
-from app.services.preferences import rank_history
+from app.services.preferences import rank_history, rank_portions
 from app.services.plan_ai import choose
 from app.core.config import get_settings
 
@@ -139,3 +139,12 @@ async def test_consent_and_model_validation(monkeypatch):
     choices["lunch"][0] = pools["lunch"][0].id
     choices["workout"][0][0] = "unknown"
     assert await request() is None
+
+def test_new_user_ranking_reflects_targets_without_history():
+    pool = {"snack": [
+        SimpleNamespace(id="a", calories_per_ref=200, protein_g=5, carbs_g=40, fats_g=2),
+        SimpleNamespace(id="b", calories_per_ref=200, protein_g=18, carbs_g=22, fats_g=4),
+    ]}
+    for key, food in (("protein_g", "b"), ("carbs_g", "a")):
+        scores = rank_portions(pool, 2000, {key: 30}, {"snack": .1})
+        assert max(scores, key=scores.get) == ("snack", food)

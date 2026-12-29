@@ -59,7 +59,7 @@ class UserProfile(Base):
     timezone: Mapped[str] = mapped_column(String(64), default="Asia/Kolkata", nullable=False)
     unit_preference: Mapped[str] = mapped_column(String(16), default="metric", nullable=False)
     consent_version: Mapped[str] = mapped_column(String(32), default="v1.0", nullable=False)
-    ai_consent: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    ai_consent: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     is_eligible: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     safety_flags: Mapped[list] = mapped_column(JsonType, default=list, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
@@ -102,7 +102,7 @@ class FoodItem(Base):
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     name: Mapped[str] = mapped_column(String(160), index=True, nullable=False)
-    source: Mapped[str] = mapped_column(String(32), default="curated", nullable=False)  # curated | usda | openfoodfacts | user-provided
+    source: Mapped[str] = mapped_column(String(32), default="curated", nullable=False)  # curated | openfoodfacts | user-provided
     reference_grams: Mapped[float] = mapped_column(Float, default=100.0, nullable=False)
     calories_per_ref: Mapped[float] = mapped_column(Float, nullable=False)
     protein_g: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)

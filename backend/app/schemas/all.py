@@ -18,7 +18,7 @@ class ProfileUpsertRequest(BaseModel):
     available_days: int = Field(default=4, ge=1, le=7)
     timezone: str = "Asia/Kolkata"
     unit_preference: Literal["metric", "imperial"] = "metric"
-    ai_consent: bool = True
+    ai_consent: bool = False
     safety_flags: list[str] = Field(default_factory=list)
 
 
@@ -56,10 +56,13 @@ class MealItemInput(BaseModel):
     protein_g: float | None = Field(default=None, ge=0)
     carbs_g: float | None = Field(default=None, ge=0)
     fats_g: float | None = Field(default=None, ge=0)
-    source: Literal["curated", "usda", "openfoodfacts", "user-provided", "ai-confirmed"] = "curated"
+    source: Literal["curated", "openfoodfacts", "user-provided", "ai-confirmed"] = "curated"
 
 
 class MealCreateRequest(BaseModel):
+    # Manual and scanned entries remain independent of the weekly plan.
+    plan_id: str | None = None
+    utc_offset_minutes: int = Field(default=0, ge=-720, le=840)
     log_date: date
     meal_type: Literal["breakfast", "lunch", "dinner", "snack"]
     request_id: str = Field(min_length=4, max_length=64)

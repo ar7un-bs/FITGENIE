@@ -28,10 +28,16 @@ assert.equal(plan.plan_json.days.filter(d=>!d.is_rest_day).length,4)
 for (const d of plan.plan_json.days) {
  assert.ok(Math.abs(d.estimated_calories-plan.plan_json.daily_calories)<6)
  assert.notEqual(d.meals.lunch.food_id,d.meals.dinner.food_id)
- for (const m of Object.values(d.meals)) assert.equal(m.source,'IFCT17+USDA-SR')
+ for (const m of Object.values(d.meals)) assert.equal(m.source,'IFCT17-KL2')
 }
 await run('POST /plans/activate',{id:plan.id})
 assert.equal((await run('GET /plans/active')).id,plan.id)
+const now = new Date()
+const planned = plan.plan_json.days[(now.getUTCDay()+6)%7].meals.snack
+const entry = {plan_id:plan.id,request_id:'today',log_date:now.toISOString().slice(0,10),meal_type:'snack',items:[{food_id:planned.food_id,amount:planned.amount_g,unit:'g'}]}
+await assert.rejects(run('POST /meals',{...entry,log_date:'2000-01-01'}),/Only today/)
+await assert.rejects(run('POST /meals',{...entry,meal_type:'lunch'}),/Refresh today/)
+await run('POST /meals',entry)
 let date='2026-12-28'
 const food=plan.plan_json.days[0].meals.lunch
 food.id=food.food_id
@@ -46,6 +52,7 @@ await run('PUT /users/profile',{...profile,dietary_prefs:{diet_type:'vegan',wake
 const vegan=(await run('POST /plans/generate')).plan_json
 assert.equal(vegan.sleep_schedule.bed,'22:45')
 const catalog=await run('GET /foods')
+assert.ok(catalog.every(x=>x.id.startsWith('kerala-v2-')))
 for(const d of vegan.days){
  assert.ok(d.workout.length<=2)
  for (const m of Object.values(d.meals)){

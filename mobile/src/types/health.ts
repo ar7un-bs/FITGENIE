@@ -71,15 +71,12 @@ export interface ExerciseItem {
 export interface ScannedFoodPreset {
   id: string;
   name: string;
-  barcode: string;
   serving: string;
   calories: number;
   proteinG: number;
   carbsG: number;
   fatG: number;
-  healthScore: number;
   confidence: string;
-  tags: string[];
 }
 
 export interface PostureAssessment {

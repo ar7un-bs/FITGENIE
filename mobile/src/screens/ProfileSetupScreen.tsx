@@ -23,6 +23,8 @@ import {
 import { RADIUS, SPACING } from '../theme/colors';
 import { WHEEL_ITEM_HEIGHT, WheelOption, WheelPicker } from '../components/WheelPicker';
 import { AnimatedThemeBackground } from '../components/AnimatedThemeBackground';
+import { MealWeek } from '../components/MealWeek';
+import { savedWeek } from '../services/recipeWeek';
 import { ThemeToggleButton } from '../components/ThemeToggleButton';
 import { useAppContext } from '../context/AppContext';
 import {
@@ -140,8 +142,8 @@ export function ProfileSetupScreen({ navigation, route }: Props) {
   const [step, setStep] = useState(0);
   const [restrictions, setRestrictions] = useState(profile.restrictions.join(', '));
   const [days, setDays] = useState(profile.availableDays);
-  const [consent, setConsent] = useState(profile.aiConsent);
-  const [planAI, setPlanAI] = useState(profile.dietaryPrefs?.plan_ai === true);
+  const consent = profile.aiConsent;
+  const planAI = profile.dietaryPrefs?.plan_ai === true;
   const [wake, setWake] = useState(String(profile.dietaryPrefs?.wake_time ?? '07:00'));
   const [minutes, setMinutes] = useState(Number(profile.dietaryPrefs?.workout_minutes ?? 30));
   const [generalOnly, setGeneralOnly] = useState(profile.safetyFlags.length > 0);
@@ -381,7 +383,12 @@ export function ProfileSetupScreen({ navigation, route }: Props) {
           });
           await syncAllFromBackend();
           if (metrics.is_eligible && metrics.daily_calorie_target != null) {
-            setDraft(await apiGeneratePlan());
+            const generated = await apiGeneratePlan();
+            if (!savedWeek(generated).length) {
+              setError('The Kerala menu is not ready on the server. Please try again after the update.');
+              return;
+            }
+            setDraft(generated);
             return;
           }
         }
@@ -787,42 +794,7 @@ export function ProfileSetupScreen({ navigation, route }: Props) {
 
           {step === 6 && draft ? (
             <ScrollView key="preview" contentContainerStyle={styles.prefsStage}>
-              <Text style={{ color: theme.textSecondary }}>{draft.explanation}</Text>
-              {draft.plan_json.sleep_schedule && (
-                <Text style={{color:theme.textSecondary}}>
-                  Water {draft.plan_json.days[0]?.water_target_ml} ml · Sleep {draft.plan_json.sleep_schedule.bed} – {draft.plan_json.sleep_schedule.wake}
-                </Text>
-              )}
-              {draft.plan_json.engine && (
-                <Text style={{color:theme.textPrimary,fontWeight:'700'}}>
-                  IFCT + USDA · {draft.plan_json.engine === 'gemini' ? 'Gemini-assisted' : 'Catalogue plan'}
-                </Text>
-              )}
-              {draft.plan_json.days.map((day) => (
-                <View
-                  key={day.day_index}
-                  style={{
-                    backgroundColor: theme.surface,
-                    padding: 16,
-                    borderRadius: 18,
-                    gap: 6,
-                  }}
-                >
-                  <Text style={{ color: theme.textPrimary, fontWeight: '800' }}>
-                    {day.day_name} · {Math.round(day.estimated_calories)} kcal
-                  </Text>
-                  {Object.entries(day.meals).map(([type, meal]) => (
-                    <Text key={type} style={{ color: theme.textSecondary }}>
-                      {type} · {meal.name} ({meal.amount_g} g · {Math.round(meal.calories)} kcal)
-                    </Text>
-                  ))}
-                  <Text style={{ color: theme.textPrimary }}>
-                    {day.is_rest_day
-                      ? 'Rest day'
-                      : day.workout.map((ex) => ex.name).join(' · ')}
-                  </Text>
-                </View>
-              ))}
+              <MealWeek days={savedWeek(draft)} plan={draft} showWorkout />
             </ScrollView>
           ) : step === 6 ? (
             <ScrollView
@@ -991,20 +963,6 @@ export function ProfileSetupScreen({ navigation, route }: Props) {
                   Use general tracking only if you have a medical condition, serious allergy, pregnancy or a restriction on food, fluids or exercise. Ask a qualified professional for a plan.
                 </Text>
                 <Switch value={generalOnly} onValueChange={setGeneralOnly} />
-              </View>
-              {!cloud && !isDemoSession && !generalOnly && age>=18 && gender!=='Other' && (
-                <View style={{ flexDirection:'row', alignItems:'center',gap:12 }}>
-                  <Text style={{flex:1,color:theme.textPrimary}}>
-                    Allow Gemini to help select meals and exercises using my goal, workout level, calculated targets, eligible options and preference scores.
-                  </Text>
-                  <Switch accessibilityLabel="Allow Gemini plan selection" value={planAI} onValueChange={setPlanAI} />
-                </View>
-              )}
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                <Text style={{ flex: 1, color: theme.textPrimary }}>
-                  Allow AI processing of meal photos and workout clips I choose to upload
-                </Text>
-                <Switch value={consent} onValueChange={setConsent} />
               </View>
             </ScrollView>
           ) : null}

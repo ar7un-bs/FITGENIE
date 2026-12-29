@@ -200,9 +200,11 @@ export async function apiLogWorkoutSession(payload: {
 
 export async function apiSearchFoods(search = ""): Promise<BackendFoodItem[]> {
   const q = encodeURIComponent(search.trim());
-  return apiRequest<BackendFoodItem[]>(`/foods?search=${q}`, {
+  const rows = await apiRequest<BackendFoodItem[]>(`/foods?search=${q}`, {
     method: "GET",
   });
+  // Older direct-database installations can also return archived dishes.
+  return rows.filter((food) => food.id.startsWith("kerala-v2-"));
 }
 
 export async function apiFetchMeals(dateStr = todayIsoDate()) {
@@ -214,6 +216,8 @@ export async function apiFetchMeals(dateStr = todayIsoDate()) {
 }
 
 export async function apiLogMeal(mealData: {
+  plan_id?: string;
+  utc_offset_minutes?: number;
   log_date: string;
   meal_type: "breakfast" | "lunch" | "dinner" | "snack";
   request_id: string;
@@ -227,7 +231,7 @@ export async function apiLogMeal(mealData: {
     carbs_g?: number | null;
     fats_g?: number | null;
     source?:
-      "curated" | "usda" | "openfoodfacts" | "user-provided" | "ai-confirmed";
+      "curated" | "openfoodfacts" | "user-provided" | "ai-confirmed";
   }[];
 }) {
   return apiRequest<any>("/meals", {

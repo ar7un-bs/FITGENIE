@@ -6,12 +6,12 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from app.db.models import ExerciseItem, FoodItem
 from app.services.plan_ai import choose, TIPS
-from app.services.preferences import history
+from app.services.preferences import history, rank_portions
 
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 SHARES = dict(breakfast=0.25, lunch=0.35, snack=0.10, dinner=0.30)
 LEVELS = {"beginner": 1, "intermediate": 2, "advanced": 3}
-SOURCE = "IFCT17+USDA-SR"
+SOURCE = "IFCT17-KL2"
 
 
 class Portion(BaseModel):
@@ -143,6 +143,7 @@ def assemble(profile, metrics, options_tuple, scores, adaptation, choices, week)
     used = Counter()
     days = []
     target = metrics.daily_calorie_target
+    fit = rank_portions(pools, target, getattr(metrics, "macro_targets", {}) or {}, SHARES)
     for d, day_name in enumerate(DAYS):
         meals = {}
         for slot, share in SHARES.items():
@@ -157,6 +158,7 @@ def assemble(profile, metrics, options_tuple, scores, adaptation, choices, week)
                     food.id != preferred,
                     -round(scores.get(food.id, 0), 2),
                     -round(protein, 1) if profile.goal_type == "muscle_gain" else 0,
+                    -fit.get((slot, food.id), 0),
                 )
 
             start = (week + 2 * d + (slot == "dinner")) % len(pool)
@@ -232,7 +234,7 @@ def assemble(profile, metrics, options_tuple, scores, adaptation, choices, week)
         constraints_applied=constraints,
         recommendations=[
             TIPS[choices.sleep_tip if choices else "consistent"],
-            "Check portions and ingredient labels before logging.",
+            "Check serving sizes and avoid foods that do not suit you.",
         ],
     ).model_dump()
 
@@ -247,6 +249,11 @@ def build_seven_day_plan(
     exercises,
 ):
     metrics = SimpleNamespace(
+        macro_targets={
+            "protein_g": round(daily_calorie_target * 0.25 / 4),
+            "carbs_g": round(daily_calorie_target * 0.45 / 4),
+            "fats_g": round(daily_calorie_target * 0.3 / 9),
+        } if daily_calorie_target else {},
         daily_calorie_target=daily_calorie_target,
         water_target_ml=water_target_ml,
         sleep_target_hours=sleep_target_hours,

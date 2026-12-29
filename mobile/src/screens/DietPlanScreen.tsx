@@ -1,19 +1,18 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Alert, Linking, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { CompositeNavigationProp, useNavigation } from '@react-navigation/native';
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { MainTabParamList, RootStackParamList } from '../types/navigation';
-import { BackendFoodItem, MealCategory } from '../types/health';
+import { BackendFoodItem, BackendPlan, BackendPlanMeal, MealCategory } from '../types/health';
 import { RADIUS, SPACING } from '../theme/colors';
 import { ScreenContainer } from '../components/ScreenContainer';
 import { RingProgress } from '../components/RingProgress';
 import { useAppContext } from '../context/AppContext';
-import { RecipeDetails } from '../components/RecipeDetails';
-import { SegmentedControl } from '../components/SegmentedControl';
-import { previewWeek, localNames } from '../services/recipeWeek';
-import { apiSearchFoods } from '../services/backendApi';
+import { MealWeek } from '../components/MealWeek';
+import { canLogDay, MealSlot, previewWeek, savedWeek } from '../services/recipeWeek';
+import { ApiError, apiActivatePlan, apiGeneratePlan, apiSearchFoods } from '../services/backendApi';
 
 type DietNavProp = CompositeNavigationProp<
   BottomTabNavigationProp<MainTabParamList, 'DietPlan'>,
@@ -27,6 +26,7 @@ export function DietPlanScreen() {
     isDemoSession,
     profile,
     activePlan,
+    syncAllFromBackend,
     curatedFoods,
     meals,
     toggleMealCompleted,
@@ -34,8 +34,9 @@ export function DietPlanScreen() {
     addCustomMeal,
   } = useAppContext();
 
-  const today = (new Date().getDay() + 6) % 7;
-  const [day, setDay] = useState(today);
+  const [viewingToday, setViewingToday] = useState(true);
+  const [draft, setDraft] = useState<BackendPlan | null>(null);
+  const [saving, setSaving] = useState(false);
   const [grams, setGrams] = useState('150');
   const [showAddForm, setShowAddForm] = useState(false);
   const [mealName, setMealName] = useState('');
@@ -77,17 +78,38 @@ export function DietPlanScreen() {
     };
   }, [meals]);
 
-  const [menu,setMenu] = useState<'Kerala'|'My plan'>('Kerala');
-  const regional = menu === 'Kerala';
-  const preview = regional || isDemoSession || (!!activePlan && !activePlan.plan_json.engine);
-  const planDays = useMemo(() => preview ? previewWeek(profile, regional) : activePlan?.plan_json.days ?? [],
-    [preview, profile, activePlan, regional]);
-  const selected = planDays.find(d=>d.day_index===day);
-  const plannedTodayMeals = (['breakfast', 'lunch', 'snack', 'dinner'] as const)
-    .flatMap(key => selected?.meals[key] ? [{
-      key, category: (key.charAt(0).toUpperCase()+key.slice(1)) as MealCategory,
-      ...selected.meals[key],
-    }] : []);
+  const plan = draft ?? activePlan;
+  const planDays = useMemo(() => isDemoSession ? previewWeek(profile) : savedWeek(plan),
+    [isDemoSession, profile, plan]);
+  const eligible = !!profile.calorieGoal && profile.age >= 18 &&
+    !profile.safetyFlags.length && profile.gender !== 'Other';
+  const canEnter = viewingToday && !draft;
+  useEffect(() => { if (!canEnter) setShowAddForm(false); }, [canEnter]);
+
+  // Accounts with an older plan can review and replace it without re-entering setup.
+  async function refreshPlan() {
+    if (saving) return;
+    setSaving(true);
+    try {
+      if (draft) {
+        await apiActivatePlan(draft.id);
+        await syncAllFromBackend();
+        setDraft(null);
+        setViewingToday(true);
+      } else {
+        const next = await apiGeneratePlan();
+        if (!savedWeek(next).length) {
+          Alert.alert('Update pending', 'The Kerala menu is not ready on the server yet. Please try again later.');
+          return;
+        }
+        setDraft(next);
+      }
+    } catch (error) {
+      Alert.alert('Could not update the plan', error instanceof ApiError ? error.message : 'Check your connection and try again.');
+    } finally {
+      setSaving(false);
+    }
+  }
 
   const calorieProgress = !profile.calorieGoal
     ? 0
@@ -146,22 +168,25 @@ export function DietPlanScreen() {
     }
   };
 
-  const handleLogPlannedMeal = async (pm: (typeof plannedTodayMeals)[number]) => {
-    setLoggingId(pm.key);
+  const handleLogPlannedMeal = async (slot: MealSlot, meal: BackendPlanMeal, day: number) => {
+    if (!canLogDay(day) || !canEnter || loggingId) return;
+    setLoggingId(slot);
     try {
       await addCustomMeal({
-        foodId: preview && !regional ? null : pm.food_id,
-        name: pm.name,
-        category: pm.category,
-        amountG: pm.amount_g,
-        calories: Math.round(pm.calories),
-        proteinG: Math.round(pm.protein_g),
-        carbsG: Math.round(pm.carbs_g),
-        fatG: Math.round(pm.fats_g),
-        source: preview && !regional ? 'user-provided' : 'curated',
+        planId: activePlan?.id,
+        plannedDay: day,
+        foodId: meal.food_id,
+        name: meal.name,
+        category: (slot.charAt(0).toUpperCase() + slot.slice(1)) as MealCategory,
+        amountG: meal.amount_g,
+        calories: Math.round(meal.calories),
+        proteinG: Math.round(meal.protein_g),
+        carbsG: Math.round(meal.carbs_g),
+        fatG: Math.round(meal.fats_g),
+        source: 'curated',
       });
-    } catch {
-      Alert.alert('Meal Log Failed', 'Could not log planned meal.');
+    } catch (error) {
+      Alert.alert('Could not log meal', error instanceof Error ? error.message : 'Please try again.');
     } finally {
       setLoggingId(null);
     }
@@ -170,10 +195,10 @@ export function DietPlanScreen() {
   return (
     <ScreenContainer
       title="Diet Plan"
-      subtitle="Daily calorie budget & macro balance"
+      subtitle="Today’s intake and weekly meals"
       hasFloatingDock
       showThemeToggle
-      rightElement={
+      rightElement={canEnter ? (
         <TouchableOpacity
           style={[styles.scanChip, { backgroundColor: theme.accent }]}
           onPress={() => navigation.navigate('FoodScanner')}
@@ -181,7 +206,7 @@ export function DietPlanScreen() {
           <Ionicons name="scan-outline" size={15} color={theme.onAccent} />
           <Text style={[styles.scanChipText, { color: theme.onAccent }]}>Scan</Text>
         </TouchableOpacity>
-      }
+      ) : undefined}
     >
       <View
         style={[
@@ -230,110 +255,32 @@ export function DietPlanScreen() {
         </View>
       </View>
 
-      <View style={{gap:10,marginBottom:18}}>
-        <SegmentedControl options={['Kerala','My plan'] as const} value={menu} onChange={setMenu}/>
-        {regional && <Text style={{color:theme.textSecondary,lineHeight:19}}>
-          {isDemoSession ? 'Sample Kerala week.' : 'Kerala suggestions use your calorie goal. Logging saves a meal for today without replacing your saved plan.'}
-        </Text>}
-      </View>
-      {preview && !plannedTodayMeals.length && <Text style={{color:theme.textSecondary,marginBottom:18}}>
-        No matching week for these settings. Check your profile or use manual tracking. Keep your food exclusions.
-      </Text>}
-      {plannedTodayMeals.length > 0 ? (
-        <View style={styles.planSection}>
-          <Text style={[styles.sectionTitle, { color: theme.textPrimary }]}>
-            {day === today ? 'Recommended Today' : 'Weekly meal plan'}
+      {planDays.length > 0 ? (
+        <MealWeek key={plan?.id ?? 'demo'} days={planDays} plan={plan}
+          logging={loggingId} onChangeDay={setViewingToday}
+          showWorkout={!!draft} onLog={draft ? undefined : handleLogPlannedMeal} />
+      ) : (
+        <Text style={{ color: theme.textSecondary, lineHeight: 20, marginBottom: 16 }}>
+          {!eligible ? 'General tracking is on. You can record today’s meals below.'
+            : isDemoSession ? 'No matching week for these exclusions. Keep your restrictions and use manual tracking.'
+            : 'Preview a Kerala week using your saved preferences. Your previous meal logs will stay available.'}
+        </Text>
+      )}
+      {!isDemoSession && eligible && (!planDays.length || draft) && (
+        <TouchableOpacity accessibilityRole="button" disabled={saving} onPress={refreshPlan}
+          style={{ backgroundColor: theme.accent, padding: 15, borderRadius: 18, marginBottom: 18 }}>
+          <Text style={{ color: theme.onAccent, fontWeight: '800', textAlign: 'center' }}>
+            {saving ? 'Please wait…' : draft ? 'Activate plan' : 'Preview Kerala plan'}
           </Text>
-          <View style={{ flexDirection: 'row', gap: 4, marginVertical: 10 }}>
-            {planDays.map((d) => (
-              <TouchableOpacity
-                key={d.day_index}
-                onPress={() => setDay(d.day_index)}
-                style={{
-                  flex: 1,
-                  paddingVertical: 10,
-                  borderRadius: 14,
-                  backgroundColor: day === d.day_index ? theme.accent : theme.surface,
-                }}
-              >
-                <Text
-                  style={{
-                    textAlign: 'center',
-                    fontWeight: '700',
-                    fontSize: 12,
-                    color: day === d.day_index ? theme.onAccent : theme.textPrimary,
-                  }}
-                >
-                  {d.day_name.slice(0, 3)}
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-          {preview && !regional && <Text style={{color:theme.textSecondary,lineHeight:19}}>
-            {isDemoSession ? 'Sample menu using the demo calorie goal.' : 'Local meal preview. Your saved plan uses the earlier catalogue.'}
-          </Text>}
-          {selected && selected.daily_protein != null && (
-            <View style={{backgroundColor:theme.surfaceAlt,borderRadius:16,padding:14,gap:5}}>
-              <Text style={{fontWeight:'800',color:theme.textPrimary}}>
-                {selected.day_name} · {Math.round(selected.estimated_calories)} kcal
-              </Text>
-              <Text style={{color:theme.textSecondary,fontSize:13,lineHeight:19}}>
-                Protein {Math.round(selected.daily_protein)} g · Carbs {Math.round(selected.daily_carbs ?? 0)} g · Fat {Math.round(selected.daily_fats ?? 0)} g
-              </Text>
-              <Text style={{color:theme.textSecondary,fontSize:12}}>Recipe estimates from IFCT 2017 and USDA</Text>
-            </View>
-          )}
-          {regional && <Text style={{color:theme.textSecondary,fontSize:12,lineHeight:18}}>
-            Adapted from <Text accessibilityRole="link" style={{textDecorationLine:'underline'}} onPress={()=>Linking.openURL('https://huggingface.co/datasets/Fathi7ma/kerala-recipes')}>Fathi7ma / Kerala Recipes</Text> (<Text accessibilityRole="link" style={{textDecorationLine:'underline'}} onPress={()=>Linking.openURL('https://creativecommons.org/licenses/by/4.0/')}>CC BY 4.0</Text>). Portions and ingredients vary. Check all ingredients, oils and seasonings for allergies.
-          </Text>}
-          {day !== today && (
-            <Text style={{ color: theme.textSecondary }}>
-              Logging a meal adds it to today’s intake.
-            </Text>
-          )}
-          <View style={styles.mealsList}>
-            {plannedTodayMeals.map((pm) => (
-              <View
-                key={pm.key}
-                style={[
-                  styles.planCard,
-                  {
-                    backgroundColor: theme.surface,
-                    borderColor: theme.border,
-                  },
-                ]}
-              >
-                <View style={styles.mealInfo}>
-                  <Text style={[styles.mealCat, { color: theme.textSecondary }]}>
-                    {pm.category} • {Math.round(pm.amount_g)}g
-                  </Text>
-                  <Text style={[styles.mealName, { color: theme.textPrimary }]}>
-                    {pm.name}
-                  </Text>
-                  {localNames.has(pm.food_id) && <Text style={{color:theme.textSecondary,fontSize:13,lineHeight:21}}>{localNames.get(pm.food_id)}</Text>}
-                  <Text style={[styles.mealMacros, { color: theme.textSecondary }]}>
-                    {Math.round(pm.calories)} kcal • P {Math.round(pm.protein_g)}g • C{' '}
-                    {Math.round(pm.carbs_g)}g • F {Math.round(pm.fats_g)}g
-                  </Text>
-                  <RecipeDetails key={pm.food_id} meal={pm} />
-                </View>
-                <TouchableOpacity
-                  style={[styles.logPlanBtn, { backgroundColor: theme.accent }]}
-                  onPress={() => handleLogPlannedMeal(pm)}
-                  disabled={loggingId === pm.key}
-                >
-                  <Text style={[styles.logPlanText, { color: theme.onAccent }]}>
-                    {loggingId === pm.key ? '...' : 'Log'}
-                  </Text>
-                </TouchableOpacity>
-              </View>
-            ))}
-          </View>
-        </View>
-      ) : null}
+        </TouchableOpacity>
+      )}
+      {draft && <TouchableOpacity disabled={saving} onPress={() => { setDraft(null); setViewingToday(true); }}>
+        <Text style={{ textAlign: 'center', marginBottom: 20, color: theme.textSecondary }}>Cancel preview</Text>
+      </TouchableOpacity>}
 
+      {canEnter && <>
       <View style={styles.sectionHeader}>
-        <Text style={[styles.sectionTitle, { color: theme.textPrimary }]}>Logged Meals</Text>
+        <Text style={[styles.sectionTitle, { color: theme.textPrimary }]}>Logged today</Text>
         <TouchableOpacity
           style={[styles.addBtn, { backgroundColor: theme.contrastBg }]}
           onPress={() => setShowAddForm((prev) => !prev)}
@@ -386,7 +333,7 @@ export function DietPlanScreen() {
               <TextInput
                 value={foodQuery}
                 onChangeText={setFoodQuery}
-                placeholder="Search meals (idli, paneer, chicken…)"
+                placeholder="Search idli, banana, chicken…"
                 placeholderTextColor={theme.textMuted}
                 style={[
                   styles.input,
@@ -434,7 +381,7 @@ export function DietPlanScreen() {
                     </Text>
                     <Text style={[styles.foodResultMeta, { color: theme.textSecondary }]}>
                       {Math.round(f.calories_per_ref)} kcal / {f.reference_grams}g • P{' '}
-                      {f.protein_g}g · {f.source === 'IFCT17+USDA-SR' ? 'IFCT + USDA' : f.source}
+                      {f.protein_g}g
                     </Text>
                   </View>
                   <Text style={[styles.addFoodTag, { color: theme.accent }]}>
@@ -452,7 +399,7 @@ export function DietPlanScreen() {
           <TextInput
             value={mealName}
             onChangeText={setMealName}
-            placeholder="Meal name (e.g. Tuna Wrap)"
+            placeholder="Meal name (e.g. Puttu)"
             placeholderTextColor={theme.textMuted}
             style={[
               styles.input,
@@ -594,6 +541,7 @@ export function DietPlanScreen() {
           ))
         )}
       </View>
+      </>}
     </ScreenContainer>
   );
 }
@@ -683,28 +631,6 @@ const styles = StyleSheet.create({
   fill: {
     height: '100%',
     borderRadius: 3,
-  },
-  planSection: {
-    marginBottom: SPACING.xl,
-    gap: SPACING.sm,
-  },
-  planCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    borderWidth: 1,
-    borderRadius: RADIUS.lg,
-    padding: SPACING.md,
-    gap: SPACING.md,
-  },
-  logPlanBtn: {
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: RADIUS.pill,
-  },
-  logPlanText: {
-    fontSize: 12,
-    fontWeight: '800',
   },
   sectionHeader: {
     flexDirection: 'row',

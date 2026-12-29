@@ -44,7 +44,7 @@ const storage = {
 function create(persist: boolean) {
   if (!url || !key)
     throw Error(
-      "Add your Supabase URL and publishable key to mobile/.env, then restart Expo.",
+      "The sign-in service is not configured. Please contact the project team.",
     );
   return createClient(url, key, {
     auth: {

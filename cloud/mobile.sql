@@ -61,7 +61,7 @@ begin
  select to_jsonb(t)||jsonb_build_object('is_eligible',p.is_eligible) into doc from public.metric_snapshots t where user_id=uid order by recorded_at desc limit 1;
  return doc;
  elsif route='GET /foods' then
- return (select coalesce(jsonb_agg(t order by name),'[]') from public.foods t where strpos(lower(name),lower(coalesce(b->>'search','')))>0);
+ return (select coalesce(jsonb_agg(t order by name),'[]') from public.foods t where t.source='IFCT17-KL2' and strpos(lower(name),lower(coalesce(b->>'search','')))>0);
  elsif route='GET /plans/active' then
  return (select to_jsonb(t) from public.recommendations t where user_id=uid and status='active' order by version desc limit 1);
  elsif route='POST /plans/generate' then
@@ -89,6 +89,20 @@ begin
  return (select jsonb_build_object('date',day_date,'daily_calories',coalesce(sum(total_calories),0),'meals',coalesce(jsonb_agg(to_jsonb(t)||jsonb_build_object('items',(select jsonb_agg(i) from public.meal_items i where i.meal_id=t.id)) order by created_at),'[]')) from public.meal_logs t where user_id=uid and log_date=day_date);
  elsif route='DELETE /meals' then delete from public.meal_logs where user_id=uid and id=b->>'id'; return '{}'::jsonb;
  elsif route='POST /meals' then
+ if b->>'plan_id' is not null then
+   if abs(coalesce((b->>'utc_offset_minutes')::int,0))>840
+      or (b->>'log_date')::date is distinct from
+        ((now() at time zone 'UTC') + coalesce((b->>'utc_offset_minutes')::int,0)*interval '1 minute')::date
+      then raise exception 'Only today''s plan can be logged'; end if;
+   select d->'meals'->(b->>'meal_type') into doc from public.recommendations r,
+      jsonb_array_elements(r.plan_json->'days') d
+      where r.user_id=uid and r.id=b->>'plan_id' and r.status='active'
+      and (d->>'day_index')::int=extract(isodow from (b->>'log_date')::date)-1;
+   if doc is null or jsonb_array_length(b->'items')<>1
+      or doc->>'food_id' is distinct from b->'items'->0->>'food_id'
+      or (doc->>'amount_g')::numeric is distinct from (b->'items'->0->>'amount')::numeric
+      then raise exception 'Refresh today''s meals before logging'; end if;
+ end if;
  if coalesce(jsonb_array_length(b->'items'),0) not between 1 and 40 then raise exception 'Invalid meal'; end if;
  insert into public.meal_logs values(row_id,uid,(b->>'log_date')::date,b->>'meal_type',b->>'request_id',0,'{}',true,now()) on conflict do nothing;
  if not found then return (select to_jsonb(t) from public.meal_logs t where user_id=uid and request_id=b->>'request_id'); end if;

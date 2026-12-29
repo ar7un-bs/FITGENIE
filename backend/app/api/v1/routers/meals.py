@@ -1,11 +1,12 @@
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.api.deps import get_current_user
-from app.db.models import FoodItem, MealLog, MealLogItem, User
+from app.db.models import FoodItem, MealLog, MealLogItem, Recommendation, User
+from app.services.planner import SOURCE
 from app.db.session import get_db
 from app.schemas.all import MealCreateRequest, MealItemInput, MealUpdateRequest
 
@@ -81,7 +82,7 @@ async def search_foods(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    stmt = select(FoodItem)
+    stmt = select(FoodItem).where(FoodItem.source == SOURCE)
     if search.strip():
         stmt = stmt.where(FoodItem.name.ilike(f"%{search.strip()}%"))
     foods = (await db.execute(stmt.order_by(FoodItem.source, FoodItem.name).limit(100))).scalars().all()
@@ -118,6 +119,24 @@ async def create_meal(
     ).scalar_one_or_none()
     if existing is not None:
         return _serialize_meal(existing)
+
+    if payload.plan_id is not None:
+        local_now = datetime.now(timezone(timedelta(minutes=payload.utc_offset_minutes)))
+        if payload.log_date != local_now.date():
+            raise HTTPException(422, "Only today's plan can be logged.")
+        plan = await db.scalar(select(Recommendation).where(
+            Recommendation.id == payload.plan_id,
+            Recommendation.user_id == user.id,
+            Recommendation.status == "active",
+        ))
+        days = plan.plan_json.get("days", []) if plan else []
+        day = next((d for d in days if d["day_index"] == payload.log_date.weekday()), {})
+        meal = day.get("meals", {}).get(payload.meal_type)
+        if (not meal or len(payload.items) != 1
+                or payload.items[0].food_id != meal["food_id"]
+                or payload.items[0].amount != meal["amount_g"]
+                or payload.items[0].unit != "g"):
+            raise HTTPException(409, "Plan changed. Refresh today's meals before logging.")
 
     resolved_items = [await _resolve_meal_item(it, db) for it in payload.items]
     total_cal = round(sum(i.calories for i in resolved_items), 1)

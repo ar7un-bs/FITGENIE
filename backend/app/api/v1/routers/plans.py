@@ -56,11 +56,11 @@ async def generate_plan(
         )
     ).scalar_one()
 
-    explanation = "Portions use IFCT and USDA recipe estimates. "
+    explanation = "Your Kerala week includes a fruit snack each day. "
     if plan_json["engine"] == "gemini":
         explanation += "Gemini helped select meals and exercises."
     else:
-        explanation += "Selected locally using your profile and equipment."
+        explanation += "Meal portions and workouts reflect your profile."
     if plan_json["adaptation"]:
         explanation += " Adapted using " + " and ".join(plan_json["adaptation"]) + "."
 

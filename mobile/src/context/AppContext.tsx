@@ -1,13 +1,15 @@
+import { canLogDay } from "../services/recipeWeek";
 import { getLocalAvatarUri } from "../services/localAvatar";
 import React, {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
-import { Animated, Easing, useColorScheme } from "react-native";
+import { Animated, AppState, Easing, useColorScheme } from "react-native";
 import {
   DEFAULT_USER_PROFILE,
   INITIAL_EXERCISES,
@@ -88,6 +90,8 @@ interface AppContextValue {
   toggleMealCompleted: (id: string) => void;
   deleteMealEntry: (id: string) => Promise<void>;
   addCustomMeal: (meal: {
+    planId?: string;
+    plannedDay?: number;
     foodId?: string | null;
     name: string;
     category: MealCategory;
@@ -363,6 +367,34 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  // Drop yesterday's totals when the app stays open or resumes after midnight.
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    let date = todayIsoDate();
+    let needsRefresh = false;
+    function rollover() {
+      const next = todayIsoDate();
+      if (date === next) {
+        if (needsRefresh) {
+          needsRefresh = false;
+          loadAccount().catch(() => { needsRefresh = true; });
+        }
+        return;
+      }
+      date = next;
+      setMeals([]);
+      setWaterLog([]);
+      setWaterMl(0);
+      setSleepHours(0);
+      if (!isDemoSession) loadAccount().catch(() => { needsRefresh = true; });
+    }
+    const timer = setInterval(rollover, 15000);
+    const sub = AppState.addEventListener("change", state => {
+      if (state === "active") rollover();
+    });
+    return () => { clearInterval(timer); sub.remove(); };
+  }, [isAuthenticated, isDemoSession, loadAccount]);
+
   const syncAllFromBackend = useCallback(async () => {
     await loadAccount();
   }, [loadAccount]);
@@ -513,17 +545,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   );
 
   const addCustomMeal = useCallback(
-    async (meal: {
-      foodId?: string | null;
-      name: string;
-      category: MealCategory;
-      amountG?: number;
-      calories: number;
-      proteinG: number;
-      carbsG: number;
-      fatG: number;
-      source?: "curated" | "user-provided" | "ai-confirmed";
-    }) => {
+    async (meal: Parameters<AppContextValue["addCustomMeal"]>[0]) => {
+      if (meal.plannedDay !== undefined && !canLogDay(meal.plannedDay)) {
+        throw new Error("Only today’s plan can be logged.");
+      }
       if (isDemoSession) {
         const next: MealItem = {
           id: `m-${Date.now()}`,
@@ -543,6 +568,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
 
       const saved = await apiLogMeal({
+        plan_id: meal.planId,
+        utc_offset_minutes: -new Date().getTimezoneOffset(),
         log_date: todayIsoDate(),
         meal_type: meal.category.toLowerCase() as
           "breakfast" | "lunch" | "dinner" | "snack",

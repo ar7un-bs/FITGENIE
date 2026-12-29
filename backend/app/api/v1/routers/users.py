@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, status
+from pydantic import BaseModel, StrictBool
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -46,6 +47,27 @@ async def get_me(
         if profile
         else None,
     }
+
+
+class AiPermissions(BaseModel):
+    plan_ai: StrictBool
+    ai_consent: StrictBool
+
+
+@router.patch("/users/ai-permissions")
+async def update_ai_permissions(
+    permissions: AiPermissions,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Change consent without resetting metrics, menus or workout progress."""
+    profile = await db.scalar(select(UserProfile).where(UserProfile.user_id == user.id))
+    if profile is None:
+        raise HTTPException(404, "Complete your profile first.")
+    profile.ai_consent = permissions.ai_consent
+    profile.dietary_prefs = {**(profile.dietary_prefs or {}), "plan_ai": permissions.plan_ai}
+    await db.commit()
+    return permissions
 
 
 @router.put("/users/profile", response_model=MetricsSummaryResponse)

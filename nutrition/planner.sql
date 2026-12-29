@@ -17,12 +17,12 @@ begin
    minutes:=(p.dietary_prefs->>'workout_minutes')::int;
  end if;
  for requested in select lower(trim(value)) from jsonb_array_elements_text(p.restrictions) loop
-   if requested<>'' and not exists(select from public.foods t where t.source='IFCT17+USDA-SR'
+   if requested<>'' and not exists(select from public.foods t where t.source='IFCT17-KL2'
      and (strpos(lower(t.name),requested)>0 or exists(select from jsonb_array_elements_text(t.allergen_tags) a where strpos(a,requested)>0))) then
      raise exception 'An exclusion was not recognised. Use individual ingredient names or manual tracking.';
    end if;
  end loop;
- select array_agg(t) into allowed from public.foods t where t.source='IFCT17+USDA-SR'
+ select array_agg(t) into allowed from public.foods t where t.source='IFCT17-KL2'
    and t.diet_tags ? pref and not exists (
      select from jsonb_array_elements_text(p.restrictions) x where trim(x)<>''
      and (strpos(lower(t.name),lower(trim(x)))>0 or exists (
@@ -67,7 +67,7 @@ begin
  return jsonb_build_object('days',days,'engine','catalogue','daily_calories',m.daily_calorie_target,
    'daily_water_ml',m.water_target_ml,'sleep_duration',m.sleep_target_hours,
    'sleep_schedule',jsonb_build_object('wake',wake,'bed',to_char(wake::time-m.sleep_target_hours*interval '1 hour','HH24:MI')),
-   'recommendations',jsonb_build_array('Keep a consistent wake time.','Review ingredients and serving sizes before logging.'),
+   'recommendations',jsonb_build_array('Keep a consistent wake time.','Check your serving size before logging.'),
    'constraints_applied',jsonb_build_object('diet_type',pref,'equipment',p.equipment,'exclusions',p.restrictions,'workout_minutes',minutes));
 end $$;
 revoke all on function fit_private.planner(public.user_profiles,public.metric_snapshots) from public,anon,authenticated;
