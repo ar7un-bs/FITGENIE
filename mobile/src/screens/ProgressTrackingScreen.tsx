@@ -276,7 +276,7 @@ export function ProgressTrackingScreen() {
       >
         <View style={styles.reviewHeader}>
           <View style={styles.reviewTitleRow}>
-            <Ionicons name="analytics-outline" size={18} color={theme.accent} />
+            <Ionicons name="analytics-outline" size={18} color={theme.accentInk} />
             <Text style={[styles.reviewTitle, { color: theme.textPrimary }]}>
               Weekly Plan Review
             </Text>
@@ -298,7 +298,7 @@ export function ProgressTrackingScreen() {
           </Text>
         ) : review ? (
           <View style={styles.reviewBody}>
-            <Text style={[styles.reviewStatus, { color: theme.accent }]}>
+            <Text style={[styles.reviewStatus, { color: theme.accentInk }]}>
               Status: {review.decision.replace('_', ' ').toUpperCase()}
             </Text>
             <Text style={[styles.reviewText, { color: theme.textSecondary }]}>

@@ -12,19 +12,21 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { RootStackParamList } from '../types/navigation';
 import { useAppContext } from '../context/AppContext';
-import { BrandMark } from '../components/BrandMark';
+import { LandingMark } from '../components/LaunchIntro';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Splash'>;
 export function SplashScreen({ navigation }: Props) {
-  const { startDemo } = useAppContext();
+  const { startDemo, theme } = useAppContext();
   const { height, width } = useWindowDimensions();
+  const dark = theme.mode === 'dark';
   const size = Math.min(42, width * 0.096, height * 0.048);
   return (
-    <View style={{ flex: 1, backgroundColor: '#DCF1E7', alignItems: 'center' }}>
+    <View style={{ flex: 1, backgroundColor: theme.bg, alignItems: 'center' }}>
       <View style={{ width: '100%', maxWidth: 560, flex: 1 }}>
         <ImageBackground
           source={require('../../assets/studio/welcome.jpg')}
           resizeMode="cover"
+          imageStyle={{ filter: 'grayscale(100%)' }}
           style={{
             position: 'absolute',
             top: 0,
@@ -33,24 +35,47 @@ export function SplashScreen({ navigation }: Props) {
           }}
         >
           <LinearGradient
-            colors={['#DCF1E700', '#DCF1E7']}
-            style={{ position: 'absolute', bottom: 0, height: '18%', width: '100%' }}
+            colors={
+              dark
+                ? ['#121212D9', '#12121266', '#12121200', theme.bg]
+                : ['#FFFFFF44', '#FFFFFF00', '#FFFFFF00', theme.bg]
+            }
+            locations={[0, 0.46, 0.75, 1]}
+            style={{ position: 'absolute', bottom: 0, height: '100%', width: '100%' }}
           />
         </ImageBackground>
         <SafeAreaView style={{ flex: 1, justifyContent: 'space-between', paddingHorizontal: 25 }}>
           <View style={{ marginTop: 20, gap: height > 700 ? 34 : 15 }}>
-            <BrandMark size={38} color="#086853" />
+            <View
+              style={{
+                backgroundColor: theme.accent,
+                width: 50,
+                height: 50,
+                borderRadius: 17,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <LandingMark size={31} color={theme.onAccent} />
+            </View>
             <Text
               style={{
                 fontSize: size,
                 lineHeight: size * 1.11,
                 letterSpacing: -1.5,
                 fontWeight: '700',
-                color: '#12392F',
+                color: theme.textPrimary,
               }}
             >
               Move well.{'\n'}Eat well.{'\n'}
-              <Text style={{ color: '#08755F' }}>Feel good.</Text>
+              <Text
+                style={{
+                  color: dark ? theme.accent : theme.onAccent,
+                  backgroundColor: dark ? 'transparent' : theme.accent,
+                }}
+              >
+                Feel good.
+              </Text>
             </Text>
           </View>
           <View style={{ marginBottom: 10, alignItems: 'center', width: '100%' }}>
@@ -58,7 +83,7 @@ export function SplashScreen({ navigation }: Props) {
               accessibilityRole="button"
               onPress={() => navigation.replace('Auth', { initialMode: 'register' })}
               style={{
-                backgroundColor: '#097963',
+                backgroundColor: theme.accent,
                 width: '100%',
                 height: 54,
                 borderRadius: 27,
@@ -66,7 +91,7 @@ export function SplashScreen({ navigation }: Props) {
                 justifyContent: 'center',
               }}
             >
-              <Text style={{ fontSize: 16, color: '#FFFFFF', fontWeight: '700' }}>
+              <Text style={{ fontSize: 16, color: theme.onAccent, fontWeight: '700' }}>
                 Create Account
               </Text>
             </TouchableOpacity>
@@ -74,7 +99,7 @@ export function SplashScreen({ navigation }: Props) {
               onPress={() => navigation.replace('Auth', { initialMode: 'login' })}
               style={styles.link}
             >
-              <Text style={{ color: '#28493D' }}>
+              <Text style={{ color: theme.textSecondary }}>
                 Already have an account? <Text style={{ fontWeight: '700' }}>Log in</Text>
               </Text>
             </TouchableOpacity>
@@ -86,7 +111,7 @@ export function SplashScreen({ navigation }: Props) {
                 navigation.replace('ProfileSetup', { isEditing: false });
               }}
             >
-              <Text style={{ fontSize: 13, color: '#295E50', fontWeight: '600' }}>
+              <Text style={{ fontSize: 13, color: theme.textPrimary, fontWeight: '600' }}>
                 Quick Demo · No email needed
               </Text>
             </TouchableOpacity>

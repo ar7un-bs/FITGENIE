@@ -16,6 +16,7 @@ export interface ThemePalette {
   textMuted: string;
 
   accent: string;
+  accentInk: string;
   accentDeep: string;
   accentSoft: string;
   onAccent: string;
@@ -35,68 +36,70 @@ export interface ThemePalette {
 
 export const DARK_THEME: ThemePalette = {
   mode: 'dark',
-  bg: '#102322',
-  bgGradientTop: '#123531',
-  bgGradientBottom: '#282525',
-  bgElevated: '#203534',
-  surface: '#203534',
-  surfaceAlt: '#2A4542',
-  border: '#FFFFFF14',
-  borderLight: '#FFFFFF23',
+  bg: '#121212',
+  bgGradientTop: '#1E1E1E',
+  bgGradientBottom: '#0A0A0A',
+  bgElevated: '#1A1A1A',
+  surface: '#1C1C1E',
+  surfaceAlt: '#2C2C2E',
+  border: 'rgba(255, 234, 0, 0.25)',
+  borderLight: '#3A3A3C',
 
-  textPrimary: '#F1FBF7',
-  textSecondary: '#C0D3D0',
-  textMuted: '#A3BBB6',
+  textPrimary: '#FFFFFF',
+  textSecondary: '#9CA3AF',
+  textMuted: '#9CA3AF',
 
-  accent: '#6ADCC2',
-  accentDeep: '#43BDA6',
-  accentSoft: '#284F47',
-  onAccent: '#092A23',
+  accent: '#FFEA00', // Vibrant electric yellow
+  accentInk: '#FFEA00',
+  accentDeep: '#CCBC00',
+  accentSoft: 'rgba(255, 234, 0, 0.15)',
+  onAccent: '#121212',
 
-  contrastBg: '#E9F9F2',
-  onContrast: '#102522',
+  contrastBg: '#FFFFFF',
+  onContrast: '#121212',
 
-  dockBg: '#1A302F',
-  dockActiveBg: '#2C514C',
-  dockActiveIcon: '#85E7CB',
-  dockInactiveIcon: '#B1C8C5',
+  dockBg: 'rgba(28, 28, 30, 0.94)',
+  dockActiveBg: '#FFEA00',
+  dockActiveIcon: '#121212',
+  dockInactiveIcon: '#A1A1AA',
 
-  barMuted: '#456661',
-  danger: '#FF9787',
-  dangerSoft: '#532E2D',
+  barMuted: '#3A3A3C',
+  danger: '#EF4444',
+  dangerSoft: 'rgba(239, 68, 68, 0.16)',
 };
 
 export const LIGHT_THEME: ThemePalette = {
   mode: 'light',
-  bg: '#F7F6EA',
-  bgGradientTop: '#D4F2E9',
-  bgGradientBottom: '#FFDDCA',
-  bgElevated: '#FFFDF9',
-  surface: '#FFFFFFCC',
-  surfaceAlt: '#EDF5F1',
-  border: '#FFFFFFB8',
-  borderLight: '#143D351C',
+  bg: '#F9FAFB',
+  bgGradientTop: '#F3F4F6',
+  bgGradientBottom: '#FFFFFF',
+  bgElevated: '#FFFFFF',
+  surface: '#FFFFFF',
+  surfaceAlt: '#F3F4F6',
+  border: 'rgba(255, 234, 0, 0.35)',
+  borderLight: '#E5E7EB',
 
-  textPrimary: '#142F2C',
-  textSecondary: '#45625D',
-  textMuted: '#57736F',
+  textPrimary: '#111827',
+  textSecondary: '#4B5563',
+  textMuted: '#616C7B',
 
-  accent: '#097963',
-  accentDeep: '#056454',
-  accentSoft: '#D7F4E9',
-  onAccent: '#FFFFFF',
+  accent: '#FFEA00', // Vibrant electric yellow in light mode as well
+  accentInk: '#554900',
+  accentDeep: '#CCBC00',
+  accentSoft: 'rgba(255, 234, 0, 0.2)',
+  onAccent: '#111827',
 
-  contrastBg: '#173D36',
+  contrastBg: '#111827',
   onContrast: '#FFFFFF',
 
-  dockBg: '#FFFCF7',
-  dockActiveBg: '#D9F4EB',
-  dockActiveIcon: '#056F5B',
-  dockInactiveIcon: '#526963',
+  dockBg: 'rgba(255, 255, 255, 0.94)',
+  dockActiveBg: '#FFEA00',
+  dockActiveIcon: '#111827',
+  dockInactiveIcon: '#606876',
 
-  barMuted: '#C9DED7',
-  danger: '#B5372F',
-  dangerSoft: '#FCE3DD',
+  barMuted: '#E5E7EB',
+  danger: '#EF4444',
+  dangerSoft: 'rgba(239, 68, 68, 0.12)',
 };
 
 export const SPACING = {

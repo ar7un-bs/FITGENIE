@@ -25,7 +25,7 @@
         "CAMERA"
       ],
       "package": "com.gecidukki.fitnessai.sync",
-      "versionCode": 4
+      "versionCode": 7
     },
     "web": {
       "favicon": "./assets/favicon.png"

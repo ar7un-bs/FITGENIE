@@ -23,7 +23,6 @@ export function AnimatedThemeBackground({
         style={[StyleSheet.absoluteFill, { opacity: lightOpacity }]}
       >
         <LinearGradient
-          start={{x:0,y:0}} end={{x:1,y:0.8}}
           colors={[
             LIGHT_THEME.bgGradientTop,
             LIGHT_THEME.bg,
@@ -38,7 +37,6 @@ export function AnimatedThemeBackground({
         style={[StyleSheet.absoluteFill, { opacity: themeAnim, overflow: 'hidden' }]}
       >
         <LinearGradient
-          start={{x:0,y:0}} end={{x:1,y:0.8}}
           colors={[
             DARK_THEME.bgGradientTop,
             DARK_THEME.bg,
@@ -46,7 +44,7 @@ export function AnimatedThemeBackground({
           ]}
           style={StyleSheet.absoluteFill}
         />
-        {/* Ambient tint */}
+        {/* Electric Yellow Atmospheric Glow Orbs */}
         <View style={styles.topGlowOrb} />
         <View style={styles.centerGlowOrb} />
       </Animated.View>
@@ -67,7 +65,7 @@ const styles = StyleSheet.create({
     width: 320,
     height: 320,
     borderRadius: 160,
-    backgroundColor: 'rgba(35, 170, 134, 0.09)',
+    backgroundColor: 'rgba(255, 234, 0, 0.12)',
   },
   centerGlowOrb: {
     position: 'absolute',
@@ -76,6 +74,6 @@ const styles = StyleSheet.create({
     width: 300,
     height: 300,
     borderRadius: 150,
-    backgroundColor: 'rgba(250, 153, 111, 0.06)',
+    backgroundColor: 'rgba(250, 204, 21, 0.09)',
   },
 });

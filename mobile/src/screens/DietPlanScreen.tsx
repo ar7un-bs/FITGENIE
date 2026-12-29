@@ -259,14 +259,14 @@ export function DietPlanScreen() {
             style={{
               height: 8,
               borderRadius: 5,
-              backgroundColor: theme.mode === 'light' ? '#F7E3D7' : theme.surfaceAlt,
+              backgroundColor: theme.surfaceAlt,
             }}
           >
             <View
               style={{
                 height: 8,
                 borderRadius: 5,
-                backgroundColor: '#E98460',
+                backgroundColor: theme.accent,
                 width: `${100 * calorieProgress}%`,
               }}
             />
@@ -450,7 +450,7 @@ export function DietPlanScreen() {
                           {f.protein_g}g
                         </Text>
                       </View>
-                      <Text style={[styles.addFoodTag, { color: theme.accent }]}>
+                      <Text style={[styles.addFoodTag, { color: theme.accentInk }]}>
                         {loggingId === f.id ? '...' : '+ Add'}
                       </Text>
                     </TouchableOpacity>

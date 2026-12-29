@@ -22,7 +22,7 @@ import {
 import { RADIUS, SPACING } from '../theme/colors';
 import { WHEEL_ITEM_HEIGHT, WheelOption, WheelPicker } from '../components/WheelPicker';
 import { AnimatedThemeBackground } from '../components/AnimatedThemeBackground';
-import { BrandMark } from '../components/BrandMark';
+import { LandingMark } from '../components/LaunchIntro';
 import { ensureWeek } from '../services/defaultWeek';
 import { ThemeToggleButton } from '../components/ThemeToggleButton';
 import { useAppContext } from '../context/AppContext';
@@ -474,7 +474,7 @@ export function ProfileSetupScreen({ navigation, route }: Props) {
         <View style={styles.questionHeader}>
           <View style={styles.badgeRow}>
             <View style={[styles.brandBadge, { backgroundColor: theme.accent }]}>
-              <BrandMark size={15} color={theme.onAccent} />
+              <LandingMark size={15} color={theme.onAccent} />
             </View>
             <Text style={[styles.badgeLabel, { color: theme.textSecondary }]}>
               {stepBadges[step]}

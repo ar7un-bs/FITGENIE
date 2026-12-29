@@ -1,12 +1,12 @@
 import React from 'react';
-import { Image, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import { CompositeNavigationProp, useNavigation } from '@react-navigation/native';
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { MainTabParamList, RootStackParamList } from '../types/navigation';
 import { ScreenContainer } from '../components/ScreenContainer';
-import { BrandMark } from '../components/BrandMark';
+import { LandingMark } from '../components/LaunchIntro';
 import { RingProgress } from '../components/RingProgress';
 import { ThemeToggleButton } from '../components/ThemeToggleButton';
 import { SessionPhoto, ui } from '../components/Studio';
@@ -24,7 +24,6 @@ export function DashboardScreen() {
     theme: t,
     profile: p,
     isDemoSession: demo,
-    avatarUri,
     progressSeries,
     stepsToday,
     waterMl,
@@ -73,7 +72,7 @@ export function DashboardScreen() {
     ['scan-outline', 'Scan food', '#FFE3CD', '#A04A25', () => nav.navigate('FoodScanner')],
     ['water-outline', 'Water & sleep', '#D7EDFA', '#286581', () => nav.navigate('WaterSleep')],
     ['body-outline', 'Posture check', '#E8E2FF', '#6A50A0', () => nav.navigate('PostureChecker')],
-    ['pulse-outline', 'Body metrics', '#D4F5E6', '#096751', () => nav.navigate('HealthMetrics')],
+    ['pulse-outline', 'Body metrics', '#FFF2A5', '#564900', () => nav.navigate('HealthMetrics')],
   ] as const;
   const stats = [
     [
@@ -106,14 +105,7 @@ export function DashboardScreen() {
             justifyContent: 'center',
           }}
         >
-          {avatarUri ? (
-            <Image
-              source={{ uri: avatarUri }}
-              style={{ width: 45, height: 45, borderRadius: 23 }}
-            />
-          ) : (
-            <BrandMark color={t.onAccent} size={25} />
-          )}
+          <LandingMark color={t.onAccent} size={25} />
         </TouchableOpacity>
         <View style={{ flex: 1, gap: 3 }}>
           <Text
@@ -136,7 +128,7 @@ export function DashboardScreen() {
       <View style={card}>
         <TouchableOpacity style={ui.row} onPress={() => nav.navigate('ProgressTracking')}>
           <Text style={[ui.title, ink]}>Today’s progress</Text>
-          <Ionicons name="arrow-forward" color={t.accent} size={19} />
+          <Ionicons name="arrow-forward" color={t.accentInk} size={19} />
         </TouchableOpacity>
         <View style={[ui.row, { marginTop: 14, gap: 19 }]}>
           <TouchableOpacity
@@ -199,7 +191,7 @@ export function DashboardScreen() {
                 <View
                   style={{
                     height: (55 * value) / max,
-                    backgroundColor: i === 6 ? t.accent : t.mode === 'dark' ? '#4E8B80' : '#98D1BF',
+                    backgroundColor: i === 6 ? t.accent : t.mode === 'dark' ? '#887E27' : '#E9D85C',
                     borderRadius: 8,
                   }}
                 />
@@ -208,7 +200,7 @@ export function DashboardScreen() {
                 style={{
                   fontWeight: '600',
                   fontSize: 11,
-                  color: i === 6 ? t.accent : t.textSecondary,
+                  color: i === 6 ? t.accentInk : t.textSecondary,
                 }}
               >
                 {label}
@@ -220,7 +212,7 @@ export function DashboardScreen() {
       <View style={ui.row}>
         <Text style={[ui.title, ink]}>Quick actions</Text>
         <TouchableOpacity onPress={() => nav.navigate('MenuHub')}>
-          <Text style={{ color: t.accent, fontWeight: '600' }}>All tools</Text>
+          <Text style={{ color: t.accentInk, fontWeight: '600' }}>All tools</Text>
         </TouchableOpacity>
       </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>

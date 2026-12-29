@@ -114,8 +114,8 @@ export function MealWeek({ days, plan, showWorkout, logging, onLog, onChangeDay 
           hitSlop={8}
           onPress={() => setDetails(!details)}
         >
-          <Text style={{ color: theme.accent, fontSize: 13, fontWeight: '600' }}>Plan details</Text>
-          <Ionicons name={details ? 'chevron-up' : 'chevron-down'} size={14} color={theme.accent} />
+          <Text style={{ color: theme.accentInk, fontSize: 13, fontWeight: '600' }}>Plan details</Text>
+          <Ionicons name={details ? 'chevron-up' : 'chevron-down'} size={14} color={theme.accentInk} />
         </TouchableOpacity>
       </View>
       <WeekStrip index={index} select={setIndex} />
@@ -210,7 +210,7 @@ export function MealWeek({ days, plan, showWorkout, logging, onLog, onChangeDay 
                 <Ionicons
                   accessibilityLabel="Logged"
                   name="checkmark-circle"
-                  color={theme.accent}
+                  color={theme.accentInk}
                   size={26}
                 />
               ) : (
@@ -231,7 +231,7 @@ export function MealWeek({ days, plan, showWorkout, logging, onLog, onChangeDay 
                   <Ionicons
                     name={logging === slot ? 'hourglass-outline' : 'add'}
                     size={22}
-                    color={theme.accent}
+                    color={theme.accentInk}
                   />
                 </TouchableOpacity>
               ))}

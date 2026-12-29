@@ -42,20 +42,31 @@ export function SessionPhoto({
         <Image
           source={photos[kind]}
           resizeMode="cover"
-          style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' }}
+          style={{
+            filter: 'grayscale(100%)',
+            position: 'absolute',
+            left: 0,
+            top: 0,
+            width: '100%',
+            height: '100%',
+          }}
+        />
+        <View
+          pointerEvents="none"
+          style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,228,45,0.20)' }]}
         />
         <View style={{ width: '55%', gap: 5 }}>
           <Text
             numberOfLines={1}
             adjustsFontSizeToFit
-            style={{ color: '#39473F', fontSize: 12, fontWeight: '600' }}
+            style={{ color: '#393931', fontSize: 12, fontWeight: '600' }}
           >
             {caption}
           </Text>
           <Text
             numberOfLines={1}
             adjustsFontSizeToFit
-            style={{ fontSize: 22, fontWeight: '700', letterSpacing: -0.75, color: '#162E29' }}
+            style={{ fontSize: 22, fontWeight: '700', letterSpacing: -0.75, color: '#171717' }}
           >
             {title}
           </Text>
@@ -67,13 +78,13 @@ export function SessionPhoto({
               marginTop: 6,
               alignSelf: 'flex-start',
               borderRadius: 22,
-              backgroundColor: '#FFFFFFD9',
+              backgroundColor: '#FFEA00',
               paddingHorizontal: 13,
               paddingVertical: 8,
             }}
           >
-            <Text style={{ color: '#17352C', fontSize: 12, fontWeight: '700' }}>{action}</Text>
-            <Ionicons name="arrow-forward" size={14} color="#17352C" />
+            <Text style={{ color: '#141414', fontSize: 12, fontWeight: '700' }}>{action}</Text>
+            <Ionicons name="arrow-forward" size={14} color="#141414" />
           </View>
         </View>
       </View>

@@ -215,7 +215,7 @@ export function WorkoutPlanScreen() {
         >
           <View style={ui.row}>
             <Text style={[ui.title, { color: theme.textPrimary }]}>Session progress</Text>
-            <Text style={{ color: theme.accent, fontWeight: '600' }}>
+            <Text style={{ color: theme.accentInk, fontWeight: '600' }}>
               {completedCount} of {dayExercises.length}
             </Text>
           </View>
@@ -330,7 +330,7 @@ export function WorkoutPlanScreen() {
           <View
             style={[styles.restCard, { backgroundColor: theme.surface, borderColor: theme.border }]}
           >
-            <Ionicons name="leaf-outline" size={28} color={theme.accent} />
+            <Ionicons name="leaf-outline" size={28} color={theme.accentInk} />
             <Text style={[styles.restTitle, { color: theme.textPrimary }]}>Scheduled Rest Day</Text>
             <Text style={[styles.restSub, { color: theme.textSecondary }]}>
               Check Water & Sleep for your current routine. Keep today light before your next
@@ -448,7 +448,7 @@ export function WorkoutPlanScreen() {
           </TouchableOpacity>
 
           {savedBanner ? (
-            <Text style={[styles.savedNote, { color: theme.accent }]}>
+            <Text style={[styles.savedNote, { color: theme.accentInk }]}>
               Workout session saved to your progress log!
             </Text>
           ) : null}

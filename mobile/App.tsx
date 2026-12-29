@@ -1,4 +1,4 @@
-import { LaunchIntro } from "./src/components/LaunchIntro";
+import { LaunchIntro, LaunchTarget } from './src/components/LaunchIntro';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
@@ -9,15 +9,23 @@ import { AppNavigator } from './src/navigation/AppNavigator';
 function RootShell() {
   const { theme, themeMode } = useAppContext();
   const [intro, setIntro] = React.useState(true);
+  const target = React.useRef<React.ElementRef<typeof View>>(null);
   const finishIntro = React.useCallback(() => setIntro(false), []);
 
   return (
     <View style={[styles.root, { backgroundColor: theme.bg }]}>
-      <StatusBar hidden={intro} style={themeMode === 'dark' ? 'light' : 'dark'} />
-      <View style={{ flex: 1 }} accessibilityElementsHidden={intro} importantForAccessibility={intro ? "no-hide-descendants" : "auto"}>
-        <AppNavigator />
+      <StatusBar hidden={false} style={intro || themeMode === 'dark' ? 'light' : 'dark'} />
+      <View
+        style={{ flex: 1 }}
+        pointerEvents={intro ? 'none' : 'auto'}
+        accessibilityElementsHidden={intro}
+        importantForAccessibility={intro ? 'no-hide-descendants' : 'auto'}
+      >
+        <LaunchTarget.Provider value={intro ? target : null}>
+          <AppNavigator />
+        </LaunchTarget.Provider>
       </View>
-      {intro && <LaunchIntro onFinish={finishIntro} />}
+      {intro && <LaunchIntro target={target} ink={theme.onAccent} onFinish={finishIntro} />}
     </View>
   );
 }
