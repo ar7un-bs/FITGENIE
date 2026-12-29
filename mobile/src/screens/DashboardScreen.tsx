@@ -293,16 +293,11 @@ export function DashboardScreen() {
 
       <Animated.View style={[styles.gridRow, makeRowStyle(row2Anim)]}>
         <MetricCard
-          title={isDemoSession ? 'Water' : 'Water & Sleep'}
-          value={
-            isDemoSession
-              ? (waterMl / 1000).toFixed(1)
-              : sleepHours
-                ? sleepHours.toFixed(1)
-                : '—'
-          }
-          unit={isDemoSession ? 'L' : 'hrs'}
-          icon={isDemoSession ? 'water-outline' : 'moon-outline'}
+          title="Water & Sleep"
+          value={String(waterMl)}
+          unit="ml"
+          delta={sleepHours ? `Sleep · ${sleepHours.toFixed(1)} h` : 'Sleep · Not logged'}
+          icon="water-outline"
           onPress={() => navigation.navigate('WaterSleep')}
         />
         <MetricCard

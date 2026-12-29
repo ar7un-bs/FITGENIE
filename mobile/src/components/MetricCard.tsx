@@ -62,7 +62,7 @@ export function MetricCard({
           <Ionicons name={icon} size={17} color={iconColor} />
         </View>
         <View style={styles.titleCol}>
-          <Text style={[styles.title, { color: textMain }]} numberOfLines={1}>
+          <Text style={[styles.title, { color: textMain }]} numberOfLines={2}>
             {title}
           </Text>
           {subtitle ? (
@@ -76,13 +76,13 @@ export function MetricCard({
       <View style={styles.bottomRow}>
         <View style={styles.valueBlock}>
           <View style={styles.valueRow}>
-            <Text style={[styles.value, { color: textMain }]}>{value}</Text>
+            <Text adjustsFontSizeToFit numberOfLines={1} style={[styles.value, { color: textMain, flexShrink: 1 }]}>{value}</Text>
             {unit ? (
               <Text style={[styles.unit, { color: textSub }]}>{unit}</Text>
             ) : null}
           </View>
           {delta ? (
-            <Text style={[styles.delta, { color: textSub }]} numberOfLines={1}>
+            <Text style={[styles.delta, { color: textSub }]} numberOfLines={2}>
               {delta}
             </Text>
           ) : null}

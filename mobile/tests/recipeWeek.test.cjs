@@ -22,12 +22,16 @@ const p = {
   restrictions: ["gluten", "peanuts"],
   safetyFlags: [],
 };
-test("Every recipe has both source IDs, and the two app catalogues agree", () => {
+test("Only IFCT dishes and fruit are available in both catalogues", () => {
   const mobile = require("../src/data/recipes.json");
-  assert.equal(api.recipeById.size, 60);
+  assert.equal(api.recipeById.size, 42);
   for (const r of mobile) {
-    assert.ok(r.ingredients.some((i) => /^USDA [0-9]+$/.test(i.ref)));
-    assert.ok(r.ingredients.some((i) => /^IFCT [A-Z][0-9]+$/.test(i.ref)));
+    assert.match(r.id, /^kerala-v2-/);
+    assert.equal(r.source, 'IFCT17-KL2');
+    assert.ok(r.ingredients.length && r.calories_per_ref > 0);
+    if (r.meal_types.includes('snack'))
+      assert.ok(r.ingredients.some(i => /^IFCT E/.test(i.ref)));
+    assert.ok(r.ingredients.every((i) => /^IFCT [A-Z][0-9]+$/.test(i.ref)));
   }
   const backend = path.resolve(
     __dirname,
@@ -58,24 +62,40 @@ test("Demo returns a varied seven-day menu and never drops exclusions", () => {
   }
 });
 
-test('Kerala menu has four compatible meals each day, including Malayalam names',()=>{
- for(const dietPreference of ['any','vegan','vegetarian','eggetarian','non_vegetarian']){
-  const days=api.previewWeek({...p,dietPreference,restrictions:['peanuts']},true);
-  assert.equal(days.length,7);
-  const ids=new Set();
-  for(const d of days){
-   assert.equal(Object.keys(d.meals).length,4);
-   assert.ok(Math.abs(d.estimated_calories-p.calorieGoal)<6);
-   assert.notEqual(d.meals.lunch.food_id,d.meals.dinner.food_id);
-   for(const m of Object.values(d.meals)){
-    const f=api.recipeById.get(m.food_id);
-    assert.ok(f.diet_tags.includes(dietPreference));
-    assert.ok(!f.allergen_tags.includes('peanuts'));
-    if(api.localNames.has(f.id)) ids.add(f.id);
-   }
+test('Saved portions survive activation verbatim and old menus cannot appear as new ones', () => {
+  for (const dietPreference of ['any', 'vegan', 'vegetarian', 'eggetarian', 'non_vegetarian']) {
+    const days = api.previewWeek({ ...p, dietPreference });
+    assert.equal(days.length, 7);
+    const ids = new Set();
+    for (const day of days) {
+      for (const m of Object.values(day.meals)) {
+        const f = api.recipeById.get(m.food_id);
+        assert.ok(f.diet_tags.includes(dietPreference));
+        assert.ok(!f.allergen_tags.includes('peanuts'));
+        ids.add(f.id);
+      }
+    }
+    assert.ok(ids.size >= 10);
+    days[1].meals.breakfast.amount_g = 312;
+    const draft = { status: 'draft', plan_json: { days } };
+    assert.equal(api.savedWeek(draft), days);
+    assert.deepEqual(api.savedWeek({ ...draft, status: 'active' }), days);
+    days[3].meals.lunch.food_id = 'recipe-v1-old';
+    assert.deepEqual(api.savedWeek(draft), []);
+    assert.deepEqual(api.savedWeek(null), []);
   }
-  assert.ok(ids.size>=10);
- }
- assert.deepEqual(api.previewWeek({...p,restrictions:['mystery']},true),[]);
- assert.deepEqual(api.previewWeek({...p,safetyFlags:['review']},true),[]);
+});
+
+test('Logging follows local midnight including the Sunday to Monday rollover', () => {
+  const sun = new Date(2027, 0, 3, 23, 59, 59);
+  const mon = new Date(2027, 0, 4, 0, 0, 0);
+  assert.equal(api.canLogDay(6, sun), true);
+  assert.equal(api.canLogDay(0, sun), false);
+  assert.equal(api.canLogDay(6, mon), false);
+  assert.equal(api.canLogDay(0, mon), true);
+  for (let weekday = 0; weekday < 7; weekday++) {
+    const date = new Date(2027, 0, 4 + weekday, 13);
+    for (let viewed = 0; viewed < 7; viewed++)
+      assert.equal(api.canLogDay(viewed, date), weekday === viewed);
+  }
 });

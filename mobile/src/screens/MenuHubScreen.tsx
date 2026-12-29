@@ -1,6 +1,6 @@
 import { auth } from "../services/session";
 import * as Picker from "expo-image-picker";
-import { apiDeleteAccount } from "../services/backendApi";
+import { apiDeleteAccount, apiRequest, cloud } from "../services/backendApi";
 import { saveLocalAvatar, removeLocalAvatar } from "../services/localAvatar";
 import React, { useMemo, useState } from "react";
 import {
@@ -37,6 +37,7 @@ export function MenuHubScreen() {
   const {
     theme,
     themeMode,
+    isDemoSession,
     updateProfile,
     toggleTheme,
     profile,
@@ -50,6 +51,27 @@ export function MenuHubScreen() {
   const [note, setNote] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [busy, setBusy] = useState(false);
+
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const planAI = profile.dietaryPrefs?.plan_ai === true;
+  async function savePrivacy(plan: boolean, media: boolean) {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await apiRequest("/users/ai-permissions", {
+        method: "PATCH",
+        body: JSON.stringify({ plan_ai: plan, ai_consent: media }),
+      });
+      updateProfile({
+        aiConsent: media,
+        dietaryPrefs: { ...profile.dietaryPrefs, plan_ai: plan },
+      });
+    } catch {
+      Alert.alert("Could not save permissions", "Please check your connection and try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function leave(remove = false) {
     setBusy(true);
@@ -236,34 +258,46 @@ export function MenuHubScreen() {
           />
         </View>
 
-        <TouchableOpacity
-          style={[
-            styles.menuRow,
-            { borderBottomWidth: 1, borderBottomColor: theme.border },
-          ]}
-          onPress={() =>
-            navigation.navigate("ProfileSetup", { isEditing: true })
-          }
-          activeOpacity={0.78}
-        >
-          <View style={[styles.iconBox, { backgroundColor: theme.surfaceAlt }]}>
-            <Ionicons
-              name="options-outline"
-              size={18}
-              color={theme.textPrimary}
-            />
-          </View>
-          <View style={styles.rowText}>
-            <Text style={[styles.rowTitle, { color: theme.textPrimary }]}>
-              Goals & Biometrics
-            </Text>
-            <Text style={[styles.rowSub, { color: theme.textSecondary }]}>
-              {profile.availableDays} training days •{" "}
-              {profile.aiConsent ? "AI uploads on" : "AI uploads off"}
-            </Text>
-          </View>
-          <Ionicons name="chevron-forward" size={16} color={theme.textMuted} />
-        </TouchableOpacity>
+        {!isDemoSession && !cloud && (
+          <>
+            <TouchableOpacity
+              style={[styles.menuRow, { borderBottomWidth: 1, borderBottomColor: theme.border }]}
+              onPress={() => setPrivacyOpen(!privacyOpen)}
+              accessibilityRole="button"
+              accessibilityState={{ expanded: privacyOpen }}
+            >
+              <View style={[styles.iconBox, { backgroundColor: theme.surfaceAlt }]}>
+                <Ionicons name="shield-checkmark-outline" size={18} color={theme.textPrimary} />
+              </View>
+              <Text style={[styles.rowText, styles.rowTitle, { color: theme.textPrimary }]}>
+                AI privacy
+              </Text>
+              <Ionicons name={privacyOpen ? "chevron-up" : "chevron-down"} size={16} color={theme.textMuted} />
+            </TouchableOpacity>
+            {privacyOpen && <>
+              <View style={styles.menuRow}>
+                <View style={styles.rowText}>
+                  <Text style={[styles.rowTitle, { color: theme.textPrimary }]}>Plan suggestions</Text>
+                  <Text style={[styles.rowSub, { color: theme.textSecondary }]}>
+                    Let Gemini use your goal, level, targets, food and exercise options and preference scores for your next plan.
+                  </Text>
+                </View>
+                <Switch accessibilityLabel="Gemini plan suggestions" disabled={busy} value={planAI}
+                  onValueChange={(value) => savePrivacy(value, profile.aiConsent)} />
+              </View>
+              <View style={styles.menuRow}>
+                <View style={styles.rowText}>
+                  <Text style={[styles.rowTitle, { color: theme.textPrimary }]}>Photo and video analysis</Text>
+                  <Text style={[styles.rowSub, { color: theme.textSecondary }]}>
+                    Allow AI processing of meal photos and workout clips you choose to upload.
+                  </Text>
+                </View>
+                <Switch accessibilityLabel="Photo and video analysis" disabled={busy} value={profile.aiConsent}
+                  onValueChange={(value) => savePrivacy(planAI, value)} />
+              </View>
+            </>}
+          </>
+        )}
 
         <TouchableOpacity
           style={styles.menuRow}

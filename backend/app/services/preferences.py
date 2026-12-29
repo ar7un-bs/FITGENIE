@@ -6,6 +6,31 @@ from sqlalchemy import select
 from app.db.models import MealLog, MealLogItem, WorkoutSession, WorkoutSet
 
 
+def rank_portions(pools, target, macros, shares):
+    """Content-based ranking before a user has enough logs for personalisation.
+
+    Compare nutrients at the planned portion to that slot's share of the
+    user's targets. A small serving-size penalty breaks near ties. All foods
+    have already passed the diet, exclusion and serving-size filters.
+    """
+    from sklearn.metrics.pairwise import cosine_similarity
+
+    goal = [macros.get(k, 0) * weight for k, weight in
+            (("protein_g", 4), ("carbs_g", 4), ("fats_g", 9))]
+    if not sum(goal):
+        return {}
+    # Filtered foods can appear in both lunch and dinner. Score each slot
+    # separately because the recommended quantities differ.
+    result = {}
+    for slot, pool in pools.items():
+        nutrients = [[f.protein_g * 4, f.carbs_g * 4, f.fats_g * 9] for f in pool]
+        similarities = cosine_similarity(nutrients, [goal]).ravel()
+        for f, similarity in zip(pool, similarities):
+            ratio = target * shares[slot] / f.calories_per_ref
+            result[slot, f.id] = float(similarity) - 0.10 * abs(1 - ratio)
+    return result
+
+
 def rank_history(foods, exercises, meals, sessions):
     from sklearn.feature_extraction import DictVectorizer
     from sklearn.metrics.pairwise import cosine_similarity

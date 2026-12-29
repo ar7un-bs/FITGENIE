@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 import os
 import pytest
 from fastapi.testclient import TestClient
@@ -84,10 +84,30 @@ def test_full_api_happy_path_and_auth_guards(client: TestClient, monkeypatch):
     assert plan["engine"] == "catalogue"
     assert len(plan["days"]) == 7
     assert all(
-        m["source"] == "IFCT17+USDA-SR"
+        m["source"] == "IFCT17-KL2"
         for d in plan["days"]
         for m in d["meals"].values()
     )
+    assert gen.json()["plan_json"] == plan
+    assert client.get("/api/v1/plans/active", headers=headers).json()["plan_json"] == plan
+    permissions = {"ai_consent": True, "plan_ai": False}
+    assert client.patch("/api/v1/users/ai-permissions", headers=headers, json=permissions).json() == permissions
+    assert client.get("/api/v1/users/me", headers=headers).json()["profile"]["ai_consent"]
+    assert client.get("/api/v1/plans/active", headers=headers).json()["id"] == plan_id
+    assert all(f["id"].startswith("kerala-v2-") for f in client.get("/api/v1/foods", headers=headers).json())
+    local_today = datetime.now(timezone(timedelta(minutes=330))).date()
+    snack = plan["days"][local_today.weekday()]["meals"]["snack"]
+    planned = dict(plan_id=plan_id, utc_offset_minutes=330, meal_type="snack",
+                   items=[dict(food_id=snack["food_id"], name=snack["name"], amount=snack["amount_g"])])
+    for delta in (-1, 1):
+        other_day = (local_today + timedelta(days=delta)).isoformat()
+        assert client.post("/api/v1/meals", headers=headers,
+                           json=dict(planned, log_date=other_day, request_id=f"bad-date-{delta}")).status_code == 422
+    planned["log_date"] = local_today.isoformat()
+    assert client.post("/api/v1/meals", headers=headers,
+                       json=dict(planned, meal_type="lunch", request_id="wrong-meal")).status_code == 409
+    assert client.post("/api/v1/meals", headers=headers,
+                       json=dict(planned, request_id="today-snack")).status_code == 201
     # 5. Search foods & log meal with idempotency (UC-05)
     foods = client.get("/api/v1/foods?search=Idli", headers=headers)
     assert foods.status_code == 200
@@ -151,7 +171,6 @@ def test_full_api_happy_path_and_auth_guards(client: TestClient, monkeypatch):
     other = {"Authorization": "Bearer two"}
     assert not client.get("/api/v1/users/me", headers=other).json()["has_profile"]
     assert client.get("/api/v1/metrics/summary", headers=other).status_code == 404
-    from datetime import timedelta
 
     for i in range(1, 5):
         meal_payload.update(

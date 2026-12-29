@@ -24,7 +24,6 @@ class Settings(BaseSettings):
 
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.8-flash"
-    usda_api_key: str = ""
 
     rule_version: str = "v1.0.0"
 

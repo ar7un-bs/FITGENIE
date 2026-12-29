@@ -173,7 +173,7 @@ export function AuthScreen({
       if (result.data.session) {
         await clearStoredToken();
         throw Error(
-          "Email confirmation is disabled. Enable Confirm email in Supabase before registration.",
+          "Email confirmation is unavailable. Please contact the project team.",
         );
       }
       return go(

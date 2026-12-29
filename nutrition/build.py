@@ -1,11 +1,9 @@
-"""Build original mixed recipes from pinned source archives. No API credentials required."""
-
+"""Build the Kerala catalogue from the pinned IFCT transcription."""
 import csv
 import hashlib
 import io
 import json
 import tarfile
-import zipfile
 from pathlib import Path
 import sys
 
@@ -13,36 +11,31 @@ ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "nutrition"
 # Synonyms are also matched against exclusions. Add aliases before adding new ingredients.
 GROUPS = {
-    "milk dairy lactose curd yogurt yoghurt paneer": "L003 171284 170903",
-    "egg eggs": "173424",
-    "chicken poultry meat": "171477",
-    "fish seafood tilapia": "175177",
-    "soy soya soybean tofu": "172446 172475",
-    "wheat gluten atta": "A019 A022 172688",
-    "oat oats gluten": "173904",
-    "peanut peanuts groundnut groundnuts nuts nut": "173806 172470",
-    "nuts nut tree_nuts almond almonds": "H001",
-    "nuts nut tree_nuts walnut walnuts": "170187",
-    "coconut coconut_oil": "171412 H007",
-    "chickpeas chickpea chana kadala bengal_gram": "173757",
-    "rice": "A011 A014 A015 169704",
-    "moong mung green_gram": "B010 B011",
-    "dal lentil lentils": "B003 B010 B011 B013 B021 172421",
-    "rajma kidney_beans": "B020",
-    "legume legumes pulses": "B003 B005 B010 B011 B013 B020 B021 D061 172421 173757 173806 172470 172446 172475",
-    "seeds chia": "170554",
+    "egg eggs mutta": "M004",
+    "chicken poultry meat": "N003",
+    "fish seafood meen": "P034 P071 P083",
+    "wheat gluten atta": "A019 A022",
+    "ragi finger_millet millet millets": "A010",
+    "peanut peanuts groundnut groundnuts nuts nut": "H012",
+    "tree_nuts nut nuts": "H007 H005",
+    "cashews cashew": "H005",
+    "coconut thenga": "H007",
+    "chickpeas chickpea chana kadala bengal_gram": "B002",
+    "rice": "A011 A014 A015",
+    "moong mung green_gram payar cherupayar": "B010 B011",
+    "dal lentil lentils parippu": "B003 B010 B011 B021",
+    "legume legumes pulses": "B002 B003 B005 B010 B011 B021 D061 H012",
     "peas pea": "D061",
-    "millet millets": "A005 A010 A016",
-    "tree_nuts nut nuts": "H007 171412",
     "black_gram urad": "B003",
     "red_gram toor": "B021",
-    "oils oil": "171412 171413 171025 172336",
-    "banana bananas": "E010 E012",
+    "banana bananas": "E010 E011 E012",
     "onion onions": "G017",
     "tomato tomatoes": "D076",
-    "cabbage": "169975", "lemon citrus": "167747", "sugar": "168833",
-    "payar cherupayar": "B011 B010", "payar vanpayar cowpea": "B005",
-    "mutta": "173424", "meen": "175177", "thenga": "H007 171412",
+    "cabbage": "C015", "lemon citrus": "E033", "sugar jaggery": "I001",
+    "payar vanpayar cowpea": "B005",
+    "spinach cheera": "C033",
+    "dates": "E017", "jackfruit chakka": "E030",
+    "milk dairy lactose curd yogurt yoghurt paneer": "L002",
 }
 
 
@@ -52,26 +45,8 @@ def checked(path, digest):
     return path
 
 
-def inputs(fdc, ifct):
+def inputs(ifct):
     data = {}
-    with zipfile.ZipFile(
-        checked(fdc, "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0")
-    ) as z:
-
-        def rows(name):
-            path = next(p for p in z.namelist() if p.endswith("/" + name + ".csv"))
-            return csv.DictReader(io.TextIOWrapper(z.open(path), encoding="utf-8-sig"))
-
-        nutrients = ("1008", "1003", "1005", "1004")
-        names = {r["fdc_id"]: r["description"] for r in rows("food")}
-        totals = {}
-        for r in rows("food_nutrient"):
-            n = r["nutrient_id"]
-            if n in nutrients:
-                totals.setdefault(r["fdc_id"], {})[n] = float(r["amount"])
-        for code, v in totals.items():
-            if all(n in v for n in nutrients):
-                data[code] = (names[code], [v[n] for n in nutrients])
     with tarfile.open(
         checked(
             ifct, "623e31d4ea355cc829429c2d8e776fbdb5eba953ea713bad2b01c962d3e2cfd5"
@@ -119,24 +94,28 @@ def compile_recipes(data):
         total = [0.0, 0.0, 0.0, 0.0]
         for code, g in ingredients.items():
             name, nutrients = data[code]
+            if not code[0].isalpha() or nutrients[0] <= 0:
+                raise ValueError(f"Missing energy for {code}")
             tags.add(name.lower())
             parts.append(
                 dict(
                     name=name,
                     grams=int(g),
-                    ref=("USDA " if code.isdigit() else "IFCT ") + code,
+                    ref="IFCT " + code,
                 )
             )
             for i, v in enumerate(nutrients):
                 total[i] += int(g) * v / 100
-        if len({p["ref"].split()[0] for p in parts}) != 2:
+        if not parts or any(v <= 0 for v in map(int, ingredients.values())):
+            raise ValueError(row["key"])
+        if row["meal"] == "S" and not any(c.startswith("E") for c in ingredients):
             raise ValueError(row["key"])
         kcal, protein, carbs, fat = [round(n, 2) for n in total]
         recipes.append(
             dict(
-                id="recipe-v1-" + row["key"],
+                id="kerala-v2-" + row["key"],
                 name=row["name"],
-                source="IFCT17+USDA-SR",
+                source="IFCT17-KL2",
                 reference_grams=int(row["estimated_serving_g"]),
                 calories_per_ref=kcal,
                 protein_g=protein,

@@ -238,7 +238,7 @@ export function FoodScannerScreen({ navigation }: Props) {
   return (
     <ScreenContainer
       title="Food Scanner"
-      subtitle="Gemini meal photo AI & curated food catalogue"
+      subtitle="Scan a meal or search for food"
       onBack={() => navigation.goBack()}
       showThemeToggle
       rightElement={
@@ -474,12 +474,6 @@ export function FoodScannerScreen({ navigation }: Props) {
                       {currentFood.serving}
                     </Text>
                   </View>
-                  <View style={[styles.scoreBadge, { backgroundColor: theme.accent }]}>
-                    <Text style={[styles.scoreNum, { color: theme.onAccent }]}>
-                      {currentFood.healthScore}
-                    </Text>
-                    <Text style={[styles.scoreLabel, { color: theme.onAccent }]}>Score</Text>
-                  </View>
                 </View>
 
                 <View style={styles.macroGrid}>
@@ -525,7 +519,7 @@ export function FoodScannerScreen({ navigation }: Props) {
                 >
                   <Ionicons name="add-circle" size={18} color={theme.onAccent} />
                   <Text style={[styles.addBtnText, { color: theme.onAccent }]}>
-                    Add to {mealCategory} Plan
+                    Log {mealCategory} today
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -542,7 +536,7 @@ export function FoodScannerScreen({ navigation }: Props) {
           <TextInput
             value={searchQuery}
             onChangeText={setSearchQuery}
-            placeholder="Search curated food dataset..."
+            placeholder="Search Kerala dishes and fruit"
             placeholderTextColor={theme.textMuted}
             style={[
               styles.searchInput,
@@ -600,8 +594,8 @@ export function FoodScannerScreen({ navigation }: Props) {
           {searchResults.length === 0 ? (
             <Text style={[styles.noticeText, { color: theme.textSecondary }]}>
               {isDemoSession
-                ? 'Sign in with a real account to search the SQLite/PostgreSQL curated food catalogue.'
-                : 'No matching foods found in catalogue.'}
+                ? 'Sign in to search for food.'
+                : 'No matching foods found.'}
             </Text>
           ) : (
             searchResults.map((food) => (
@@ -640,7 +634,7 @@ export function FoodScannerScreen({ navigation }: Props) {
         <View style={[styles.addedToast, { backgroundColor: theme.accentSoft }]}>
           <Ionicons name="checkmark-circle" size={16} color={theme.textPrimary} />
           <Text style={[styles.addedToastText, { color: theme.textPrimary }]}>
-            Saved to your Diet Plan ({mealCategory}).
+            Logged for today ({mealCategory}).
           </Text>
         </View>
       ) : null}
@@ -822,20 +816,6 @@ const styles = StyleSheet.create({
   serving: {
     fontSize: 12,
     marginTop: 2,
-  },
-  scoreBadge: {
-    borderRadius: RADIUS.md,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    alignItems: 'center',
-  },
-  scoreNum: {
-    fontSize: 18,
-    fontWeight: '800',
-  },
-  scoreLabel: {
-    fontSize: 10,
-    fontWeight: '700',
   },
   macroGrid: {
     flexDirection: 'row',

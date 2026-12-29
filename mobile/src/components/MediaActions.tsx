@@ -62,7 +62,7 @@ export function MediaActions({ video, busy, assetId, onSelect, onDelete }: Props
         </TouchableOpacity>
       ) : (
         <Text style={{ color: theme.textSecondary }}>
-          Enable AI processing in Menu → Goals &amp; Biometrics to upload media.
+          Enable AI processing in Menu → AI privacy to upload media.
         </Text>
       )}
       {assetId && (
